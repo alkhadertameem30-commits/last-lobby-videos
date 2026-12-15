@@ -7,3 +7,5 @@ Styles: cube (pipeline/more3.py, more6.py) and stick figure (pipeline/more4.py, 
 Scheduled for 2026-12-16 (Jordan time): 12:30 desert (stick), 15:30 100 words (cube), 18:30 ocean (stick), 21:30 one wish (cube).
 Titles used: "He Stopped Walking in the Desert and It Saved His Life", "In This World, You Only Get 100 Words a Day", "He Stopped Fighting the Ocean and It Let Him Go", "In This World, Every Kid Gets One Wish. Hers Was Different".
 Voices now come from the user (ElevenLabs mp3s), so the daily task only uploads ready-made videos from videos/.
+2026-12-15 evening: Tameem uploaded the 4 batch-1 videos himself (desert, 100 words, ocean, one wish) - do NOT upload them again.
+Plan for 2026-12-16: 5 scheduled Shorts, one per hour 12:00-16:00 Jordan time (number_above_your_head + 4 new videos from batch 2).
