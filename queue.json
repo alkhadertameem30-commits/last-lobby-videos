@@ -66,8 +66,9 @@
    "animation",
    "mystery"
   ],
-  "uploaded": false,
-  "preferred_slot": "2026-12-16T16:00:00+03:00"
+  "uploaded": true,
+  "preferred_slot": "2026-12-16T16:00:00+03:00",
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
  },
  {
   "file": "videos/he_stopped_struggling_in_quicksand.mp4",
@@ -97,8 +98,9 @@
    "emotional",
    "rewind"
   ],
-  "uploaded": false,
-  "preferred_slot": "2026-12-16T13:00:00+03:00"
+  "uploaded": true,
+  "preferred_slot": "2026-12-16T13:00:00+03:00",
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
  },
  {
   "file": "videos/he_fell_through_the_ice.mp4",
@@ -111,8 +113,9 @@
    "animation",
    "ice"
   ],
-  "uploaded": false,
-  "preferred_slot": "2026-12-16T14:00:00+03:00"
+  "uploaded": true,
+  "preferred_slot": "2026-12-16T14:00:00+03:00",
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
  },
  {
   "file": "videos/in_this_world_every_kind_act_grows_a_flower.mp4",
@@ -125,7 +128,8 @@
    "kindness",
    "wholesome"
   ],
-  "uploaded": false,
-  "preferred_slot": "2026-12-16T15:00:00+03:00"
+  "uploaded": true,
+  "preferred_slot": "2026-12-16T15:00:00+03:00",
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
  }
 ]
