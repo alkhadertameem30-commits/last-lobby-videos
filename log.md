@@ -13,3 +13,5 @@ Plan for 2026-12-16: 5 scheduled Shorts, one per hour 12:00-16:00 Jordan time (n
 ## Batch 2 (2026-12-15 evening, Bill voice)
 Scripts: scripts/batch2.txt. Videos: quicksand (stick), one rewind (cube), thin ice (stick), kind flower (cube). Scheduled via Windsor for 2026-12-16 12:00 / 13:00 / 14:00 / 15:00 and number_above_your_head at 16:00 (Jordan time). All marked uploaded in queue.json - do NOT upload them again.
 Titles used: "He Stopped Struggling in Quicksand and It Saved Him", "In This World, Everyone Gets One Rewind. Ben Saved His", "He Fell Through the Ice and Did This One Thing", "In This World, Every Kind Act Grows a Flower".
+
+CORRECTION: Windsor free plan allows only 1 YouTube upload per day (resets midnight Pacific = 11:00 Jordan time). Only quicksand (id WZfpa-10ZsA) got scheduled (12:00 on Dec 16). one_rewind, thin ice, kind flower and number_above_your_head are still queued (uploaded:false) with preferred_slot times.

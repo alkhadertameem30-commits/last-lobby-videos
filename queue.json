@@ -67,7 +67,7 @@
    "mystery"
   ],
   "uploaded": false,
-  "scheduled_for": "2026-12-16T16:00:00+03:00"
+  "preferred_slot": "2026-12-16T16:00:00+03:00"
  },
  {
   "file": "videos/he_stopped_struggling_in_quicksand.mp4",
@@ -82,7 +82,8 @@
   ],
   "uploaded": true,
   "scheduled_for": "2026-12-16T12:00:00+03:00",
-  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
+  "note": "scheduled via Windsor for 2026-12-16 12:00 Jordan time - do NOT upload again",
+  "video_id": "WZfpa-10ZsA"
  },
  {
   "file": "videos/in_this_world_one_rewind.mp4",
@@ -95,9 +96,8 @@
    "emotional",
    "rewind"
   ],
-  "uploaded": true,
-  "scheduled_for": "2026-12-16T13:00:00+03:00",
-  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
+  "uploaded": false,
+  "preferred_slot": "2026-12-16T13:00:00+03:00"
  },
  {
   "file": "videos/he_fell_through_the_ice.mp4",
@@ -110,9 +110,8 @@
    "animation",
    "ice"
   ],
-  "uploaded": true,
-  "scheduled_for": "2026-12-16T14:00:00+03:00",
-  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
+  "uploaded": false,
+  "preferred_slot": "2026-12-16T14:00:00+03:00"
  },
  {
   "file": "videos/in_this_world_every_kind_act_grows_a_flower.mp4",
@@ -125,8 +124,7 @@
    "kindness",
    "wholesome"
   ],
-  "uploaded": true,
-  "scheduled_for": "2026-12-16T15:00:00+03:00",
-  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
+  "uploaded": false,
+  "preferred_slot": "2026-12-16T15:00:00+03:00"
  }
 ]
