@@ -6,8 +6,13 @@ import sys, os, re, pickle, difflib, subprocess
 import numpy as np, soundfile as sf
 from pocketsphinx import Decoder
 import shorts, more2
-shorts.VIDEOS = more2.VIDEOS2
-VID = more2.VIDEOS2
+VID = dict(more2.VIDEOS2)
+try:
+    import more4, more5, more6
+    VID.update(more4.VIDEOS4); VID.update(more5.VIDEOS5); VID.update(more6.VIDEOS6)
+    KEEP = set(more4.VIDEOS4) | set(more5.VIDEOS5) | set(more6.VIDEOS6)
+except Exception as e: print('no more4', e)
+shorts.VIDEOS = VID
 FPS = shorts.FPS
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower())
 
@@ -45,7 +50,7 @@ def import_voice(name, mp3, lead=.06, trail=.18, tailscale=.7):
         sf.write(f'seg/{name}/v{i:02d}.wav', seg24, 24000)
         sp = len(seg24)/24000
         dur = round((sp + .06 + tail*tailscale)*FPS)/FPS
-        times = [(.03 + st[k][0]-t0, norm(script[k][1]) and script[k][1].strip('.,!?')) for k in ks]
+        times = [(.03 + st[k][0]-t0, norm(script[k][1]) and (script[k][1] if name in KEEP else script[k][1].strip('.,!?'))) for k in ks]
         plan.append((fn, dur, times, sp))
     plans = pickle.load(open('seg/plans.pkl','rb')); plans[name] = plan
     pickle.dump(plans, open('seg/plans.pkl','wb'))
