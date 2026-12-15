@@ -83,7 +83,8 @@
   "uploaded": true,
   "scheduled_for": "2026-12-16T12:00:00+03:00",
   "note": "scheduled via Windsor for 2026-12-16 12:00 Jordan time - do NOT upload again",
-  "video_id": "WZfpa-10ZsA"
+  "video_id": "WZfpa-10ZsA",
+  "publish_at": "2026-12-16T12:00:00+03:00"
  },
  {
   "file": "videos/in_this_world_one_rewind.mp4",
