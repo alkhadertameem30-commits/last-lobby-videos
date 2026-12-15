@@ -8,9 +8,9 @@ from pocketsphinx import Decoder
 import shorts, more2
 VID = dict(more2.VIDEOS2)
 try:
-    import more4, more5, more6
-    VID.update(more4.VIDEOS4); VID.update(more5.VIDEOS5); VID.update(more6.VIDEOS6)
-    KEEP = set(more4.VIDEOS4) | set(more5.VIDEOS5) | set(more6.VIDEOS6)
+    import more4, more5, more6, more7, more8
+    VID.update(more4.VIDEOS4); VID.update(more5.VIDEOS5); VID.update(more6.VIDEOS6); VID.update(more7.VIDEOS7); VID.update(more8.VIDEOS8)
+    KEEP = set(more4.VIDEOS4) | set(more5.VIDEOS5) | set(more6.VIDEOS6) | set(more7.VIDEOS7) | set(more8.VIDEOS8)
 except Exception as e: print('no more4', e)
 shorts.VIDEOS = VID
 FPS = shorts.FPS

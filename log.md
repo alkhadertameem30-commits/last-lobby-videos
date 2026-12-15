@@ -9,3 +9,7 @@ Titles used: "He Stopped Walking in the Desert and It Saved His Life", "In This 
 Voices now come from the user (ElevenLabs mp3s), so the daily task only uploads ready-made videos from videos/.
 2026-12-15 evening: Tameem uploaded the 4 batch-1 videos himself (desert, 100 words, ocean, one wish) - do NOT upload them again.
 Plan for 2026-12-16: 5 scheduled Shorts, one per hour 12:00-16:00 Jordan time (number_above_your_head + 4 new videos from batch 2).
+
+## Batch 2 (2026-12-15 evening, Bill voice)
+Scripts: scripts/batch2.txt. Videos: quicksand (stick), one rewind (cube), thin ice (stick), kind flower (cube). Scheduled via Windsor for 2026-12-16 12:00 / 13:00 / 14:00 / 15:00 and number_above_your_head at 16:00 (Jordan time). All marked uploaded in queue.json - do NOT upload them again.
+Titles used: "He Stopped Struggling in Quicksand and It Saved Him", "In This World, Everyone Gets One Rewind. Ben Saved His", "He Fell Through the Ice and Did This One Thing", "In This World, Every Kind Act Grows a Flower".

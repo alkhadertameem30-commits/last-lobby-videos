@@ -57,8 +57,8 @@
  },
  {
   "file": "videos/the_number_above_your_head.mp4",
-  "title": "Everyone has a number above their head. Mine was zero. 🔢 #Shorts",
-  "description": "Everyone has a number above their head. Mine was zero. 🔢\n\nFollow Last Lobby for a new story every day.\n\n#Shorts #story #roblox #animation",
+  "title": "Everyone has a number above their head. Mine was zero. 🔢",
+  "description": "Everyone has a number above their head. Mine was zero. 🔢\n\nFollow Last Lobby for a new story every day.\n\n#Shorts #storytime #mystery",
   "tags": [
    "shorts",
    "story",
@@ -66,6 +66,67 @@
    "animation",
    "mystery"
   ],
-  "uploaded": false
+  "uploaded": false,
+  "scheduled_for": "2026-12-16T16:00:00+03:00"
+ },
+ {
+  "file": "videos/he_stopped_struggling_in_quicksand.mp4",
+  "title": "He Stopped Struggling in Quicksand and It Saved Him 🏜️",
+  "description": "He did not fight the ground. He floated on it. 🏜️\n\nFollow Last Lobby for a new story every day.\n\n#Shorts #survival #storytime",
+  "tags": [
+   "shorts",
+   "survival",
+   "story",
+   "animation",
+   "quicksand"
+  ],
+  "uploaded": true,
+  "scheduled_for": "2026-12-16T12:00:00+03:00",
+  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
+ },
+ {
+  "file": "videos/in_this_world_one_rewind.mp4",
+  "title": "In This World, Everyone Gets One Rewind. Ben Saved His ⏪",
+  "description": "Ben saved his one rewind for an ordinary morning. ⏪\n\nFollow Last Lobby for a new story every day.\n\n#Shorts #storytime #animation",
+  "tags": [
+   "shorts",
+   "story",
+   "animation",
+   "emotional",
+   "rewind"
+  ],
+  "uploaded": true,
+  "scheduled_for": "2026-12-16T13:00:00+03:00",
+  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
+ },
+ {
+  "file": "videos/he_fell_through_the_ice.mp4",
+  "title": "He Fell Through the Ice and Did This One Thing ❄️",
+  "description": "Don't climb. Kick. Then roll. ❄️\n\nFollow Last Lobby for a new story every day.\n\n#Shorts #survival #storytime",
+  "tags": [
+   "shorts",
+   "survival",
+   "story",
+   "animation",
+   "ice"
+  ],
+  "uploaded": true,
+  "scheduled_for": "2026-12-16T14:00:00+03:00",
+  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
+ },
+ {
+  "file": "videos/in_this_world_every_kind_act_grows_a_flower.mp4",
+  "title": "In This World, Every Kind Act Grows a Flower 🌸",
+  "description": "One small kindness can grow a whole garden. 🌸\n\nFollow Last Lobby for a new story every day.\n\n#Shorts #storytime #animation",
+  "tags": [
+   "shorts",
+   "story",
+   "animation",
+   "kindness",
+   "wholesome"
+  ],
+  "uploaded": true,
+  "scheduled_for": "2026-12-16T15:00:00+03:00",
+  "note": "scheduled directly via Windsor on 2026-12-15 - do NOT upload again"
  }
 ]
