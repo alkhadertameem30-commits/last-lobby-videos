@@ -78,6 +78,13 @@ void render(int W,int H,float focal,int n,const float*tri,
                     float fx=w[0]/2.f-floorf(w[0]/2.f), fz=w[2]/2.f-floorf(w[2]/2.f);
                     if(fx<0.025f||fz<0.025f) s*=0.75f;
                     for(int j=0;j<3;j++) base[j]*=s; }
+                else if(mat==3){ float an[3]={fabsf(nr[0]),fabsf(nr[1]),fabsf(nr[2])};
+                    int ax=an[0]>an[1]&&an[0]>an[2]?0:(an[1]>an[2]?1:2);
+                    int q[3]; for(int j=0;j<3;j++) q[j]=(j==ax)?0:(int)floorf(w[j]*8.f+1000.f);
+                    unsigned h=(unsigned)(q[0]*73856093u)^(unsigned)(q[1]*19349663u)^(unsigned)(q[2]*83492791u); h^=h>>13; h*=0x5bd1e995u; h^=h>>15;
+                    float s=0.80f+0.34f*((h&255)/255.f);
+                    float fx=w[(ax+1)%3]*8.f, fy=w[(ax+2)%3]*8.f; fx-=floorf(fx); fy-=floorf(fy);
+                    for(int j=0;j<3;j++) base[j]*=s; }
                 else if(mat==2){ float u=w[0]+w[2]; float row=floorf(w[1]/0.8f);
                     float fy=w[1]/0.8f-row, fu=u/1.8f+((int)row&1)*0.5f; fu-=floorf(fu);
                     if(fy<0.07f||fu<0.03f) for(int j=0;j<3;j++) base[j]*=0.62f; }

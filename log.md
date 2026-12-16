@@ -17,3 +17,7 @@ Titles used: "He Stopped Struggling in Quicksand and It Saved Him", "In This Wor
 CORRECTION: Windsor free plan allows only 1 YouTube upload per day (resets midnight Pacific = 11:00 Jordan time). Only quicksand (id WZfpa-10ZsA) got scheduled (12:00 on Dec 16). one_rewind, thin ice, kind flower and number_above_your_head are still queued (uploaded:false) with preferred_slot times.
 
 Tameem is uploading one_rewind, thin ice, kind flower and number_above_your_head himself in YouTube Studio. Marked uploaded:true so the daily task skips them.
+
+## 2026-12-16 Blip (voxel-style story)
+- more9.py: original blocky characters (Blip, Rex), cave/lava cross-section world, word-by-word captions. r.c gained mat=3 (pixel-noise block texture); rebuild r.so after pulling.
+- Waiting on the Bill mp3 for scripts/batch3.txt (blip_never_dig_down) before rendering.
