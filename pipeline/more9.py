@@ -334,7 +334,29 @@ shorts.VIDEOS = VIDEOS9
 shorts.__dict__.update({n_: f for n_, f in list(globals().items()) if callable(f) and n_[:2] == 'b_'})
 shorts.frame = frame9
 
+def voice_own():
+    """built-in Kokoro voice (Claude's own voice) -> seg/<name>/vNN.wav + plan"""
+    from kokoro_onnx import Kokoro
+    k = Kokoro('tts/kokoro-v1.0.onnx', 'tts/voices-v1.0.bin')
+    style = .6*k.get_voice_style('am_puck') + .4*k.get_voice_style('am_michael')
+    plans = {}
+    for name,V in VIDEOS9.items():
+        os.makedirs(f'seg/{name}', exist_ok=True); plan = []
+        for i,(fn,text,tail,fx) in enumerate(V['lines']):
+            a, sr = k.create(text, voice=style, speed=1.0, lang='en-us')
+            loud = np.flatnonzero(np.abs(a) > .008); a = a[max(0,loud[0]-240):loud[-1]+960]
+            sf.write(f'seg/{name}/v{i:02d}.wav', a, sr)
+            dur = round((len(a)/sr + .06 + tail)*shorts.FPS)/shorts.FPS
+            words = text.split(); wt = [len(w.strip('.,!?'))+2.0 for w in words]
+            gp = [6.0 if w[-1] in '.!?' or w.endswith('...') else 3.0 if w[-1]==',' else 0 for w in words]; gp[-1] = 0
+            tot = sum(wt)+sum(gp); at = .03; times = []
+            for w,a_,g in zip(words,wt,gp): times.append((at, w.replace('...','').strip())); at += len(a)/sr*(a_+g)/tot
+            plan.append((fn, dur, times, len(a)/sr))
+        plans[name] = plan; print(name, round(sum(p[1] for p in plan),1))
+    old = pickle.load(open('seg/plans.pkl','rb')); old.update(plans); pickle.dump(old, open('seg/plans.pkl','wb'))
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'voice': voice_own(); sys.exit()
     mode = sys.argv[1]; only = sys.argv[2:] or list(VIDEOS9)
     if mode == 'demo':        # no audio yet: fake plan with fixed durations
         name = 'blip_never_dig_down'; durs = [4.4,2.4,3.2,4.4,4.0,2.8,3.2,4.4,2.2,3.0,4.6,5.0]
