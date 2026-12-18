@@ -11,7 +11,9 @@
    "desert"
   ],
   "uploaded": true,
-  "note": "uploaded manually by Tameem on 2026-12-15"
+  "note": "uploaded manually by Tameem on 2026-12-15",
+  "instagram_media_id": "18118673372335310",
+  "instagram_posted": true
  },
  {
   "file": "videos/in_this_world_100_words.mp4",
@@ -25,7 +27,9 @@
    "emotional"
   ],
   "uploaded": true,
-  "note": "uploaded manually by Tameem on 2026-12-15"
+  "note": "uploaded manually by Tameem on 2026-12-15",
+  "instagram_media_id": "17971966476248805",
+  "instagram_posted": true
  },
  {
   "file": "videos/he_stopped_fighting_the_ocean.mp4",
@@ -39,7 +43,9 @@
    "ocean"
   ],
   "uploaded": true,
-  "note": "uploaded manually by Tameem on 2026-12-15"
+  "note": "uploaded manually by Tameem on 2026-12-15",
+  "instagram_media_id": "18151624420599454",
+  "instagram_posted": true
  },
  {
   "file": "videos/in_this_world_one_wish.mp4",
@@ -53,7 +59,9 @@
    "friendship"
   ],
   "uploaded": true,
-  "note": "uploaded manually by Tameem on 2026-12-15"
+  "note": "uploaded manually by Tameem on 2026-12-15",
+  "instagram_media_id": "18137047558837035",
+  "instagram_posted": true
  },
  {
   "file": "videos/the_number_above_your_head.mp4",
@@ -68,7 +76,9 @@
   ],
   "uploaded": true,
   "preferred_slot": "2026-12-16T16:00:00+03:00",
-  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again",
+  "instagram_media_id": "18139981891667288",
+  "instagram_posted": true
  },
  {
   "file": "videos/he_stopped_struggling_in_quicksand.mp4",
@@ -85,7 +95,9 @@
   "scheduled_for": "2026-12-16T12:00:00+03:00",
   "note": "scheduled via Windsor for 2026-12-16 12:00 Jordan time - do NOT upload again",
   "video_id": "WZfpa-10ZsA",
-  "publish_at": "2026-12-16T12:00:00+03:00"
+  "publish_at": "2026-12-16T12:00:00+03:00",
+  "instagram_media_id": "18050630762828172",
+  "instagram_posted": true
  },
  {
   "file": "videos/in_this_world_one_rewind.mp4",
@@ -100,7 +112,9 @@
   ],
   "uploaded": true,
   "preferred_slot": "2026-12-16T13:00:00+03:00",
-  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again",
+  "instagram_media_id": "18060856331583661",
+  "instagram_posted": true
  },
  {
   "file": "videos/he_fell_through_the_ice.mp4",
@@ -115,7 +129,9 @@
   ],
   "uploaded": true,
   "preferred_slot": "2026-12-16T14:00:00+03:00",
-  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again",
+  "instagram_media_id": "17992922904087257",
+  "instagram_posted": true
  },
  {
   "file": "videos/in_this_world_every_kind_act_grows_a_flower.mp4",
@@ -130,6 +146,22 @@
   ],
   "uploaded": true,
   "preferred_slot": "2026-12-16T15:00:00+03:00",
-  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again"
+  "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again",
+  "instagram_posted": false
+ },
+ {
+  "file": "videos/short_9_blip_never_dig_down_voxel.mp4",
+  "title": "Blip Heard Knocking Underground for 100 Days. Then He Dug Down ⛏️",
+  "description": "For one hundred days, Blip heard knocking from underground. So he grabbed his pickaxe and started digging down. ⛏️\n\nFollow Last Lobby for a new story every day.\n\n#Shorts #story #animation",
+  "tags": [
+   "shorts",
+   "story",
+   "animation",
+   "minecraft"
+  ],
+  "uploaded": true,
+  "note": "already on YouTube (uploaded by Tameem as 'blip never dig down', 2026-12-16) - do NOT upload to YouTube again",
+  "youtube_video_id": "6A1P37QtWh8",
+  "instagram_posted": false
  }
 ]

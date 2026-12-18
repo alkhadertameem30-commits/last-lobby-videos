@@ -21,3 +21,8 @@ Tameem is uploading one_rewind, thin ice, kind flower and number_above_your_head
 ## 2026-12-16 Blip (voxel-style story)
 - more9.py: original blocky characters (Blip, Rex), cave/lava cross-section world, word-by-word captions. r.c gained mat=3 (pixel-noise block texture); rebuild r.so after pulling.
 - Waiting on the Bill mp3 for scripts/batch3.txt (blip_never_dig_down) before rendering.
+
+## 2026-12-18 Instagram cross-posting (account lastlobby67, via Windsor)
+Posted as Reels (captions = title + description, #Shorts swapped for #Reels): desert, 100 words, ocean, one wish, number above your head, quicksand, one rewind, thin ice. queue.json now has instagram_posted / instagram_media_id per item.
+NOT posted yet: kind flower and Blip (Instagram returned "log in to instagram.com and follow the instructions" - the account needs a manual check on instagram.com). The cross-post task retries them once that is cleared.
+Rule from Tameem: every Short that goes up on YouTube must also go up on Instagram.
