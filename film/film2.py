@@ -261,7 +261,7 @@ def s_feet2(t, T):
 def s_quiet(t, T):
     house_open(t); a = P('albert', True); g = seg(t, .4, 1.6); a.at(HX, -.5, .05, .14).idle(t, amp=.25, head=(.14, .25*math.sin(t*1.3), .05), ls=(.1, .05), rs=(.1, .05)); a.face('sad' if t % 1.9 > .14 else 'closed', 'worry' if t > 1.3 else 'flat', .3, .03); S.cam_(t/T, H((.3, -4.7, 2.05)), H((0, -.5, 1.98)), H((.1, -3.6, 2.05)), H((0, -.5, 2.05)), lens=42)
 def s_wipe(t, T):
-    house_open(t); a = P('albert', True); k = seg(t, .05, .4)*(1-seg(t, 1.35, 1.75)); a.at(HX, -.5, .05, .14).idle(t, amp=.3, head=(.12*k, .15*k, .06), rs=(2.05*k, -.32*k), re=1.95*k+.12*k*math.sin(t*12), ls=(.1, .05)); a.face('closed' if t < 1.4 else 'sad', 'smile', .22, .03); S.cam_(t/T, H((.2, -4.4, 2.05)), H((0, -.5, 1.98)), H((.1, -4.0, 2.05)), H((0, -.5, 2.0)), lens=41)
+    house_open(t); a = P('albert', True); k = seg(t, .05, .4)*(1-seg(t, 1.35, 1.75)); a.at(HX, -.5, .05, .14).idle(t, amp=.3, head=(.12*k, .15*k, .06), rs=(1.45*k, -.62*k), re=1.55*k+.14*k*math.sin(t*12), ls=(.1, .05)); a.face('closed' if t < 1.4 else 'sad', 'smile', .22, .03); S.cam_(t/T, H((.2, -4.4, 2.05)), H((0, -.5, 1.98)), H((.1, -4.0, 2.05)), H((0, -.5, 2.0)), lens=41)
 def s_end(t, T):
     house_open(t); a = P('albert', True); 
     if t < 1.35: a.at(HX, -.5, .02, .14).idle(t, amp=.6, head=(-.03, 0, .07), ls=(.6, .3), rs=(.6, .3), le=1.1, re=1.1); a.talk(t, S.spk(91, 92.4) or .05 < t < 1.2, 'grin', 'sad' if t < .5 else 'open', .1, .05); S.cam_(t/1.35, H((.15, -4.3, 2.05)), H((0, -.5, 1.98)), H((.1, -4.0, 2.05)), H((0, -.5, 2.0)), lens=41)

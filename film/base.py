@@ -72,7 +72,7 @@ class Stage:
         """put a prop in a hand"""
         bpy.context.view_layer.update(); p = actor.J[side][4].matrix_world @ Vector(off); return s.O(prop, tuple(p), rot, sc)
     def frame(s, gt):
-        s.gt = gt; s.used = set(); i = max(k for k, x in enumerate(s.shots) if x[0] <= gt+1e-6); a, fn = s.shots[i]; b = s.shots[i+1][0] if i+1 < len(s.shots) else s.end; fn(gt-a, b-a)
+        s.gt = gt; s.used = set(); s.cam.data.clip_start = .05; i = max(k for k, x in enumerate(s.shots) if x[0] <= gt+1e-6); a, fn = s.shots[i]; b = s.shots[i+1][0] if i+1 < len(s.shots) else s.end; fn(gt-a, b-a)
         for n, o in s.actors.items():
             if 'a:'+n not in s.used: o.root.location = (0, 0, -80)
         for n, o in s.props.items():

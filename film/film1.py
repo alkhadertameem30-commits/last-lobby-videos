@@ -66,7 +66,7 @@ def snowfall(st):
             for dz in (0, 10): b = len(V); V += [(x+c.x*r, y+c.y*r, z+dz+c.z*r) for c in sv]; F += [[b+q for q in f] for f in sf]
         me.from_pydata(V, [], F); me.materials.append(glow('flake', '#ffffff', .35)); o = bpy.data.objects.new('sn', me); bpy.context.scene.collection.objects.link(o); o.visible_shadow = False; st.props[f'sn{k}'] = o
 def snowing(st, x=0, y=0, dens=1):
-    T = st.gt
+    T = st.gt; st.cam.data.clip_start = 2.4   # no giant flakes right in front of the lens
     for k in range(2): v = (1.15, .8)[k]; st.O(f'sn{k}', (x+.5*math.sin(T*.5+k), y+.4*math.cos(T*.4+k), -((T*v) % 10)))
 
 def interior(st):
