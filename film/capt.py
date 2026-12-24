@@ -2,7 +2,7 @@
 import sys, json, re, difflib, subprocess, numpy as np, cv2, os
 from PIL import Image, ImageDraw, ImageFont
 H=os.path.dirname(os.path.abspath(__file__)); FPS=30
-KEY={'1':'except me|empty|one short|okay|shaking|forget|horse|midnight|terrible|laughed|YOUR|nobody|Sixty|HER|her|three|third|short|light|giant|tree|Wren|town','2':'lost|every single|why|shoe|Biscuit|home|nobody|pancakes|two|stories|bad|early|friend|lonely|sir|everybody|whole town|one|feet|eyes|more|knew|found'}
+KEY={'1':'except me|empty|one short|okay|shaking|forget|horse|midnight|terrible|laughed|nobody|sixty|third|light|giant|every single box|town','2':'lost|every single|why|shoe|Biscuit|home|nobody|pancakes|two|stories|bad|early|friend|lonely|sir|everybody|whole town|one|feet|eyes|more|knew|found'}
 def words(n):
     s=re.sub(r'\[.*?\]','',open(f'{H}/s{n}.txt').read()); T=[w for w in s.replace('...','… ').split() if re.search(r'\w',w)]
     W=json.load(open(f'{H}/w{n}.json')); k=lambda x: re.sub(r"[^a-z0-9']",'',x.lower().replace('’',"'")); a=[k(x) for x in T]; b=[k(x[0]) for x in W]; out=[]
@@ -12,6 +12,8 @@ def words(n):
             t0=W[j1][1] if j1<j2 else (W[j1-1][2] if j1 else 0); t1=W[j2-1][2] if j1<j2 else (W[j2][1] if j2<len(W) else t0+.3); m=i2-i1; out+=[[T[i1+q],t0+(t1-t0)*q/m,t0+(t1-t0)*(q+1)/m] for q in range(m)]; print('fix',T[i1:i2],W[j1:j2])
     for i in range(len(out)-1):
         g=out[i+1][1]-out[i][2]; out[i][2]=out[i+1][1] if g<.35 else out[i][2]+.22
+    for i in range(1,len(out)):          # nothing flashes by faster than 0.13 s
+        if out[i-1][2]-out[i-1][1]<.13: out[i-1][2]=out[i-1][1]+.13; out[i][1]=max(out[i][1],out[i-1][2]); out[i][2]=max(out[i][2],out[i][1]+.06)
     return out
 def sprite(t,yel,size=132):
     t=re.sub(r'[“”".,…]','',t).strip(); f=ImageFont.truetype(f'{H}/Poppins-Bold.ttf',size); 
@@ -24,7 +26,7 @@ def keyset(n,W):
             if c[i:i+len(k)]==k: ks.update(range(i,i+len(k)))
     return ks
 class Cap:
-    def __init__(s,n): s.W=words(n); s.k=keyset(n,s.W); s.c={}
+    def __init__(s,n): s.W=words(n); s.k=keyset(n,s.W)|{i for i,w in enumerate(s.W) if w[0] in('HER','YOUR')}; s.c={}
     def draw(s,img,t,sc=1.):
         i=next((i for i,w in enumerate(s.W) if w[1]-.03<=t<w[2]-.03),None)
         if i is None: return img
