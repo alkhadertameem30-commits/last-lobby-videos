@@ -1,0 +1,41 @@
+"""python3 capt.py N framesdir out.mp4 [first last]  -> adds word captions, one word at a time"""
+import sys, json, re, difflib, subprocess, numpy as np, cv2, os
+from PIL import Image, ImageDraw, ImageFont
+H=os.path.dirname(os.path.abspath(__file__)); FPS=30
+KEY={'1':'except me|empty|one short|okay|shaking|forget|horse|midnight|terrible|laughed|YOUR|nobody|Sixty|HER|her|three|third|short|light|giant|tree|Wren|town','2':'lost|every single|why|shoe|Biscuit|home|nobody|pancakes|two|stories|bad|early|friend|lonely|sir|everybody|whole town|one|feet|eyes|more|knew|found'}
+def words(n):
+    s=re.sub(r'\[.*?\]','',open(f'{H}/s{n}.txt').read()); T=[w for w in s.replace('...','… ').split() if re.search(r'\w',w)]
+    W=json.load(open(f'{H}/w{n}.json')); k=lambda x: re.sub(r"[^a-z0-9']",'',x.lower().replace('’',"'")); a=[k(x) for x in T]; b=[k(x[0]) for x in W]; out=[]
+    for tag,i1,i2,j1,j2 in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes():
+        if tag=='equal' or (tag=='replace' and i2-i1==j2-j1): out+=[[T[i],W[j][1],W[j][2]] for i,j in zip(range(i1,i2),range(j1,j2))]
+        elif tag in('replace','delete'):
+            t0=W[j1][1] if j1<j2 else (W[j1-1][2] if j1 else 0); t1=W[j2-1][2] if j1<j2 else (W[j2][1] if j2<len(W) else t0+.3); m=i2-i1; out+=[[T[i1+q],t0+(t1-t0)*q/m,t0+(t1-t0)*(q+1)/m] for q in range(m)]; print('fix',T[i1:i2],W[j1:j2])
+    for i in range(len(out)-1):
+        g=out[i+1][1]-out[i][2]; out[i][2]=out[i+1][1] if g<.35 else out[i][2]+.22
+    return out
+def sprite(t,yel,size=132):
+    t=re.sub(r'[“”".,…]','',t).strip(); f=ImageFont.truetype(f'{H}/Poppins-Bold.ttf',size); 
+    while f.getlength(t)>860: size-=4; f=ImageFont.truetype(f'{H}/Poppins-Bold.ttf',size)
+    w=int(f.getlength(t))+80; h=int(size*1.75); im=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(im); d.text((w/2+3,h/2+8),t,font=f,fill=(0,0,0,150),anchor='mm',stroke_width=17,stroke_fill=(0,0,0,150)); d.text((w/2,h/2),t,font=f,fill=(255,214,46,255) if yel else (255,255,255,255),anchor='mm',stroke_width=15,stroke_fill=(12,10,14,255)); return np.array(im)
+def keyset(n,W):
+    ks=set(); K=[x.lower().split() for x in KEY[str(n)].split('|')]; c=[re.sub(r"[^a-z']",'',w[0].lower()) for w in W]
+    for i in range(len(c)):
+        for k in K:
+            if c[i:i+len(k)]==k: ks.update(range(i,i+len(k)))
+    return ks
+class Cap:
+    def __init__(s,n): s.W=words(n); s.k=keyset(n,s.W); s.c={}
+    def draw(s,img,t,sc=1.):
+        i=next((i for i,w in enumerate(s.W) if w[1]-.03<=t<w[2]-.03),None)
+        if i is None: return img
+        if i not in s.c: s.c[i]=sprite(s.W[i][0],i in s.k)
+        a=t-s.W[i][1]+.03; z=(.72+.40*min(1,a/.07) if a<.07 else 1.12-.12*min(1,(a-.07)/.07))*sc*img.shape[1]/1080
+        sp=cv2.resize(s.c[i],None,fx=z,fy=z,interpolation=cv2.INTER_AREA if z<1 else cv2.INTER_LINEAR); h,w=sp.shape[:2]; x=(img.shape[1]-w)//2; y=int(img.shape[0]*.70)-h//2; x0=max(0,x); sp=sp[:,x0-x:x0-x+img.shape[1]-x0]; w=sp.shape[1]
+        r=img[y:y+h,x0:x0+w].astype(np.float32); al=sp[...,3:4].astype(np.float32)/255; img[y:y+h,x0:x0+w]=(r*(1-al)+sp[...,:3]*al).astype(np.uint8); return img
+if __name__=='__main__':
+    n,d,out=sys.argv[1:4]; C=Cap(n); N=len([f for f in os.listdir(d) if f.endswith('.jpg')]); p=None
+    for i in range(N):
+        im=cv2.cvtColor(cv2.imread(f'{d}/{i:05d}.jpg'),cv2.COLOR_BGR2RGB); im=C.draw(im,i/FPS)
+        if p is None: p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{im.shape[1]}x{im.shape[0]}','-r',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','18','-maxrate','7M','-bufsize','14M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',out],stdin=subprocess.PIPE)
+        p.stdin.write(im.tobytes())
+    p.stdin.close(); print(p.wait(),N)
