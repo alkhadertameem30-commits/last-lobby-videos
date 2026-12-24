@@ -66,7 +66,7 @@ def snowfall(st):
             for dz in (0, 10): b = len(V); V += [(x+c.x*r, y+c.y*r, z+dz+c.z*r) for c in sv]; F += [[b+q for q in f] for f in sf]
         me.from_pydata(V, [], F); me.materials.append(glow('flake', '#ffffff', .35)); o = bpy.data.objects.new('sn', me); bpy.context.scene.collection.objects.link(o); o.visible_shadow = False; st.props[f'sn{k}'] = o
 def snowing(st, x=0, y=0, dens=1):
-    T = st.gt; st.cam.data.clip_start = 2.4   # no giant flakes right in front of the lens
+    T = st.gt
     for k in range(2): v = (1.15, .8)[k]; st.O(f'sn{k}', (x+.5*math.sin(T*.5+k), y+.4*math.cos(T*.4+k), -((T*v) % 10)))
 
 def interior(st):
@@ -188,7 +188,7 @@ def s_ok(t, T):
     for i, n in enumerate(('max', 'lily', 'baker')): a = S.P(n); a.at((-1.9, 1.9, -2.7)[i], (-2.4, -2.3, -1.2)[i], (.35, -.35, .4)[i]).idle(t, i, amp=.3); a.face('sad', 'flat', .2)
     S.cam_(t/T, (.15, -10.2, 1.72), (0, -6, 1.75), (0, -8.95, 1.72), (0, -6, 1.72), lens=44, dof=(0, -6.2, 1.8), f=2.6)
 def s_walk(t, T):
-    night(S); snowing(S, 0, -4); f = S.P('finn'); y = -9.4+t*1.05; f.at(-.55-.1*t, y+1.8, pi+.3).walk(t, 1.25, head=(.28*(1-seg(t, 1.9, 2.5)), -.55*seg(t, 1.9, 2.5), 0), arms=.3); 
+    night(S); snowing(S, 0, -4); S.cam.data.clip_start = 2.2; f = S.P('finn'); y = -9.4+t*1.05; f.at(-.55-.1*t, y+1.8, pi+.3).walk(t, 1.25, head=(.28*(1-seg(t, 1.9, 2.5)), -.55*seg(t, 1.9, 2.5), 0), arms=.3); 
     S.Lt('winl', 420, (-6.4, 9.0, 2.0)); S.Lt('t0', 120, (-9.8*math.sin(2*pi*1.5/11)*1, 9.8*math.cos(2*pi*1.5/11), 3.2)); S.Lt('t1', 90, (-3.4, -4.4, 3.6)); S.cam_(t/T, (.6, -13.0, 1.8), (-3.6, 2, 2.3), (.5, -10.4, 1.9), (-5.6, 5, 2.5), lens=33, lens1=48)
 def lamp_in(k=1.): inside(S, k); set_glow('bulb', 16)
 def shaky(t, w, amt=1.):
