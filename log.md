@@ -30,3 +30,4 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 
 ## 2026-12-25 3D story films (branch film)
 - "Every Kid Got A Present Except Me" uploaded public via Windsor (id ZLhg1UYjLXo), custom thumbnail set. Its mp4 is at video_url in queue.json, not in the repo.
+- "This Dog Got Lost Every Day" is finished (https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/c36b914c-3ca7-446a-a61c-c3e457ab7874.mp4) but hit the 1-a-day upload limit. Claude uploads it from the chat on 2026-12-26 at 11:05; it is not in queue.json until then.
