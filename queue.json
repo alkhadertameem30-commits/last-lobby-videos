@@ -163,5 +163,24 @@
   "note": "already on YouTube (uploaded by Tameem as 'blip never dig down', 2026-12-16) - do NOT upload to YouTube again",
   "youtube_video_id": "6A1P37QtWh8",
   "instagram_posted": false
+ },
+ {
+  "file": "(not in repo - see video_url)",
+  "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/ba3f58c3-a0f3-4ebb-9f52-fb54fbbb3413.mp4",
+  "title": "Every Kid Got A Present Except Me. Then I Saw Her Light On.",
+  "description": "Old Mrs. Wren makes a toy for every kid in town. This year, she was one short.\n\nWho would you give the first box to? 🎁\n\n#Shorts #storytime #kindness",
+  "tags": [
+   "shorts",
+   "storytime",
+   "kindness",
+   "animation",
+   "christmas story",
+   "wholesome"
+  ],
+  "uploaded": true,
+  "youtube_video_id": "ZLhg1UYjLXo",
+  "published": "2026-12-25T14:00:00+03:00",
+  "note": "3D film, code on branch film. Live on YouTube since 2026-12-25 - do NOT upload again. For Instagram use video_url instead of the raw GitHub address.",
+  "instagram_posted": false
  }
 ]

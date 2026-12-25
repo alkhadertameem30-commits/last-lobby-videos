@@ -26,3 +26,7 @@ Tameem is uploading one_rewind, thin ice, kind flower and number_above_your_head
 Posted as Reels (captions = title + description, #Shorts swapped for #Reels): desert, 100 words, ocean, one wish, number above your head, quicksand, one rewind, thin ice. queue.json now has instagram_posted / instagram_media_id per item.
 NOT posted yet: kind flower and Blip (Instagram returned "log in to instagram.com and follow the instructions" - the account needs a manual check on instagram.com). The cross-post task retries them once that is cleared.
 Rule from Tameem: every Short that goes up on YouTube must also go up on Instagram.
+
+
+## 2026-12-25 3D story films (branch film)
+- "Every Kid Got A Present Except Me" uploaded public via Windsor (id ZLhg1UYjLXo), custom thumbnail set. Its mp4 is at video_url in queue.json, not in the repo.
