@@ -33,4 +33,5 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 - "This Dog Got Lost Every Day" is finished (https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/c36b914c-3ca7-446a-a61c-c3e457ab7874.mp4) but hit the 1-a-day upload limit. Claude uploads it from the chat on 2026-12-26 at 11:05; it is not in queue.json until then.
 
 ## 2026-12-25 Commercial for Crush 1 Million Cans
-- 28 s promo, finished: https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/a4272550-6c76-4af2-82fb-7cae29190e30.mp4 , thumbnail thumbs/thumb_crush_ad.jpg. Claude uploads it from the chat on 2026-12-27 at 11:05, public at 12:00 Amman. It is not in queue.json until then.
+- 28 s promo, finished: https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/c49de42e-34a0-4e7c-90c9-f0ad0c020d2f.mp4 , thumbnail thumbs/thumb_crush_ad.jpg. Claude uploads it from the chat on 2026-12-27 at 11:05, public at 12:00 Amman. It is not in queue.json until then.
+- Tameem asked for the Liam voice (2026-12-25): the address above is the Liam version and is the ONLY one to upload. Do not upload the older Bill version (file a4272550...), even if the Sunday reminder text still names it.
