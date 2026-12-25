@@ -131,7 +131,9 @@ def P(n, off=False):
 def dogm(shoe_='shoe', sc=1.):
     """shoe in the dog's mouth"""
     d = S.dog; bpy.context.view_layer.update(); p = d.mouth.matrix_world.translation; y = d.root.rotation_euler[2]; S.O(shoe_, (p.x, p.y, p.z-.10), (0, .12, y+pi/2), sc)
-def D(): S.used.add('a:dog'); S.dog.root.scale = (1, 1, 1); return S.dog
+def D():
+    if 'a:dog' not in S.used: S.dog.root.location = (0, 0, -80)
+    S.used.add('a:dog'); S.dog.root.scale = (1, 1, 1); return S.dog
 
 # ------------------------------------------------------------ shots
 def s_hook(t, T):
