@@ -56,7 +56,9 @@ class Stage:
         if dof is not None: d.focus_distance = (Vector(dof)-p).length if isinstance(dof, (tuple, list, Vector)) else dof; d.aperture_fstop = f
     def P(s, n):
         if n not in s.actors: s.actors[n] = s.make(n)
-        s.used.add('a:'+n); a = s.actors[n]; a.root.scale = (a.scale,)*3; return a
+        a = s.actors[n]
+        if 'a:'+n not in s.used: a.root.location = (0, 0, -80)
+        s.used.add('a:'+n); a.root.scale = (a.scale,)*3; return a
     def O(s, n, loc=(0, 0, 0), rot=(0, 0, 0), sc=1.):
         s.used.add('p:'+n); o = s.props[n]; o.location = loc; o.rotation_euler = rot; o.scale = (sc,)*3 if not isinstance(sc, tuple) else sc; return o
     def Lt(s, n, energy, loc=None, color=None):
