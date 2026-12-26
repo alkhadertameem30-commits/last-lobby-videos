@@ -37,3 +37,4 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 - Tameem asked for the Liam voice (2026-12-25): the address above is the Liam version and is the ONLY one to upload. Do not upload the older Bill version (file a4272550...), even if the Sunday reminder text still names it.
 - 2026-12-26: Tameem moved the commercial to TODAY at 11:00 (11:01, right after the upload limit resets), PUBLIC straight away, Liam version (c49de42e). Game link goes in the description AND in a comment from the channel, pinned. The lost dog story moves to 2026-12-27 at 11:05.
 - 2026-12-26: Tameem also wants the commercial on Instagram (lastlobby67) today, right after YouTube. Use the Liam address, cover thumbs/thumb_crush_ad.jpg. Instagram needs reconnecting in Windsor first (password_changed).
+- 2026-12-26 10:02: Instagram (lastlobby67) is reconnected in Windsor and shows as active.
