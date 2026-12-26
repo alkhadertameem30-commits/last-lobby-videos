@@ -76,7 +76,7 @@ def pour(n, t, T, i=2, look=None):
     if t > .16: h = Vector(c.location); z = .62; S.O('strm', (h.x, h.y-.20, h.z-.03), (0, 0, 0), (1, 1, max(.01, (h.z-z)*seg(t, .16, .38))))
     for j in range(5): v = (t*2.4+j*.2) % 1; S.O(f'd{j}', (PX+(j-2)*.14*v*2, PY-.16-.15*v, .62+.5*v*(1-v)*2), sc=.8 if t > .35 else .001)
     return a
-def s_hook(t, T): sun(); flower(t=t); w = .3*math.sin(t*10); pop(t, e='happy' if t % 1.6 > 1.1 else 'open', m='grin', rs=(2.5, .25), re=.35+w); S.cam_(t/T, (.5, -5.9, 1.75), (0, 0, 1.36), (.2, -4.5, 1.8), (0, .3, 1.42), lens=31)
+def s_hook(t, T): sun(); flower(t=t); w = .3*math.sin(t*10); pop(t, e='happy' if t % 1.6 > 1.1 else 'open', m='grin', ls=(2.5, .25), le=.35+w); S.cam_(t/T, (.5, -5.0, 1.75), (0, 0, 1.33), (.2, -3.9, 1.8), (0, .3, 1.36), lens=32)
 def s_nobody(t, T):
     sun(); flower(t=t)
     for i, (n, x, y) in enumerate((('baker', -1.15, -3.0), ('teacher', .1, -2.7), ('post', 1.25, -3.1), ('nurse', -.55, -1.9), ('farmer', .75, -1.8))): a = kid(n, x, y, .1*(-x), t+i, 'idle', 'wide' if i % 2 else 'open', 'worry' if i % 2 else 'grin', rs=(1.0, -.15), re=1.0, head=(0, .5*math.sin(t*2.4+i), 0)); hcup(2+i, a)
