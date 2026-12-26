@@ -147,7 +147,8 @@
   "uploaded": true,
   "preferred_slot": "2026-12-16T15:00:00+03:00",
   "note": "Tameem uploads this one manually on 2026-12-15/16 - do NOT upload again",
-  "instagram_posted": false
+  "instagram_posted": true,
+  "instagram_media_id": "18142492411631750"
  },
  {
   "file": "videos/short_9_blip_never_dig_down_voxel.mp4",

@@ -40,3 +40,6 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 - 2026-12-26 10:02: Instagram (lastlobby67) is reconnected in Windsor and shows as active.
 - 2026-12-26 10:47: NEW FINAL commercial with the New Year Party (37 s, Liam): https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/8b2a96ac-3f4a-4c72-af0a-57343d8b8174.mp4 . Upload ONLY this one (not c49de42e, not a4272550), public at 11:01 on 2026-12-26, YouTube then Instagram, game link in description + pinned comment. The New Year Party is live in the game since 10:46 and ends 2027-01-08 00:00 UTC.
 - 2026-12-26 11:02: commercial PUBLIC on YouTube (0M22M7YRfUY), thumbnail set, game link commented and pinned. Also on Instagram (18086047847459282).
+
+## 2026-12-26 Instagram cross-post run
+- Posted "In This World, Every Kind Act Grows a Flower" to Instagram (media 18142492411631750).
