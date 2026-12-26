@@ -51,3 +51,5 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 - NEW Short "He Stole My Lunch Every Day. So I Put Hot Sauce In It." (1:54, Liam): https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/7a09a043-845a-415d-997c-5da9dbab43b6.mp4 , thumbnail thumbs/thumb_lunch.jpg. Claude uploads it from the chat on 2026-12-27 at 11:01, public at 12:00 Amman. Not in queue.json until then.
 - Lost dog story now has Liam's voice. Upload ONLY https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/aa0e8d73-22f8-4358-9c8d-f4e721148be2.mp4 (NOT c36b914c, that is the Bill version, even if the reminder text still names it). Moved to 2026-12-28 at 11:05 because YouTube uploads through Windsor are 1 a day and the lunch story takes Sunday's.
 - 5 more story Shorts are being made; Tameem said NOT to schedule them.
+
+- 2026-12-26 20:35: the 5 extra Shorts are finished (race, locker, new kid, lemonade, monster), all with Liam. Files and texts in posts5_not_scheduled.md. NOT scheduled and NOT in queue.json: the user said not to schedule them. Post one only when the user asks.
