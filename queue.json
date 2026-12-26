@@ -183,7 +183,8 @@
   "youtube_video_id": "ZLhg1UYjLXo",
   "published": "2026-12-25T14:00:00+03:00",
   "note": "3D film, code on branch film. Live on YouTube since 2026-12-25 - do NOT upload again. For Instagram use video_url instead of the raw GitHub address.",
-  "instagram_posted": false
+  "instagram_posted": true,
+  "instagram_media_id": "18113886482527621"
  },
  {
   "file": "(not in repo - see video_url)",
