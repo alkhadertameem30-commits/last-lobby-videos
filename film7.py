@@ -76,14 +76,14 @@ def pour(n, t, T, i=2, look=None):
     if t > .16: h = Vector(c.location); z = .62; S.O('strm', (h.x, h.y-.20, h.z-.03), (0, 0, 0), (1, 1, max(.01, (h.z-z)*seg(t, .16, .38))))
     for j in range(5): v = (t*2.4+j*.2) % 1; S.O(f'd{j}', (PX+(j-2)*.14*v*2, PY-.16-.15*v, .62+.5*v*(1-v)*2), sc=.8 if t > .35 else .001)
     return a
-def s_hook(t, T): sun(); flower(t=t); w = .3*math.sin(t*10); pop(t, e='happy' if t % 1.6 > 1.1 else 'open', m='grin', rs=(2.5, .25), re=.35+w); S.cam_(t/T, (.5, -5.6, 1.75), (0, 0, 1.75), (.2, -3.9, 1.8), (0, .3, 1.75), lens=31)
+def s_hook(t, T): sun(); flower(t=t); w = .3*math.sin(t*10); pop(t, e='happy' if t % 1.6 > 1.1 else 'open', m='grin', rs=(2.5, .25), re=.35+w); S.cam_(t/T, (.5, -5.9, 1.75), (0, 0, 1.36), (.2, -4.5, 1.8), (0, .3, 1.42), lens=31)
 def s_nobody(t, T):
     sun(); flower(t=t)
     for i, (n, x, y) in enumerate((('baker', -1.15, -3.0), ('teacher', .1, -2.7), ('post', 1.25, -3.1), ('nurse', -.55, -1.9), ('farmer', .75, -1.8))): a = kid(n, x, y, .1*(-x), t+i, 'idle', 'wide' if i % 2 else 'open', 'worry' if i % 2 else 'grin', rs=(1.0, -.15), re=1.0, head=(0, .5*math.sin(t*2.4+i), 0)); hcup(2+i, a)
     S.cam_(t/T, (.3, -8.6, 2.0), (0, -2.8, 2.05), (0, -7.9, 2.0), (0, -2.8, 2.1), lens=33)
 def s_name(t, T): sun(); c = since('She was six'); a = pop(t, e='wide' if c > .1 else 'open', m='grin', **(dict(rs=(2.2, .3), re=.4, ls=(2.0, .3), le=.4) if c > .05 else dict(rs=(1.0, -.4), re=1.6, ls=(1.0, -.4), le=1.6))); S.cam_(t/T, (.25, -2.6, 1.85), (0, .9, 1.80), (.1, -1.7, 1.85), (0, .9, 1.82), lens=35)
 def s_first(t, T): sun(); flower(t=t); pop(t, m='grin'); [kid(n, x, y, yw, t+x, 'walk', 'open', 'smile') for n, x, y, yw in (('baker', -4.5+t*.5, 3.5, pi/2-.3), ('lily', 5.5-t*.5, 2.2, -pi/2+.3), ('max', -5.5+t*.5, 6, pi/2-.2))]; S.cam_(t/T, (3.5, -13.5, 6.2), (0, 3, 2.6), (1.2, -8.0, 2.6), (0, 1, 1.9), lens=30)
-def s_coin(t, T): sun(); pop(t); u = seg(t, .15, .5, ein); S.O('coin', (.05, -.18, 1.62-.52*u+.12*math.sin(pi*clamp((t-.5)/.25))), (0, 0, t*9 if t < .5 else 0)); S.cam_(t/T, (.75, -2.5, 1.55), (.1, -.3, .95), (.5, -2.0, 1.45), (.1, -.3, .98), lens=36)
+def s_coin(t, T): sun(); pop(t); u = seg(t, .15, .5, ein); S.O('coin', (.05, -.18, 1.62-.52*u+.12*math.sin(pi*clamp((t-.5)/.25))), (0, 0, t*9 if t < .5 else 0)); S.cam_(t/T, (.75, -2.7, 1.55), (.1, -.3, .74), (.5, -2.3, 1.45), (.1, -.3, .76), lens=34)
 def s_bought(t, T): sun(); flower(t=t); pop(t, m='grin', rs=(1.5, .1), re=.2, head=(0, .4, 0)); a = kid('finn', -1.55, -.75, pi/2+.35-.25, t, 'idle', 'happy', 'grin', ls=(1.5, .0), le=.3); S.hold('coin', a, 'l', (0, -.05, -.12), (0, 0, .3), 1.2); S.cam_(t/T, (-1.9, -5.0, 1.75), (-.6, 0, 1.5), (-1.5, -4.5, 1.75), (-.6, 0, 1.5), lens=32)
 FX, FY = -1.7, -1.5
 def s_sip(t, T): sun(); pop(t, x=.1, e='wide', m='o', head=(0, .6, 0)); a = P('finn'); a.at(FX, FY, .25); k = seg(t, .05, .4); drink(a, k); a.face('closed' if t > .5 else 'open', 'smile', 0, .03); hcup(2, a, -.95*k); S.cam_(t/T, (FX+.5, -4.9, 1.75), (FX+.25, -1.2, 1.7), (FX+.3, -4.3, 1.75), (FX+.1, -1.3, 1.75), lens=36)
