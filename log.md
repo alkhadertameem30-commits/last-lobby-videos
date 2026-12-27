@@ -57,3 +57,5 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 - 2026-12-26 21:01: Tameem scheduled the lost dog Short on YouTube himself for 2026-12-27 11:00 Amman. Do NOT upload it to YouTube (ignore the 11:05 reminder and the Monday plan). The Instagram cross-post run takes it after it is public.
 
 - 2026-12-26 21:05: lost dog is on YouTube as X7TWJnFzq2I (uploaded by Tameem). Lunch story: tried to upload early, refused (0 left today). Tameem may upload it by hand tonight; the 11:01 run must check the channel first.
+
+- 2026-12-27 11:02: lunch story uploaded to YouTube as pZcVNO7Iapo, scheduled public 12:00 Amman. Lost dog (X7TWJnFzq2I) went public at 11:00. Both wait for the 12:10 Instagram run.
