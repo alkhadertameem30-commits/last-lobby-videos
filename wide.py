@@ -46,7 +46,7 @@ def run(w, h, smp, lim, films):
             def fine(i, j):
                 if j-i <= 3: return
                 F = D.calc(g[i], g[j], None); m = np.percentile(np.hypot(F[..., 0], F[..., 1])[:, side], 97); r = np.abs(cv2.remap(g[j], gx+F[..., 0], gy+F[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)-g[i])[:, side].mean()
-                if m > 3.0 or r > 3.2: q = (i+j)//2; pic(q); fine(i, q); fine(q, j)
+                if m > 9.0 or r > 7.0: q = (i+j)//2; pic(q); fine(i, q); fine(q, j)
             n = max(1, -(-(b-a)//12)); P = sorted({a+round((b-a)*q/n) for q in range(n+1)}); [pic(i) for i in P]; [fine(i, j) for i, j in zip(P, P[1:])]; tot += len(g); open(f'{d}/{k:03d}.done', 'w').close(); print(f, k, f'{a}-{b}', 'pictures', len(g), 'sum', tot, round((time.time()-t0)/tot, 2), flush=True)
         import bpy; S = None
     print('all done', tot, round(time.time()-t0), flush=True)
