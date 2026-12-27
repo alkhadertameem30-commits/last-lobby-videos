@@ -36,7 +36,9 @@ def frame_win(B, x, y, z, w, h, fr, g): B.box(g, (x, y, z), (w, .08, h), bevel=.
 def sign(B, s, x, y, z, w, h, bg, fg, size): B.box(plain(bg, .6), (x, y, z), (w, .12, h), bevel=.04); return (s, size, fg, (x, y-.075, z))
 def fin(B, T):
     o = B.done()
-    for s, size, fg, loc in T: text(s, size, fg, loc, parent=o, extrude=.012)
+    for s, size, fg, loc in T:
+        q = text(s, size, fg, loc, parent=o, extrude=.012)
+        if s == 'HOSPITAL': q.data.materials[0] = glow('hsgn', '#f2fbff', .25)
     return merge(o)
 def hospital(sn):
     B = Batch('hos'); w = plain('#eef2f4', .7); b = plain('#4aa3d8', .5); g = glow('hwin', '#ffe2a8', .2); B.box(w, (0, 0, 4.2), (16, 9, 8.4), bevel=.08); B.box(b, (0, 0, 8.5), (16.5, 9.5, .4), bevel=.05); B.box(w, (0, -5.4, 2.9), (6, 2.6, .35), bevel=.05); B.box(b, (0, -5.4, 3.15), (6.1, 2.7, .16), bevel=.03); [B.box(w, (x, -6.5, 1.4), (.3, .3, 2.8)) for x in (-2.7, 2.7)]
@@ -102,7 +104,7 @@ def stall(c, sgn='PIES'):
     T = [sign(B, sgn, 0, -.56, .52, 2.0, .62, '#fff3df', c, .44)]; return fin(B, T)
 def mailbox():
     B = Batch('mb'); b = plain('#2f6fc4', .4); B.box(b, (0, 0, .95), (.8, .7, 1.2), bevel=.08, seg=3); B.cyl(b, (0, 0, 1.55), .4, .7, (pi/2, 0, 0), n=28); B.box(plain('#1b2f55', .5), (0, -.37, 1.3), (.5, .03, .09)); B.box(plain('#ffffff', .6), (0, -.365, .95), (.5, .02, .3)); [B.box(b, (q*.3, r*.25, .2), (.1, .1, .4)) for q in (-1, 1) for r in (-1, 1)]; return merge(B.done())
-def build(season='autumn', after=False, W=1920, H=1080, smp=16, fest=False):
+def build(season='autumn', after=False, W=1920, H=1080, smp=16, fest=False, clear=False):
     MATS.clear(); import actors; actors._FM.clear(); S = Stage(W, H); S.engine('CYCLES', smp); sn = season == 'winter'; R = random.Random(5); S.world('day', '#4f8fd6', '#ffe9cc', .80, clouds=1); S.world('wday', '#7f9fc4', '#f0f3f8', .95, clouds=1); S.world('sunset', '#5a6fb0', '#ffb066', .75, clouds=1); S.world('night', '#0a1130', '#2b3c74', .55, stars=.0)
     GR = N('gnd'); gc = GR.coord(); pal = {'autumn': ('#7f9a45', '#a3ae55'), 'spring': ('#5fa64a', '#86c45c'), 'winter': ('#dfe8f2', '#f4f8fc')}[season]; GR.color(GR.ramp(GR.noise(gc, .16, 5), [(.35, pal[0]), (.62, pal[1])])); GR.rough(.95)
     if sn: GR.bump(GR.noise(gc, .9, 4), .25, .15)
@@ -154,7 +156,7 @@ def build(season='autumn', after=False, W=1920, H=1080, smp=16, fest=False):
     [put(CA[k], x, y, a, .13) for x, y, a, k in cars]; S.truck = put(truck(), 97.5, .6, 0, 0, rot=(pi/2-.04, 0, .35)); S.truck.location.z = 1.45
     if after:
         bx, by = LY.SPEC['bakery']['x'], LY.SPEC['bakery']['y']-3.5
-        [put(br, bx-5+i*2.9, by-3.3-.2*(i % 2), .06*(-1)**i, .1) for i in range(5) if i != 1]; [put(cr, x, y, a, .1) for x, y, a in ((bx+8.4, by-2.6, .3), (bx+7.7, by-1.3, .9), (-3, -4.5, .4), (35, 5.2, 1.0), (60, 2.5, .2))]; [put(br, 55+i*3, 6.2, .1*(-1)**i, .1) for i in range(4)]
+        [put(br, bx-5+i*2.9, by-3.3-.2*(i % 2), .06*(-1)**i, .1) for i in range(5) if i != 1 and not clear]; [put(cr, x, y, a, .1) for x, y, a in ((bx+8.4, by-2.6, .3), (bx+7.7, by-1.3, .9), (-3, -4.5, .4), (35, 5.2, 1.0), (60, 2.5, .2)) if not (clear and x < 0)]; [put(br, 55+i*3, 6.2, .1*(-1)**i, .1) for i in range(4)]
         P = Batch('pap'); m = plain('#f4efe2', .9); [P.box(m, (R.uniform(-85, 78), R.choice(LY.H_)+R.uniform(-5, 5), .17), (.45, .32, .015), (0, 0, R.uniform(0, 3)), bevel=0) for _ in range(150)]; P.done() if not sn else None
     return S
 def lamps(S, e, col='#ffc27a', only=None):
@@ -172,4 +174,6 @@ def light(S, m, season='autumn'):
     if m == 'sunset': S.mood('sunset', 3.6, (1, .58, .30), (1.18, 0, -1.25), .55, (.62, .60, 1), exp=.18, win=2.6, lamp=5.); lamps(S, 130); [set_glow(n, v) for n, v in (('hwin', 2.4), ('hdoor', 2.4), ('mwin', 2.4), ('mdoor', 2.4), ('bwin', 3.2), ('nwin', 2.6), ('plamp', 5))]
     if m in ('night', 'dark'):
         k = m == 'night'; S.mood('night', .55 if not sn else .7, (.45, .58, 1), (.9, 0, .7), .30 if not sn else .36, (.35, .48, 1), exp=.55, win=3.4 if k else .0, lamp=9. if k else 0); lamps(S, 260 if k else 0); [set_glow(n, v) for n, v in (('hwin', 3.2 if k else .0), ('hdoor', 3.0 if k else .0), ('mwin', 1.4 if k else 0), ('mdoor', 1.4 if k else 0), ('bwin', 5.0), ('nwin', 3.4 if k else 0), ('plamp', 8 if k else 0))]
+    if m != 'sign': set_glow('hsgn', .25 if m in ('day', 'sunset') else 2.2 if m == 'night' else .02)
     if m == 'off': light(S, 'dark', season); set_glow('bwin', 0.)
+    if m == 'sign': light(S, 'dark', season); set_glow('hsgn', 7.)
