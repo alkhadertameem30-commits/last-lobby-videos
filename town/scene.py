@@ -95,7 +95,14 @@ def boards():
 def barric():
     B = Batch('wl'); w = wood('#8a5a35'); d = wood('#5c3a22'); [B.box(w, (-1.25+i*.5, 0, 1.0+.14*(i % 2)), (.44, .16, 2.0), bevel=.03) for i in range(6)]; [B.box(d, (0, .15, z), (3.1, .14, .22), bevel=.02) for z in (.6, 1.5)]; [B.cyl(d, (q*1.1, .75, .75), .09, 1.9, (.75, 0, 0), n=8) for q in (-1, 1)]; return merge(B.done())
 def crate(): B = Batch('cr'); w = wood('#9a6b3f'); d = wood('#6b4529'); B.box(w, (0, 0, .55), (1.1, 1.1, 1.1), bevel=.04); [B.box(d, (0, q*.56, .55), (1.2, .07, .16), (0, r*.78, 0), bevel=.01) for q in (-1, 1) for r in (-1, 1)]; [B.box(d, (q*.52, r*.52, .55), (.14, .14, 1.16), bevel=.02) for q in (-1, 1) for r in (-1, 1)]; return merge(B.done())
-def build(season='autumn', after=False, W=1920, H=1080, smp=16):
+def stall(c, sgn='PIES'):
+    B = Batch('stl'); w = planks('#b57a43', .25, 'x'); d = wood('#7a4a2a'); B.box(w, (0, 0, .5), (3.0, 1.0, 1.0), bevel=.02); B.box(d, (0, 0, 1.03), (3.2, 1.2, .08), bevel=.02); [B.box(d, (q*1.45, .45, 1.6), (.1, .1, 3.2)) for q in (-1, 1)]
+    for i in range(8): m = plain(c if i % 2 else '#ffffff', .85); B.box(m, (-1.4+i*.4, -.05, 3.1), (.4, 1.7, .06), (.32, 0, 0), bevel=0); B.cyl(m, (-1.4+i*.4, -.87, 2.83), .2, .05, (pi/2, 0, 0), n=16)
+    for i, (x, y) in enumerate(((-1.1, -.2), (-.4, -.2), (.35, -.2), (1.1, -.2), (-.75, .25), (0, .25), (.75, .25))): B.cyl(plain('#d99a4a', .75, grain=.2), (x, y, 1.13), .29, .13, r2=.33, n=24); B.cyl(plain(('#c9324a', '#7a3fa0', '#ffb52e', '#e8604f', '#8a5a2a')[i % 5], .4), (x, y, 1.2), .26, .03, n=24); [B.box(plain('#e9b868', .75), (x, y, 1.225), (.5, .05, .02), (0, 0, a), bevel=0) for a in (0, pi/2)]
+    T = [sign(B, sgn, 0, -.56, .52, 2.0, .62, '#fff3df', c, .44)]; return fin(B, T)
+def mailbox():
+    B = Batch('mb'); b = plain('#2f6fc4', .4); B.box(b, (0, 0, .95), (.8, .7, 1.2), bevel=.08, seg=3); B.cyl(b, (0, 0, 1.55), .4, .7, (pi/2, 0, 0), n=28); B.box(plain('#1b2f55', .5), (0, -.37, 1.3), (.5, .03, .09)); B.box(plain('#ffffff', .6), (0, -.365, .95), (.5, .02, .3)); [B.box(b, (q*.3, r*.25, .2), (.1, .1, .4)) for q in (-1, 1) for r in (-1, 1)]; return merge(B.done())
+def build(season='autumn', after=False, W=1920, H=1080, smp=16, fest=False):
     MATS.clear(); import actors; actors._FM.clear(); S = Stage(W, H); S.engine('CYCLES', smp); sn = season == 'winter'; R = random.Random(5); S.world('day', '#4f8fd6', '#ffe9cc', .80, clouds=1); S.world('wday', '#7f9fc4', '#f0f3f8', .95, clouds=1); S.world('sunset', '#5a6fb0', '#ffb066', .75, clouds=1); S.world('night', '#0a1130', '#2b3c74', .55, stars=.0)
     GR = N('gnd'); gc = GR.coord(); pal = {'autumn': ('#7f9a45', '#a3ae55'), 'spring': ('#5fa64a', '#86c45c'), 'winter': ('#dfe8f2', '#f4f8fc')}[season]; GR.color(GR.ramp(GR.noise(gc, .16, 5), [(.35, pal[0]), (.62, pal[1])])); GR.rough(.95)
     if sn: GR.bump(GR.noise(gc, .9, 4), .25, .15)
@@ -108,7 +115,7 @@ def build(season='autumn', after=False, W=1920, H=1080, smp=16):
     for x in LY.V_:
         [g.box(WH, (x, i*5, .145), (.22, 2.4, .02), bevel=0) for i in range(-42, 43) if min(abs(i*5-q) for q in LY.H_) > 7]
         for y in LY.H_: [g.box(WH, (x-3.+k*1.0, y+q*5.4, .15), (.55, 1.6, .02), bevel=0) or g.box(WH, (x+q*5.2, y-3.3+k*1.1, .15), (1.6, .6, .02), bevel=0) for k in range(7) for q in (-1, 1)]
-    sq = (14, 18, 31, 24.5); g.box(PV, (sq[0], sq[1], .08), (sq[2], sq[3], .12), bevel=0); fx, fy = LY.FOUNT; g.cyl(cobble() if not sn else plain('#d3dbe5', .9, grain=.4), (fx, fy, .12), 8.0, .12, n=48); s_ = plain('#b9b2a4', .8); g.cyl(s_, (fx, fy, .5), 3.3, .8, n=40); g.cyl(plain('#5fb8e6', .1) if not sn else plain('#d6eaf5', .3), (fx, fy, .88), 2.9, .1, n=40); g.cyl(s_, (fx, fy, 1.3), .5, 1.8, n=20); g.cyl(s_, (fx, fy, 2.2), 1.5, .25, n=30); g.cyl(plain('#8fd4f2', .1) if not sn else snowmat(), (fx, fy, 2.36), 1.3, .1, n=30)
+    sq = (14, 18, 32.6, 24.5); g.box(PV, (sq[0], sq[1], .08), (sq[2], sq[3], .12), bevel=0); fx, fy = LY.FOUNT; g.cyl(cobble() if not sn else plain('#d3dbe5', .9, grain=.4), (fx, fy, .12), 8.0, .12, n=48); s_ = plain('#b9b2a4', .8); g.cyl(s_, (fx, fy, .5), 3.3, .8, n=40); g.cyl(plain('#5fb8e6', .1) if not sn else plain('#d6eaf5', .3), (fx, fy, .88), 2.9, .1, n=40); g.cyl(s_, (fx, fy, 1.3), .5, 1.8, n=20); g.cyl(s_, (fx, fy, 2.2), 1.5, .25, n=30); g.cyl(plain('#8fd4f2', .1) if not sn else snowmat(), (fx, fy, 2.36), 1.3, .1, n=30)
     # bridge
     g.box(st, (91, 0, -.32), (19.6, 11.6, .6), bevel=.03); [g.box(st, (91, q*5.6, .75), (20, .6, 1.5), bevel=.05) for q in (-1, 1)]; [g.box(st, (x, q*5.6, 1.0), (.9, .9, 2.2), bevel=.05) for x in (82, 88, 94, 100) for q in (-1, 1)]; [g.cyl(st, (x, 0, -1.2), .9, 11.6, (pi/2, 0, 0), n=20) for x in (87, 95)]
     pr = planks('#8a6a48', .3, 'x'); g.box(pr, (85.0, -22, -.35), (7.5, 2.4, .2), bevel=.02); [g.cyl(wood('#5c3a22'), (x, -22+q*1.1, -1.0), .14, 2.0, n=10) for x in (83, 85.5, 88) for q in (-1, 1)]
@@ -135,6 +142,11 @@ def build(season='autumn', after=False, W=1920, H=1080, smp=16):
     LF = [bare(i) for i in range(4)] if sn else [leafy((au if season == 'autumn' else sp)[i], i) for i in range(4)]; PI = [merge(tree(snow=sn, seed=i+4, pine=True, h=4.6+i*.9)) for i in range(2)]
     for x, y, i, s in LY.TREES: put(LF[i] if i < 4 else PI[i-4], x, y, x*3.1, s=s)
     for x, y, i, s in LY.WOOD: put(PI[i % 2] if (i > 1 if season != 'spring' else i > 1) else LF[(int(abs(x)) % 4)], x, y, x*3.1, s=s*1.15)
+    put(mailbox(), -12.6, 5.0, 0, .1)
+    if fest:
+        for i, (x, y, a, c) in enumerate(((4.0, 27.2, 0, '#e8455a'), (9.5, 27.6, 0, '#ff9d2e'), (15.0, 27.6, 0, '#7a4fa0'), (1.6, 21.0, -pi/2, '#3f9a5a'), (1.6, 15.5, -pi/2, '#3f86c9'))): put(stall(c), x, y, a, .1)
+        for p, q in (((-1, 6.4, 5.2), (29, 6.4, 5.2)), ((-1, 6.4, 5.2), (-1, 29, 5.2)), ((-1, 29, 5.2), (29, 29, 5.2)), ((-1, 6.4, 5.2), (LY.FOUNT[0], LY.FOUNT[1], 6.2)), ((29, 6.4, 5.2), (LY.FOUNT[0], LY.FOUNT[1], 6.2)), ((LY.FOUNT[0], LY.FOUNT[1], 6.2), (-1, 29, 5.2)), ((LY.FOUNT[0], LY.FOUNT[1], 6.2), (29, 29, 5.2))): bunting(p, q, n=26, sag=1.0)
+        po = Batch('pole'); [po.cyl(wood('#8a5a35'), (x, y, 2.7), .1, 5.4, n=10) for x, y in ((-1, 6.4), (29, 6.4), (-1, 29), (29, 29))]; po.cyl(wood('#8a5a35'), (*LY.FOUNT, 4.3), .08, 4.0, n=10); po.done()
     LP = merge(lamp_post(sn)); S.lampsL = []
     for x, y in LY.LAMPS: put(LP, x, y)
     BE = merge(bench(sn)); [put(BE, LY.FOUNT[0]+6.4*math.cos(a), LY.FOUNT[1]+6.4*math.sin(a), a+pi/2+pi) for a in (.2, 1.7, 3.2, 4.7)]
@@ -160,3 +172,4 @@ def light(S, m, season='autumn'):
     if m == 'sunset': S.mood('sunset', 3.6, (1, .58, .30), (1.18, 0, -1.25), .55, (.62, .60, 1), exp=.18, win=2.6, lamp=5.); lamps(S, 130); [set_glow(n, v) for n, v in (('hwin', 2.4), ('hdoor', 2.4), ('mwin', 2.4), ('mdoor', 2.4), ('bwin', 3.2), ('nwin', 2.6), ('plamp', 5))]
     if m in ('night', 'dark'):
         k = m == 'night'; S.mood('night', .55 if not sn else .7, (.45, .58, 1), (.9, 0, .7), .30 if not sn else .36, (.35, .48, 1), exp=.55, win=3.4 if k else .0, lamp=9. if k else 0); lamps(S, 260 if k else 0); [set_glow(n, v) for n, v in (('hwin', 3.2 if k else .0), ('hdoor', 3.0 if k else .0), ('mwin', 1.4 if k else 0), ('mdoor', 1.4 if k else 0), ('bwin', 5.0), ('nwin', 3.4 if k else 0), ('plamp', 8 if k else 0))]
+    if m == 'off': light(S, 'dark', season); set_glow('bwin', 0.)
