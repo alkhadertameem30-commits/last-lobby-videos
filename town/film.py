@@ -28,7 +28,7 @@ def o2(f):
     for (x, y), (w, yw, v) in zip(P0, ps): s = -1 if yw == 'W' else 1; X = x+s*v*f.t; walk(f, w, [(x, y), (x+s*40, y)], 0, v); q.append((X, y))
     k = min(5, int(f.t/.55)); X, Y = f.pt(q[k][0], q[k][1], .9); r = 78+10*math.sin(f.t*9); f.late.append(lambda: [cv2.ellipse(f.F, (int(X), int(Y)), (int(r), int(r)), f.t*140, a, a+58, (94, 212, 255), 9, cv2.LINE_AA) for a in (0, 90, 180, 270)]); hud(f, 1, None, 1000, 0); f.vig()
 @at(7.0)
-def o3(f): f.bg('nin_ad', (-41, 4), 17, (-42, 4), 15); walk(f, 'gary', [(-37.5, 5.3), (-60, 5.3)], 0, 1.7); X = -37.5-1.7*f.t; tag(f, X, 5.3, 2.2, 'GARY', 'mailman', .15, 0, -70); walk(f, 'c4', [(-47, -5), (-30, -5)], 0, 1.3); f.vig()
+def o3(f): f.bg('nin_ad', (-39.6, 5.0, .6), 11, (-41.2, 5.0, .6), 9.6); walk(f, 'gary', [(-37.5, 5.3), (-60, 5.3)], 0, 1.5); X = -37.5-1.5*f.t; tag(f, X, 5.3, 2.2, 'GARY', 'mailman', .15, 0, -70); walk(f, 'c4', [(-47, -5), (-30, -5)], 0, 1.3); f.vig()
 @at(9.0)
 def o3b(f): soft(f, 'nin_ad', (-41, 5), 18, 14, .92); bust(f, 'gary_wave', .5, 1.02, fps=11); f.vig()
 _ed = {}
@@ -37,7 +37,7 @@ def o4(f):
     f.bg('town_ad', (2, 6), 120, (0, 6), 104); u = seg(f.t, .9, 2.1); g = cv2.cvtColor(f.F, cv2.COLOR_BGR2GRAY); e = cv2.convertScaleAbs(cv2.Laplacian(cv2.GaussianBlur(g, (0, 0), 1.1), cv2.CV_16S, ksize=3), alpha=5.); b = cv2.merge([cv2.add(e, 92), cv2.add(cv2.convertScaleAbs(e, alpha=.9), 44), cv2.add(cv2.convertScaleAbs(e, alpha=.72), 22)]); x = int(W*1.15*u); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.array([[0, 0], [x, 0], [x-160, H], [0, H]])], 255); f.F = np.where(m[..., None] > 0, f.F, b).astype(np.uint8); 0 < u < 1 and cv2.line(f.F, (x, 0), (x-160, H), (255, 230, 150), 8, cv2.LINE_AA)
 @at(13.2)
 def o5(f):
-    f.bg('bak_ad', (-20, 5), 24, (-20.5, 5), 21.5); L = [('olsen', -25.5, 5.4, 'S', 'MRS. OLSEN', 'rye bread, sliced', .9), ('teacher', -19.6, 5.0, 'C', 'THE TEACHER', 'croissant', 1.8), ('pete', -14.2, 5.2, "S'", 'OFFICER PETE', 'bagel, extra butter', 2.7)]
+    f.bg('bak_ad', (-19.8, 5.6, .8), 17, (-19.8, 5.6, .8), 15.5); L = [('olsen', -25.5, 5.4, 'S', 'MRS. OLSEN', 'rye bread, sliced', .9), ('teacher', -19.6, 5.0, 'C', 'THE TEACHER', 'croissant', 1.8), ('pete', -14.2, 5.2, "S'", 'OFFICER PETE', 'bagel, extra butter', 2.7)]
     for w, x, y, yw, a, b, t0 in L: who(f, w, 'st', yw, x, y); tag(f, x, y, 2.0, a, b, t0, 0, -60)
     f.vig()
 @at(17.5)
@@ -65,11 +65,11 @@ def r0(f): f.F = room_bg().copy(); f.pl = None; note(f, W/2, H*.46, '3 RULES', 2
 def rule(f, n, s, t0=0): f.late.append(lambda: (f.img(panel(330, 96, 26, '#ffcf3d', 255), 60, 48, 1, 0, 0), f.txt(225, 98, f'RULE {n}', 64, 'lucky', '#1b1f3a')))
 @at(51.1)
 def r1(f):
-    f.bg('nin_ad', (-39.5, 3.4), 14, (-39.8, 3.6), 11.5); T0 = 54.5-51.1; z = f.t > T0+.35; walk(f, 'z1', [(-45.6, 4.6), (-40.9, 4.6)], .2, 1.35, rest=('st', "W'"))
+    f.bg('nin_ad', (-40.2, 4.6, .8), 11, (-40.2, 4.7, .8), 8.6); T0 = 54.5-51.1; z = f.t > T0+.35; walk(f, 'z1', [(-45.6, 4.6), (-40.9, 4.6)], .2, 1.35, rest=('st', "W'"))
     who(f, 'z5' if z else 'c5', 'st', 'W' if f.t < 3.0 or z else "S'", -39.4, 4.7); X, Y = f.pt(-39.4, 4.7, 1.0); note(f, X-20, Y-60, 'CHOMP!', 96, '#ff5a4a', T0, .5); puff(f, X, Y, T0+.25, 120); rule(f, 1, ''); f.g > 55.9 and tag(f, -39.4, 4.7, 2.0, 'BAD NEIGHBOR', None, 55.95-51.1, 60, -60); f.vig()
 @at(57.7)
 def r2(f):
-    f.bg('bak_ad', (-22, -.8), 22, (-23.5, -.8), 21); r = f.t < 1.7; X = -13-9*min(f.t, 1.7); (walk(f, 'c0', [(-13, -.6), (-28.3, -.6)], 0, 9., 'run') if r else who(f, 'c0', 'st', 'C', -28.3, -.6, bob=abs(.07*math.sin(f.t*13)))); walk(f, 'z2', [(-8.5, -.2), (-40, -.2)], 0, 3.9); r or note(f, *f.pt(-28.3, -.6, 2.6), 'puff... puff...', 44, '#ffffff', 1.8, f_='fred', st=6); rule(f, 2, ''); f.vig()
+    f.bg('bak_ad', (-19.5, 5.0, .6), 15, (-21, 5.0, .6), 14); r = f.t < 1.6; (walk(f, 'c0', [(-13, 5.3), (-25.0, 5.3)], 0, 7.5, 'run') if r else who(f, 'c0', 'st', 'C', -25.0, 5.3, i=2 if int(f.t*4) % 2 else 4, bob=abs(.09*math.sin(f.t*13)))); walk(f, 'z2', [(-12.2, 5.0), (-40, 5.0)], .5, 3.1); r or note(f, *f.pt(-25, 5.3, 2.7), 'puff... puff...', 50, '#ffffff', 1.7, f_='fred', st=6); rule(f, 2, ''); f.vig()
 @at(61.6)
 def r3(f):
     room(f, 'lab', (-2.6, 0, 1.0), 10.5, (-2.8, 0, 1.0), 9.4); who(f, 'june', 'flask', 'S', -2.2, -1.5); rule(f, 3, ''); f.g > 64.2 and tag(f, -2.2, -1.5, 2.1, 'DOC JUNE', 'the only one', 64.3-61.6, 120, -40)
@@ -99,7 +99,7 @@ def d1g(f): room(f, 'bkd', (1.55, 4.4, 2.2), 7.6, (1.55, 4.4, 2.75), 5.2); f.vig
 def d1h(f):
     room(f, 'bkd', (.2, -.6, .9), 9.2, (-.3, -.7, .9), 7.2); g = f.g > 105.4; who(f, 'milo', 'give' if g else 'st', "W'", -2.35, -.7); walk(f, 'nina', [(5.4, -2.2), (.25, -.85)], 0, 4.2, rest=('st', 'W')); bigclock(f, 260, 260, '6:32', 1.0, col='#ff9dd0', flash='#ff9dd0'); f.g > 103 and tag(f, .25, -.85, 1.5, 'NINA', 'age 6', 103.2-101, 110, -90, '#ff9dd0'); f.vig()
 @at(106.7)
-def d1i(f): room(f, 'bkd', (-.5, -.7, .9), 7.2, (-.6, -.7, .9), 6.6); who(f, 'milo', 'give', "W'", -2.35, -.7); who(f, 'nina', 'tell', "S'", .25, -.85); [note(f, *f.pt(.2+dx, -.8, 2.0+dz), s, 50, c, .3+i*.5, f_='fred', st=6) for i, (s, dx, dz, c) in enumerate((('a crayon', 1.9, .3, '#ffb0c8'), ('a shell', 2.3, -.5, '#bfe3ff'), ('half a cookie', 2.0, -1.2, '#ffd45e')))]; f.vig()
+def d1i(f): room(f, 'bkd', (-.5, -.7, .9), 7.2, (-.6, -.7, .9), 6.6); who(f, 'milo', 'give', "W'", -2.35, -.7); who(f, 'nina', 'tell', "S'", .25, -.85); [note(f, 1420+dx, 330+i*105, s, 64, c, .3+i*.5, f_='fred', st=8) for i, (s, dx, c) in enumerate((('a crayon', 0, '#ffb0c8'), ('a shell', 60, '#bfe3ff'), ('half a cookie', 20, '#ffd45e')))]; f.vig()
 @at(109.1)
 def d1j(f): thing(f, 'btnm', ('bkd', (-2, 2, 1.4), 8, 14, .9)); f.vig()
 @at(111.5)
@@ -109,7 +109,7 @@ def d1l(f): f.bg('gar_an', (50, -55), 31, (49, -55.5), 22); tag(f, 48.4, -60.8, 
 @at(119.4)
 def d1m(f):
     f.bg('dock_an', (84.5, -21.5), 19, (85.5, -21.8), 15); who(f, 'gary', 'st', 'S', 86.6, -21.7, i=1 if f.t < .4 else 4 if f.t > 1.2 else 0, bob=.35*max(0, math.sin((f.t-1.2)*9)) if 1.2 < f.t < 1.55 else 0); X, Y = f.pt(88.9, -23.6, -.8); u = seg(f.t, .3, .8)
-    f.late.append(lambda: [cv2.circle(f.F, (int(X+q*26), int(Y-u*14)), int(13*u)+1, (120, 255, 190), -1, cv2.LINE_AA) or cv2.circle(f.F, (int(X+q*26), int(Y-u*14)), int(5*u)+1, (20, 40, 20), -1, cv2.LINE_AA) for q in (-1, 1)] if .3 < f.t else None); x, y = f.pt(86.6, -21.7, .5); note(f, x, y-30, 'CHOMP!', 100, '#ff5a4a', 1.2, 1.2); f.tint(1.05, 1, .95); f.vig(.5)
+    f.late.append(lambda: [cv2.circle(f.F, (int(X+q*26), int(Y-u*14)), int(k*u)+1, c, -1, cv2.LINE_AA) for q in (-1, 1) for k, c in ((13, (120, 255, 190)), (5, (20, 40, 20)))] if .3 < f.t else None); x, y = f.pt(86.6, -21.7, .5); note(f, x, y-30, 'CHOMP!', 100, '#ff5a4a', 1.2, 1.2); f.tint(1.05, 1, .95); f.vig(.5)
 @at(122.1)
 def d1n(f):
     room(f, 'grn', (-.3, .3, 1.0), 10.5, (-.4, .4, 1.0), 7.6); t0 = 124.7-122.1; z = f.t > t0+.2; f.put('garyz' if z else 'gary', 'st', 'S', -.1, .1, 0, face(f, 'garyz'), bob=0, tint=(1, 1, 1)); x, y = f.pt(-.1, .1, 1.0); puff(f, x, y, t0, 150); bigclock(f, 1640, 250, '4:51', .4, col='#ff6a5a', flash='#ff6a5a'); f.vig(.5)
@@ -117,21 +117,21 @@ def d1n(f):
 def d1o(f): soft(f, 'grn', (.8, 1.5, 1.3), 7, 14, .9); bust(f, 'garyz', .5, 1., i=1 if f.t > 1.9 and f.t < 2.05 else 0); f.vig(.5)
 @at(128.5)
 def d1p(f):
-    f.bg('nin_ad', (-37, 3.6), 21, (-41.5, 3.8), 17); walk(f, 'garyz', [(-32.5, 5.3), (-60, 5.3)], 0, 1.35); walk(f, 'c1', [(-46, -4.9), (-28, -4.9)], 0, 1.7); walk(f, 'c8', [(-28, 1.0), (-60, 1.0)], 0, 1.8); f.t > 5.4 and note(f, *f.pt(-32.5-1.35*f.t, 5.3, 2.7), 'a little slower...', 46, '#ffffff', 5.5, 1.5, f_='fred', st=6); f.t > 7.0 and note(f, *f.pt(-32.5-1.35*f.t, 5.3, 2.7), 'a little greener...', 46, '#b8f07a', 7.05, f_='fred', st=6); hud(f, 1, '8:10', 999, 1); f.vig()
+    f.bg('nin_ad', (-35.5, 4.8, .5), 14, (-43.0, 4.8, .5), 12.5, e=lin); walk(f, 'garyz', [(-32.5, 5.3), (-60, 5.3)], 0, 1.35); walk(f, 'c1', [(-50, 2.6), (-28, 2.6)], 0, 1.9); walk(f, 'c8', [(-28, 1.4), (-60, 1.4)], .8, 2.1); f.t > 5.4 and note(f, *f.pt(-32.5-1.35*f.t, 5.3, 2.7), 'a little slower...', 46, '#ffffff', 5.5, 1.5, f_='fred', st=6); f.t > 7.0 and note(f, *f.pt(-32.5-1.35*f.t, 5.3, 2.7), 'a little greener...', 46, '#b8f07a', 7.05, f_='fred', st=6); hud(f, 1, '8:10', 999, 1); f.vig()
 @at(136.9)
-def d1q(f): f.bg('bak_ad', (-24, 4), 21, (-27, 4), 20); walk(f, 'garyz', [(-22.5, 5.2), (-60, 5.2)], 0, 1.35); walk(f, 'c6', [(-33, 5.9), (-10, 5.9)], 0, 1.7); walk(f, 'c9', [(-36, 4.7), (-10, 4.7)], 0, 1.7); note(f, *f.pt(-33+1.7*f.t, 5.9, 2.7), 'Morning, Gary!', 46, '#ffffff', .3, f_='fred', st=6); hud(f, 1, '8:15', 999, 1); f.vig()
+def d1q(f): f.bg('bak_ad', (-26.5, 5.2, .5), 14, (-27.5, 5.2, .5), 13); walk(f, 'garyz', [(-22.5, 5.2), (-60, 5.2)], 0, 1.35); walk(f, 'c6', [(-33, 5.9), (-10, 5.9)], 0, 1.7); walk(f, 'c9', [(-36, 4.7), (-10, 4.7)], 0, 1.7); note(f, *f.pt(-33+1.7*f.t, 5.9, 2.7), 'Morning, Gary!', 46, '#ffffff', .3, f_='fred', st=6); hud(f, 1, '8:15', 999, 1); f.vig()
 def inwin(f, w, clip, yaw, x, y, z, q, **k):
     """somebody in a window: only drawn inside the four corners q"""
     f.flush(); o = f.F.copy(); pl, f.pl = f.pl, None; ni, f.night = f.night, False; f.put(w, clip, yaw, x, y, z, k.pop('i', 0), sh=0, **k); f.flush(); f.pl = pl; f.night = ni; p = np.array([f.pt(*a) for a in q], np.float32); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [p.astype(np.int32)], 255, cv2.LINE_AA); m3 = cv2.merge([m]*3); f.F = cv2.add(cv2.multiply(f.F, m3, scale=1/255.), cv2.multiply(o, 255-m3, scale=1/255.))
 NW = lambda x: [(x-.45, 7.5, 3.70), (x+.45, 7.5, 3.70), (x+.45, 7.5, 4.80), (x-.45, 7.5, 4.80)]
 @at(138.9)
-def d1r(f): f.bg('nin_ad', (-41, 5.0, 1), 16, (-39.4, 7.0, 3.2), 7.2); walk(f, 'garyz', [(-37.5, 5.3), (-60, 5.3)], 0, 1.2); inwin(f, 'ninap', 'scare', 'C', -38.84, 7.6, 3.35, NW(-38.84), i=face(f, 'ninap')); f.vig()
+def d1r(f): f.bg('nin_ad', (-40.4, 6.0, 2), 11, (-39.0, 7.4, 3.9), 5.6, e=lambda x: ease(x*1.6)); walk(f, 'garyz', [(-37.5, 5.3), (-60, 5.3)], 0, 1.2); inwin(f, 'ninap', 'scare', 'C', -38.84, 7.6, 3.35, NW(-38.84), i=face(f, 'ninap')); f.vig()
 @at(143.5)
 def d1s(f): room(f, 'nrd', (0, .8, 1.1), 8.6, (.1, 1.0, 1.1), 7.2); who(f, 'ninap', 'scare', 'S', -.5, 1.7, talk=(143.4, 146.0)); who(f, 'mom', 'st', 'W', 1.15, .7, talk=(146.0, 148.0)); f.vig()
 @at(148.0)
 def d1t(f): soft(f, 'nrd', (0, 1.5, 1.5), 6.5, 12, .95); bust(f, 'ninap_wave', .5, .98, fps=11); f.vig()
 @at(149.7)
-def d1u(f): f.bg('nin_ad', (-43.5, 4.6), 11, (-46, 4.6), 10); walk(f, 'garyz', [(-42.0, 5.3), (-60, 5.3)], 0, 1.25); f.t > 2.0 and note(f, *f.pt(-42-1.25*f.t, 5.3, 2.8), '...', 90, '#ffffff', 2.0, f_='fred', st=8); f.vig()
+def d1u(f): f.bg('nin_ad', (-43.2, 5.2, .7), 9, (-46.4, 5.2, .7), 8.4, e=lin); walk(f, 'garyz', [(-42.0, 5.3), (-60, 5.3)], 0, 1.25); f.t > 2.0 and note(f, *f.pt(-42-1.25*f.t, 5.3, 2.8), '...', 90, '#ffffff', 2.0, f_='fred', st=8); f.vig()
 @at(153.8)
 def d1v(f): soft(f, 'sch_ad', (-31, 44), 26, 14, .95); bust(f, 'teacher', .66, .98); bust(f, 'nina_tell', .27, .80, talk=False); f.vig()
 @at(155.1)
