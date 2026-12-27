@@ -4,7 +4,9 @@ import re
 SZ = dict(milo=.70, nina=.47, ninap=.47, ninaz=.47, oscar=.53, gary=.68, garyz=.68, june=.65, kevin=.76, kevinh=.76, walter=.62, mayor=.72, mayorz=.72, pete=.68, petez=.68, olsen=.60, olsenz=.60, bellz=.62, teacher=.65, teacherz=.65, farmer=.70, farmerz=.70, mom=.65, mill1=.74, mill2=.72, mill3=.70, dog=.40, kid1=.50, kid2=.51, kid3=.49, kid4=.48, fam1=.62, fam2=.62, fam3=.55, fam4=.48, fam5=.68)
 CSZ = (.66, .62, .68, .63, .52, .61, .70, .50, .64, .64, .67, .60)
 for i in range(12): SZ[f'c{i}'] = SZ[f'z{i}'] = CSZ[i]
-NC = int(os.environ.get('NC', 12)); DAYS = {int(k): v for k, v in json.load(open(HERE+'/days.json')).items()}
+NC = int(os.environ.get('NC', 12)); LOG = set()
+def log(f, kind, t0, s=''): LOG.add((round(f.g-f.t+t0, 2), kind, str(s)[:40]))
+DAYS = {int(k): v for k, v in json.load(open(HERE+'/days.json')).items()}
 CYC = dict(walk=1.55, run=2.1, zwalk=1.02)
 def isz(w): return w.endswith('z') or w == 'kevin' or (w[0] == 'z' and w[1:].isdigit())
 def nfr(w, clip, yaw): c = meta(w)['clips']; y = MIR.get(yaw, yaw); return c[f'{clip}.{y}'][0] if f'{clip}.{y}' in c else 0
@@ -73,11 +75,13 @@ def hud(f, day, clock=None, people=None, zom=None, op=1., k=1.):
         f.img(panel(214, 84, 24, '#12172e', 205), W-44-214-16-214, 40, op, 0, 0); f.img(panel(214, 84, 24, '#12172e', 205), W-44-214, 40, op, 0, 0); f.img(icn('man', 50, '#7fd0ff'), W-44-214-16-214+42, 82, op); f.txt(W-44-214-16-22, 82, comma(people), 50, 'fred', '#ffffff', cx=1, op=op); f.img(icn('zom', 54, '#93d95a'), W-44-214+44, 82, op); f.txt(W-44-22, 82, comma(zom), 50, 'fred', '#b8f07a', cx=1, op=op)
 def daycard(f, a, b=None, t0=0., hold=99., sub='#ffd45e'):
     """big DAY 2 on the picture"""
+    log(f, 'day', t0, a)
     t = f.t-t0
     if t < 0 or t > hold+.35: return
     k = back(seg(t, 0, .28, lin)); o = 1-seg(t, hold, hold+.3); f.late.append(lambda: (f.txt(W/2, H*.40, a, 210, 'lucky', '#ffffff', 14, '#141a33', o, k=max(.05, k), shadow=10), b and f.txt(W/2, H*.40+150, b, 78, 'fred', sub, 9, '#141a33', o*seg(t, .22, .45), shadow=6)))
 def tag(f, x, y, z, s, sub=None, t0=0., dx=0, dy=-120, col='#ffd45e', hold=99.):
     """small name sign over somebody"""
+    s and log(f, 'tag', t0, s)
     t = f.t-t0
     if t < 0 or t > hold: return
     X, Y = f.pt(x, y, z); k = back(seg(t, 0, .25, lin)); X2, Y2 = X+dx, Y+dy
@@ -86,6 +90,7 @@ def tag(f, x, y, z, s, sub=None, t0=0., dx=0, dy=-120, col='#ffd45e', hold=99.):
     f.late.append(d)
 def bubble(f, X, Y, s, t0=0., hold=99., size=44, f_='fred', col='#1b1f3a', bg='#ffffff', side=-1, w=None):
     """speech bubble, tail goes down to X, Y (screen)"""
+    log(f, 'bubble', t0, s)
     t = f.t-t0
     if t < 0 or t > hold: return
     k = back(seg(t, 0, .22, lin))
@@ -93,16 +98,19 @@ def bubble(f, X, Y, s, t0=0., hold=99., size=44, f_='fred', col='#1b1f3a', bg='#
         a = label(s, f_, size, col); bw, bh = a.shape[1]+44, a.shape[0]+26; x, y = X+side*bw*.28, Y-46-bh/2; p = np.array([[X, Y], [X+side*10-16, Y-50], [X+side*10+22, Y-50]], np.int32); k > .7 and cv2.fillPoly(f.F, [p], tuple(int(v) for v in hexb(bg)[::-1]), cv2.LINE_AA); f.img(panel(bw, bh, 24, bg, 255), x, y, k=max(.05, k)); k > .7 and f.img(a, x, y)
     f.late.append(d)
 def note(f, x, y, s, size=70, col='#ffffff', t0=0., hold=99., f_='lucky', st=9, stc='#141a33', rise=False, op=1.):
+    log(f, 'note', t0, s)
     t = f.t-t0
     if t < 0 or t > hold+.2: return
     k = back(seg(t, 0, .22, lin)); f.late.append(lambda: f.txt(x, y-(seg(t, 0, hold)*40 if rise else 0), s, size, f_, col, st, stc, op*(1-seg(t, hold, hold+.2)), k=max(.05, k), shadow=5))
 def bigclock(f, x, y, s, t0=0., size=120, col='#ffd45e', hold=99., flash=None, k0=1.):
+    log(f, 'clock', t0, s)
     t = f.t-t0
     if t < 0 or t > hold: return
     k = back(seg(t, 0, .2, lin))*k0
     def d(): a = label(s, 'fred', size, col); f.img(panel(a.shape[1]+56, a.shape[0]+26, 28, '#12172e', 232, flash or '#ffffff', 5), x, y, k=max(.05, k)); k > .8 and f.img(a, x, y, k=k0)
     f.late.append(d)
 def burst(f, X, Y, t0, n=16, r=170, cols=((90, 220, 255), (190, 130, 255), (255, 255, 255)), d=.7, size=9):
+    log(f, 'burst', t0, n)
     t = f.t-t0
     if t < 0 or t > d: return
     u = t/d
@@ -112,6 +120,7 @@ def burst(f, X, Y, t0, n=16, r=170, cols=((90, 220, 255), (190, 130, 255), (255,
     f.late.append(g)
 def puff(f, X, Y, t0, r=90, col=(120, 214, 150), d=.8, n=11):
     """soft cloud when somebody changes"""
+    log(f, 'puff', t0, int(r))
     t = f.t-t0
     if t < 0 or t > d: return
     u = t/d
