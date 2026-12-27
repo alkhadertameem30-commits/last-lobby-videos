@@ -1,5 +1,6 @@
 """Helpers for the shots: acting, crowds, signs on the screen, weather, close-ups, the window."""
 from eng import *
+from eng import _strip, _sc
 import re
 SZ = dict(milo=.70, nina=.47, ninap=.47, ninaz=.47, oscar=.53, gary=.68, garyz=.68, june=.65, kevin=.76, kevinh=.76, walter=.62, mayor=.72, mayorz=.72, pete=.68, petez=.68, olsen=.60, olsenz=.60, bellz=.62, teacher=.65, teacherz=.65, farmer=.70, farmerz=.70, mom=.65, mill1=.74, mill2=.72, mill3=.70, dog=.40, kid1=.50, kid2=.51, kid3=.49, kid4=.48, fam1=.62, fam2=.62, fam3=.55, fam4=.48, fam5=.68)
 CSZ = (.66, .62, .68, .63, .52, .61, .70, .50, .64, .64, .67, .60)
