@@ -1,0 +1,1 @@
+cd ~/long/code/town; export FILM=~/long/code PL=~/long/pl OPENBLAS_NUM_THREADS=1; ~/long/v/bin/python rooms.py 740 "$@" 2>&1 | grep -vE "Fra|Saved|render  |^$|Warn" >> ~/long/pl.log; date >> ~/long/pl.log
