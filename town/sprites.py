@@ -119,7 +119,7 @@ if __name__ == '__main__':
         if os.path.exists(f'{OUT}/{who}.json') and not only: continue
         if time.time()-t0 > lim: print('time up at', who); break
         cr = who[0] in 'cz' and who[1:].isdigit(); big = who in ('pete', 'petez', 'bellz'); sc_ = crowd(int(who[1:]))['scale'] if cr else LOOK.get(who, LOOK.get(who.rstrip('zhp'), {})).get('scale', .66) if who != 'dog' else .5; ppu = int(os.environ.get('PPU', 84 if cr else 225 if sc_ < .56 else 180 if who in ('milo', 'garyz') else 150)); W, H = (3.6, 3.4) if big else (max(1.9, 4.2*sc_), 4.5*sc_+.2+(.45 if who.startswith('mayor') else 0))
-        S = scene(ppu, W, H, 7 if cr else 8, 1.05 if sc_ > .56 or big else .78); NM = max(c[2][0] for c in CL[who][1]); AC = [make(who) for _ in range(NM)]; CA = [Cache() for _ in AC]; meta = {}; WP, HP = int(W*ppu), int(H*ppu); ax, ay = W*ppu/2, HP/2+S.mid*LY.UP[2]*ppu; t = time.time(); nf = 0; tmp = f'/tmp/sp_{os.getpid()}.png'; r = S.sc.render; cm = S.cam; c0 = cm.location.copy()
+        S = scene(ppu, W, H, 4, 1.05 if sc_ > .56 or big else .78); NM = max(c[2][0] for c in CL[who][1]); AC = [make(who) for _ in range(NM)]; CA = [Cache() for _ in AC]; meta = {}; WP, HP = int(W*ppu), int(H*ppu); ax, ay = W*ppu/2, HP/2+S.mid*LY.UP[2]*ppu; t = time.time(); nf = 0; tmp = f'/tmp/sp_{os.getpid()}.png'; r = S.sc.render; cm = S.cam; c0 = cm.location.copy()
         for name, yaws, (n, fn, pr) in CL[who][1]:
             if only and name not in only: continue
             for y in (yaws if not YS else [q for q in yaws if q in YS]):

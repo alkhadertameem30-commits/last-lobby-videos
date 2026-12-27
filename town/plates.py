@@ -8,11 +8,11 @@ K = dict(ad=('autumn', 0, 'day'), ak=('autumn', 0, 'dark'), an=('autumn', 0, 'ni
          xd=('winter', 3, 'day'), xk=('winter', 3, 'dark'), sd=('spring', 0, 'day'), so=('spring', 0, 'off'), ss=('spring', 0, 'sunset'), fe=('autumn', 2, 'day'), fs=('autumn', 2, 'sunset'))
 def loc(l, x, y, z, w, h, ppu, smp, *v):
     for n in v: P[f'{l}_{n.strip("_")}'] = (*K[n], x, y, z, w, h, ppu, smp)
-loc('town', 8, 3, 0, 186, 108, 24, 9, 'ad', 'ak', 'an', 'as_', 'bd', 'bk', 'wd', 'wk', 'sd')
-A, C = (48, 28, 54, 12), (24, 13.5, 110, 14)
+loc('town', 8, 3, 0, 186, 108, 24, 7, 'ad', 'ak', 'an', 'as_', 'bd', 'bk', 'wd', 'wk', 'sd')
+A, C = (48, 28, 54, 8), (24, 13.5, 110, 9)
 loc('bak', -19.5, 9.5, 0, *A, 'ad', 'bk', 'wd', 'wk', 'xd', 'xk', 'sd', 'so'); loc('bkc', -20.5, 6.5, 0, *C, 'bk', 'wd', 'wk', 'xk', 'sd'); loc('sq', 14, 19, 0, *A, 'fe', 'fs', 'bd'); loc('hos', 59, 11, 0, *A, 'bk', 'wk'); loc('sgn', 60, 10.2, 5.6, *C, 'wk', 'won')
-loc('gry', 57, 6, 0, *C, 'wk'); loc('mid', 38, 3, 0, *A, 'wk'); loc('nin', -40.3, 5.6, 0, *C, 'ad', 'wd', 'sd'); loc('mar', 13, -27, 0, *A, 'bd', 'wd'); loc('bri', 89, 0, 0, 34, 19.2, 80, 12, 'as_'); loc('hal', 13, 46, 0, *A, 'wd', 'sd'); loc('sch', -30, 47, 0, *A, 'ad', 'sd')
-loc('gar', 48.4, -58, 0, 34, 19.2, 80, 12, 'an'); loc('dock', 83, -21, 0, 28, 15.8, 96, 12, 'an'); loc('far', -76, -68, 0, 34, 19.2, 80, 12, 'wd'); loc('mbx', -13.5, 5.5, .8, 14, 7.9, 160, 14, 'ss')
+loc('gry', 57, 6, 0, *C, 'wk'); loc('mid', 38, 3, 0, *A, 'wk'); loc('nin', -40.3, 5.6, 0, *C, 'ad', 'wd', 'sd'); loc('mar', 13, -27, 0, *A, 'bd', 'wd'); loc('bri', 89, 0, 0, 34, 19.2, 80, 8, 'as_'); loc('hal', 13, 46, 0, *A, 'wd', 'sd'); loc('sch', -30, 47, 0, *A, 'ad', 'sd')
+loc('gar', 48.4, -58, 0, 34, 19.2, 80, 8, 'an'); loc('dock', 83, -21, 0, 28, 15.8, 96, 8, 'an'); loc('far', -76, -68, 0, 34, 19.2, 80, 8, 'wd'); loc('mbx', -13.5, 5.5, .8, 14, 7.9, 160, 10, 'ss')
 def depth(path, W, H, D0=200., D1=330.):
     import OpenEXR
     r = S.sc.render; r.image_settings.media_type = 'MULTI_LAYER_IMAGE'; r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '32'; bpy.data.images['Render Result'].save_render(path+'.exr', scene=S.sc); r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'
@@ -25,7 +25,7 @@ if __name__ == '__main__':
         except FileExistsError: continue
         se, af, m, x, y, z0, w, h, ppu, smp = P[n]; W, H = int(w*ppu), int(h*ppu)
         if time.time()-t0 > lim: os.remove(f'{OUT}/{n}.lock'); print('time up'); break
-        if key != (se, af): S = build(se, af in (1, 3), W, H, smp, fest=af == 2, clear=af == 3); key = (se, af); S.sc.view_layers[0].use_pass_z = True; S.sc.render.use_persistent_data = False
+        if key != (se, af): S = build(se, af in (1, 3), W, H, smp, fest=af == 2, clear=af == 3); key = (se, af); S.sc.view_layers[0].use_pass_z = True; S.sc.render.use_persistent_data = True
         S.engine('CYCLES', smp); c = S.sc.cycles; c.max_bounces = 3; c.diffuse_bounces = 2; c.use_adaptive_sampling = True; c.adaptive_threshold = .03
         light(S, m, se); cam(S, x, y, z0, w, W, H); t = time.time(); r = S.sc.render; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; r.filepath = f'{OUT}/{n}.jpg'; bpy.ops.render.render(write_still=True); z = depth(f'{OUT}/{n}', W, H)
         sx, sy = LY.scr(x, y, z0); z = z-260+LY.dep(x, y, z0)       # distance along the view, 0 = world origin
