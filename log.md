@@ -62,3 +62,5 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 
 - 2026-12-27 12:1x: Posted "This Dog Got Lost Every Day" to Instagram (media 18110524987994334).
 - 2026-12-27 12:1x: Posted "He Stole My Lunch Every Day. So I Put Hot Sauce In It." to Instagram (media 18087986774724485).
+
+- 2026-12-27 19:10: LONG video finished: "I Put 1 Zombie In A Town Of 1,000 People For 100 Days" (19:49, 16:9, one Liam recording). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/ec48ed36-70fd-4447-a4f8-646798505717.mp4 (443 MB, too big for the Windsor YouTube tool, limit 100 MB). Zip with video, cover, title and description: https://d2ol7oe51mr4n9.cloudfront.net/user_3NsQc0tIMxPNhuCH86R9u8UzmAO/67bcc0a3-f557-4f4d-9d8c-b0d2297e65e9.zip , cover thumbs/thumb_long_zombie.jpg. NOT uploaded and NOT scheduled: Tameem decides. Do not post it from a scheduled run.
