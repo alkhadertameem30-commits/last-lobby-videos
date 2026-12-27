@@ -197,10 +197,23 @@ def paper(f, im, x=.5, y=.5, rot=0., z0=1., z1=1.05, t0=0., bgp=None, slide=.25)
 # ------------------------------------------------ captions
 class Caps:
     def __init__(s, cue):
-        W_ = json.load(open(cue)); s.words = [(a, b) for _, a, b, _, _ in W_]; s.L = []; cur = []
+        W_ = json.load(open(cue)); s.words = [(a, b) for _, a, b, _, _ in W_]; s.L = []; cur = []; G = []
         for i, (w, a, b, sid, pid) in enumerate(W_):
-            cur.append((w, a, b)); n = W_[i+1] if i+1 < len(W_) else None; tx = ' '.join(c[0] for c in cur)
-            if n is None or n[3] != sid or len(tx) > 40 or (re.search(r'[,;:]$|\.\.\.$', w) and len(tx) > 15) or n[1]-b > .55: s.L.append((cur[0][1], b, tx)); cur = []
+            cur.append((w, a, b)); n = W_[i+1] if i+1 < len(W_) else None; tx = ' '.join(c[0] for c in cur); rest = ''
+            for q in W_[i+1:i+12]:
+                if q[3] != sid: break
+                rest += ' '+q[0]
+            if n is None or n[3] != sid or (re.search(r'[,;:]$|\.\.\.$', w) and len(tx) > 15 and len(rest) > 9) or n[1]-b > .55: G.append(cur); cur = []
+        SM = {'a', 'an', 'the', 'of', 'in', 'to', 'and', 'that', 'is', 'was', 'his', 'her', 'my', 'for', 'with', 'at', 'on', 'or', 'but', 'so', 'if', 'as', 'by', 'he', 'she', 'it', 'they', 'i', 'you', 'we', 'one', 'two', 'three', 'doc', 'mrs.', 'officer', 'day', 'very', 'every', 'single', 'from', 'because', 'who', 'were', 'be', 'their', 'its', 'no', 'not', 'when', 'than', 'had', 'has', 'have', "didn't", "doesn't", "can't"}
+        for g in G:
+            T_ = [c[0] for c in g]; L_ = len(' '.join(T_)); k = max(1, math.ceil(L_/46)); st = 0
+            for m in range(k, 1, -1):          # even lines, and no line that ends with a small word
+                want = len(' '.join(T_[st:]))/m; best = None
+                for e in range(st+1, len(T_)):
+                    l = len(' '.join(T_[st:e])); c = abs(l-want)+(7 if T_[e-1].lower().strip('"') in SM else 0)-(6 if T_[e-1][-1] in ',;:' else 0)+(99 if l > 52 else 0)+(30 if len(' '.join(T_[e:])) < 9 else 0)
+                    if best is None or c < best[0]: best = (c, e)
+                e = best[1]; s.L.append((g[st][1], g[e-1][2], ' '.join(T_[st:e]))); st = e
+            s.L.append((g[st][1], g[-1][2], ' '.join(T_[st:])))
         s.L = [(a, min(b+.45, s.L[i+1][0]) if i+1 < len(s.L) else b+.6, t) for i, (a, b, t) in enumerate(s.L)]; s.st = [l[0] for l in s.L]
     def draw(s, f):
         import bisect
