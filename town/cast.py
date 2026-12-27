@@ -61,8 +61,12 @@ def letter(col='#fffdf4', st=True):
     B = Batch('let'); B.box(plain(col, .8), (0, 0, 0), (.46, .025, .32), bevel=.004); B.box(plain('#e0483e', .6), (.16, -.015, .09), (.08, .012, .09), bevel=.002) if st else None; [B.box(plain('#5a6070', .8), (-.05, -.015, z), (w, .008, .018), bevel=0) for w, z in ((.22, .02), (.17, -.04))]; return B.done()
 def button(c='#e8455a', s=1.):
     B = Batch('btn'); m = plain(c, .3); B.cyl(m, (0, 0, 0), .16*s, .05*s, n=32, bevel=.015*s); B.cyl(plain('#b52f44', .4), (0, 0, .02*s), .115*s, .02*s, n=32); [B.cyl(plain('#4a1520', .6), (x*.04*s, y*.04*s, .031*s), .018*s, .02*s, n=12) for x in (-1, 1) for y in (-1, 1)]; return B.done()
-def flask(c='#9fe07a'):
-    B = Batch('flk'); g = plain(c, .15, emit=.6); B.lathe(g, [(0, .02), (.19, .02), (.2, .06), (.10, .27), (0, .27)], n=28); w = plain('#dff2fa', .08); B.lathe(w, [(.21, .0), (.215, .05), (.075, .36), (.075, .52), (.10, .54), (.06, .54), (.06, .34), (.2, .05)], n=28); return B.done()
+def glassyr(h='#dff2fa', a=.22):
+    k = ('glr', h, a)
+    if k not in MATS: n = N('glr'+h); n.b.inputs['Base Color'].default_value = hexc(h); n.b.inputs['Alpha'].default_value = a; n.rough(.05); MATS[k] = n.m
+    return MATS[k]
+def flask(c='#8fe06a'):
+    B = Batch('flk'); g = plain(c, .15, emit=1.); B.lathe(g, [(0, .02), (.19, .02), (.2, .06), (.10, .27), (0, .27)], n=28); w = glassyr('#eaf6fc', .35); B.lathe(w, [(.21, .0), (.215, .05), (.075, .36), (.075, .52), (.10, .54)], n=28); return B.done()
 def can(c='#d8433a', t='BEANS'):
     B = Batch('can'); B.cyl(plain('#c3ccd4', .3, .8), (0, 0, .17), .13, .34, n=26, bevel=.01); B.cyl(plain(c, .5), (0, 0, .17), .133, .24, n=26); B.cyl(plain('#fff3df', .6), (0, 0, .17), .135, .10, n=26); return B.done()
 def sack():

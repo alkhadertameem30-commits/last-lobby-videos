@@ -98,10 +98,6 @@ def bakery(S, v):
         else: B = Batch('hk'); B.box(wood('#8a5a35'), (4.6, Y-.05, 2.1), (3.2, .08, .16), bevel=.02); [B.box(plain(c, .9, grain=.3), (3.2+i*.7, Y-.2, 1.65), (.5, .22, .95), bevel=.09, seg=3) for i, c in enumerate(('#3f6f8f', '#b5532f', '#4f7f4a', '#7a5a8f', '#c9973a'))]; B.done()
     nice(S, -X, X, -Y, Y, H, key=900 if not after else 520, amb=.55 if day else .34 if not after else .26, sun=1.3 if day else 0, warm='#ffe3bd' if not after else '#ffcf96', fill=.45 if day else .2)
     for x, y in ((-3.4, 1.4), (.6, 1.4), (4.4, 1.4)): S.light('POINT', (x, y, 2.6), 110 if not after else 80, hexc('#ffc98a')[:3], .3)
-def glassyr(h='#dff2fa', a=.22):
-    k = ('glr', h, a)
-    if k not in MATS: n = N('glr'+h); n.b.inputs['Base Color'].default_value = hexc(h); n.b.inputs['Alpha'].default_value = a; n.rough(.05); MATS[k] = n.m
-    return MATS[k]
 def tiles(a='#dfe9ee', b='#c9d8e0', s=.8):
     k = ('tiles', a, b)
     if k not in MATS: n = N('tiles'); ch = n.new('ShaderNodeTexChecker'); ch.inputs['Scale'].default_value = 1/s; n.link(n.coord(), ch.inputs[0]); ch.inputs[1].default_value = hexc(a); ch.inputs[2].default_value = hexc(b); n.color(ch.outputs[0]); n.rough(.35); MATS[k] = n.m
