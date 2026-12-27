@@ -23,6 +23,10 @@ def towns(n=200, only=False):
         else: R_(d, x, y, x+a, y+a, 11, '#242b4a')
     return fin(im)
 @functools.lru_cache(None)
+def tile(ok, a=560):
+    """one town, sharp when it is big"""
+    im, d = cv(a, a); q = a/62; R_(d, 0, 0, a, a, int(11*q), '#ffc93d' if ok else '#6fae3f'); s = int(44*q)*S2; im.alpha_composite(icon('man' if ok else 'zom', int(44*q), '#ffffff' if ok else '#c9f08a').resize((s, s)), (int(9*q)*S2, int(9*q)*S2)); return fin(im)
+@functools.lru_cache(None)
 def letter(op=False):
     if not op:
         w, h = 900, 580; im, d = cv(w, h); R_(d, 0, 0, w, h, 16, '#fff6dc', '#e2cfa2', 4); d.line([v*S2 for v in (10, 14, w/2, 250, w-10, 14)], fill=hexb('#e2cfa2')+(255,), width=5*S2); R_(d, w-190, 40, w-50, 200, 6, '#ffffff', '#d8433a', 5); T(d, w-120, 120, '♥', 'pop', 84, '#e8455a', 'mm') if 0 else None; hrt(d, w-120, 120, 44, '#e8455a')

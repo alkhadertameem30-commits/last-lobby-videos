@@ -47,11 +47,11 @@ def o6(f):
 @at(20.0)
 def o7(f):
     f.F = room_bg().copy(); f.pl = None; n = 1 if f.g < 21.9 else 2 if f.g < 22.3 else int(2+198*ease((f.g-22.3)/1.5)); im = art.towns(n)
-    if n <= 2: q = np.ascontiguousarray(im[10:72, 10:10+62+72*(n-1)]); f.img(q, W/2, H*.45, k=4.6*back(seg(f.t, 0, .25, lin)) if n == 1 else 4.6)
+    if n <= 2: V = json.load(open(HERE+'/runs200.json')); [f.img(art.tile(V[i] >= 990), W/2+(i-(n-1)/2)*72*4.6, H*.45, k=62*4.6/560*(back(seg(f.t, 0, .25, lin)) if n == 1 else back(seg(f.g, 21.9, 22.05, lin)) if i else 1)) for i in range(n)]
     else: f.img(im, W/2, H*.47, k=1.12)
     note(f, W/2, 935, '200 towns' if f.g < 24.2 else 'zombies won: 165 of 200', 74, '#ffffff' if f.g < 24.2 else '#b8f07a', 22.4-20 if f.g < 24.2 else 24.3-20); f.nocap = f.g > 22.3
 @at(26.6)
-def o8(f): f.F = room_bg().copy(); f.pl = None; im = art.towns(200); V = json.load(open(HERE+'/runs200.json')); i = 44; x, y = 10+(i % 20)*72+31, 10+(i//20)*72+31; z = lerp(1.12, 9, ein(f.u)); f.img(im, W/2+(im.shape[1]/2-x)*z*min(1, f.u*1.6)+0, H*.47+(im.shape[0]/2-y)*z*min(1, f.u*1.6), k=z)
+def o8(f): f.F = room_bg().copy(); f.pl = None; im = art.towns(200); V = json.load(open(HERE+'/runs200.json')); i = 44; x, y = 10+(i % 20)*72+31, 10+(i//20)*72+31; z = lerp(1.12, 9, ein(f.u)); m = min(1, f.u*1.6); X, Y = W/2+(im.shape[1]/2-x)*z*m, H*.47+(im.shape[0]/2-y)*z*m; f.img(im, X, Y, k=z); z > 1.5 and f.img(art.tile(V[i] >= 990), X+(x-im.shape[1]/2)*z, Y+(y-im.shape[0]/2)*z, k=62*z/560)
 @at(27.7)
 def o9(f): room(f, 'bkn', (-3.4, .2, 1.1), 11, (-4.2, .4, 1.1), 8.6); milo_bench(f); tag(f, -4.9, .95, 2.35, 'MILO', 'never late. ever.', .9, 60, -40); f.vig()
 @at(33.3)
@@ -80,7 +80,7 @@ def r3(f):
 @at(70.9)
 def d1(f): f.bg('town_ak', (-6, 8), 120, (-10, 8), 104); daycard(f, 'DAY 1', None, .1); hud(f, 1, '4:00', 1000, 0); f.vig()
 @at(72.0)
-def d1a(f): f.bg('town_ak', (-10, 8), 104, (-20, 9), 44); hud(f, 1, '4:00', 1000, 0); f.vig(.5)
+def d1a(f): f.bg('town_ak', (-10, 8), 104, (-20, 9), 44); f.spot(-20, 5, 2, lerp(16, 9.5, eout(min(1, f.u*1.5))), lerp(.75, .34, eout(min(1, f.u*2)))); hud(f, 1, '4:00', 1000, 0); f.vig(.5)
 @at(75.6)
 def d1b(f): room(f, 'bkn', (-2.5, .2, 1.2), 14, (-3.6, .3, 1.1), 10); milo_bench(f, clip='knead'); hud(f, 1, '4:05'); f.vig()
 @at(80.4)

@@ -38,7 +38,7 @@ class Plate:
         b = room_bg(); a3 = cv2.merge((a, a, a)); return cv2.add(cv2.multiply(f, a3, scale=1/255.), cv2.multiply(b, 255-a3, scale=1/255.))
 @functools.lru_cache(None)
 def room_bg():
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((x-W/2)/W)**2+((y-H*.45)/H)**2); k = np.clip(1.25-r*1.25, .3, 1.2)[..., None]; return np.clip(k*np.array([74, 50, 36], np.float32), 0, 255).astype(np.uint8)
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((x-W/2)/W)**2+((y-H*.45)/H)**2); k = np.clip(1.25-r*1.25, .3, 1.2)[..., None]; return np.clip(k*np.array([74, 50, 36], np.float32)+np.random.RandomState(3).normal(0, 1.5, (H, W, 1)).astype(np.float32)+.5, 0, 255).astype(np.uint8)
 class LRU(dict):
     def __init__(s, n): s.n = n; super().__init__()
     def get_(s, k, f):
@@ -172,6 +172,9 @@ class Frame:
         im = np.ascontiguousarray(im); t = np.array([int(256*v) for v in (tint or (1, 1, 1))]+[0, 0, 0], np.int32); S = np.array([im.ctypes.data], np.int64); i32 = lambda v: np.array([int(v)], np.int32); z = np.zeros(1); C.blits(P(s.F), W, H, None, 0, 0, P(z), 1, P(S), P(i32(im.shape[1])), P(i32(im.shape[0])), P(i32(round(x-im.shape[1]*cx))), P(i32(round(y-im.shape[0]*cy))), P(z), P(z), D_(0), D_(0), P(t), P(i32(clamp(op)*256)))
     def txt(s, x, y, tx, size=60, f='fred', col='#ffffff', st=0, stc='#1b1f3a', op=1., cx=.5, cy=.5, k=1., shadow=0, align='center'): s.img(label(tx, f, size, col, st, stc, shadow, 8, align), x, y, op, cx, cy, k)
     def tint(s, b, g, r, vig=None): s.flush(); C.mulmap(P(s.F), W*H, P(vig) if vig is not None else None, P(np.array([int(256*v) for v in (b, g, r)], np.int32)))
+    def spot(s, x, y, z, r, lo=.4):
+        """dark everywhere but around one place"""
+        s.flush(); X, Y = s.pt(x, y, z); yy, xx = np.mgrid[0:H//4, 0:W//4].astype(np.float32); d = ((xx*4-X)/(r*s.s))**2+((yy*4-Y)/(r*s.s*.8))**2; m = np.ascontiguousarray(cv2.resize((255*(lo+(1-lo)*np.exp(-d*d*.7))).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR).clip(0, 255).astype(np.uint8)); C.mulmap(P(s.F), W*H, P(m), P(np.array([256, 256, 256], np.int32)))
     def vig(s, k=.35): s.tint(1, 1, 1, vigmap(round(k, 2)))
     def fade(s, a, col=(0, 0, 0)):
         s.flush()
