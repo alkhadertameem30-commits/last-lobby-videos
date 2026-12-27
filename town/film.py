@@ -339,7 +339,7 @@ def h1(f): room(f, 'bka', (.8, -.3, 1.1), 14.5, (.9, -.4, 1.0), 11.5); eight(f);
 @at(468.8)
 def h2(f):
     room(f, 'bka', (.9, -.4, 1.0), 11.5, (.9, -.4, 1.0), 11.3); eight(f); f.tint(.6, .56, .56); u = ease(f.t/1.6); X, Y = lerp((1500, 900), (W/2+90, 560), u)
-    def g(): k = 1-.06*pulse(f.t, 2.4, .3); f.img(panel(520, 190, 40, '#d8433a', 255, '#ffffff', 8), W/2, 520, k=k); f.txt(W/2, 524, 'STOP', 120, 'lucky', k=k); cv2.fillPoly(f.F, [np.array([[X, Y], [X, Y+74], [X+19, Y+58], [X+33, Y+88], [X+48, Y+81], [X+34, Y+52], [X+58, Y+50]], np.int32)], (255, 255, 255), cv2.LINE_AA); cv2.polylines(f.F, [np.array([[X, Y], [X, Y+74], [X+19, Y+58], [X+33, Y+88], [X+48, Y+81], [X+34, Y+52], [X+58, Y+50]], np.int32)], True, (30, 30, 30), 5, cv2.LINE_AA)
+    def g(): k = 1-.06*pulse(f.t, 2.4, .3); f.img(panel(520, 190, 40, '#d8433a', 255, '#ffffff', 8), W/2, 520, k=k); f.txt(W/2, 545, 'STOP', 120, 'lucky', k=k); cv2.fillPoly(f.F, [np.array([[X, Y], [X, Y+74], [X+19, Y+58], [X+33, Y+88], [X+48, Y+81], [X+34, Y+52], [X+58, Y+50]], np.int32)], (255, 255, 255), cv2.LINE_AA); cv2.polylines(f.F, [np.array([[X, Y], [X, Y+74], [X+19, Y+58], [X+33, Y+88], [X+48, Y+81], [X+34, Y+52], [X+58, Y+50]], np.int32)], True, (30, 30, 30), 5, cv2.LINE_AA)
     f.late.append(g)
 _run = []
 def runs():
@@ -565,7 +565,7 @@ def j3(f): u = seg(f.g, 803.6, 804.6); room(f, 'bkt', (4.2, -.8, 1.1), 11, (4.4,
 @at(806.0)
 def j4(f):
     soft(f, 'bkn', (5, -1.5, 1.4), 8, 12, .8); u = seg(f.g, 806.6, 807.4); k = abs(math.cos(u*math.pi)); op_ = u > .5
-    def g(): im = panel(760, 380, 40, '#59b36a' if op_ else '#d8433a', 255, '#fff6e0', 14).copy(); w = max(4, int(760*k)); f.img(cv2.resize(im, (w, 380)), W/2, 500); cv2.line(f.F, (W//2, 150), (int(W/2-300*k), 315), (90, 130, 170), 8, cv2.LINE_AA); cv2.line(f.F, (W//2, 150), (int(W/2+300*k), 315), (90, 130, 170), 8, cv2.LINE_AA); l = label('OPEN' if op_ else 'CLOSED', 'lucky', 190 if op_ else 150, '#ffffff'); k > .15 and f.img(cv2.resize(l, (max(2, int(l.shape[1]*k)), l.shape[0])), W/2, 512)
+    def g(): im = panel(760, 380, 40, '#59b36a' if op_ else '#d8433a', 255, '#fff6e0', 14).copy(); w = max(4, int(760*k)); f.img(cv2.resize(im, (w, 380)), W/2, 500); cv2.line(f.F, (W//2, 150), (int(W/2-300*k), 315), (90, 130, 170), 8, cv2.LINE_AA); cv2.line(f.F, (W//2, 150), (int(W/2+300*k), 315), (90, 130, 170), 8, cv2.LINE_AA); l = label('OPEN' if op_ else 'CLOSED', 'lucky', 190 if op_ else 150, '#ffffff'); k > .15 and f.img(cv2.resize(l, (max(2, int(l.shape[1]*k)), l.shape[0])), W/2, 536 if op_ else 530)
     f.late.append(g); f.vig()
 @at(808.4)
 def j5(f): room(f, 'bke', (-.6, -.7, 1.0), 9.6, (-1.4, -.7, 1.0), 7.4); s = f.g > 812.4; f.put('milo', 'scare' if s else 'st', "W'", -2.45+(.02*math.sin(f.g*46) if s else 0), -.7, 0, face(f, 'milo')); five(f, 5); hud(f, 79, '5:45', 8, 992); f.vig(.45)
