@@ -73,7 +73,7 @@ def r2(f):
     f.bg('bak_ad', (-19.5, 5.0, .6), 15, (-21, 5.0, .6), 14); r = f.t < 1.6; (walk(f, 'c0', [(-13, 5.3), (-25.0, 5.3)], 0, 7.5, 'run') if r else who(f, 'c0', 'st', 'C', -25.0, 5.3, i=2 if int(f.t*4) % 2 else 4, bob=abs(.09*math.sin(f.t*13)))); walk(f, 'z2', [(-12.2, 5.0), (-40, 5.0)], .5, 3.1); r or note(f, *f.pt(-25, 5.3, 2.7), 'puff... puff...', 50, '#ffffff', 1.7, f_='fred', st=6); rule(f, 2, ''); f.vig()
 @at(61.6)
 def r3(f):
-    room(f, 'lab', (-2.6, 0, 1.0), 10.5, (-2.8, 0, 1.0), 9.4); who(f, 'june', 'flask', 'S', -2.2, -1.5); rule(f, 3, ''); f.g > 64.2 and tag(f, -2.2, -1.5, 2.1, 'DOC JUNE', 'the only one', 64.3-61.6, 120, -40)
+    room(f, 'lab', (-2.6, 0, 1.0), 10.5, (-2.8, 0, 1.0), 9.4); f.g < 67.0 and who(f, 'june', 'flask', 'S', -3.3, -1.7); rule(f, 3, ''); f.g > 64.2 and tag(f, -3.3, -1.7, 2.1, 'DOC JUNE', 'the only one', 64.3-61.6, 120, -40)
     if f.g > 67.0: f.late.insert(0, lambda: f.tint(.42, .42, .42)); q = f.g-67.0; art.dots(f, q, int(h01(int(q*9), 3)*199) if q < 2.4 else 88, 1.15, .5, .45); note(f, W/2, 820, '1 in 200', 120, '#ff9dd0', 69.0-61.6)
     f.vig()
 # ================================================================ day 1
@@ -246,7 +246,7 @@ def g1(f): f.bg('town_bk', (6, 4), 112, (4, 5), 96); street(f, 'z', 430, 22, .7,
 def g2(f):
     f.bg('town_bd', (4, 5), 92, (4, 5), 86); street(f, 'z', 430, 22, .7, sc=1.35); f.flush(); a = f.t*1.25; X, Y = W*(.5+.33*math.sin(a*1.3)), H*(.5+.27*math.sin(a*2.1+.6)); m = np.zeros((H//4, W//4), np.float32); cv2.circle(m, (int(X/4), int(Y/4)), 58, 1, -1, cv2.LINE_AA); m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 3), (W, H))[..., None]; f.F = (f.F*(.16+.94*m)).clip(0, 255).astype(np.uint8); f.late.append(lambda: (cv2.circle(f.F, (int(X), int(Y)), 236, (230, 240, 255), 14, cv2.LINE_AA), cv2.line(f.F, (int(X+170), int(Y+170)), (int(X+290), int(Y+290)), (90, 120, 170), 34, cv2.LINE_AA))); hud(f, 10, None, 27, 973)
 @at(303.8)
-def g3(f): room(f, 'lab', (-1.8, 0, 1.0), 12, (-2.6, .2, 1.0), 9.4); walk(f, 'june', [(-4.6, -1.5), (-2.3, -1.5)], .4, 1.1, rest=('st', 'S')); who(f, 'kevin', 'st', 'W', 1.35, 1.35); tag(f, -2.3, -1.5, 2.1, 'DOC JUNE', 'the night doctor', 1.6, 60, -60); hud(f, 10); f.vig()
+def g3(f): room(f, 'lab', (-1.8, 0, 1.0), 12, (-2.6, .2, 1.0), 9.4); walk(f, 'june', [(-5.2, -1.9), (-3.3, -1.7)], .4, 1.1, rest=('st', 'S')); who(f, 'kevin', 'st', 'W', 1.35, 1.35); tag(f, -3.3, -1.7, 2.1, 'DOC JUNE', 'the night doctor', 1.6, 60, -60); hud(f, 10); f.vig()
 @at(311.6)
 def g4(f): room(f, 'lab', (.6, .6, 1.3), 9, (1.0, .8, 1.5), 7.2); who(f, 'june', 'think', "W'", -2.0, -.6); who(f, 'kevin', 'st', 'W' if f.g < 315 else 'S', 1.35, 1.35); tag(f, 1.35, 1.35, 2.5, 'KEVIN', 'night guard (still)', 314-311.6, 60, -40); f.vig()
 @at(318.6)
@@ -391,9 +391,9 @@ def h20(f): f.bg('hal_wd', (13, 43), 21, (13.5, 44), 15); who(f, 'mayorz', 'wave
 @at(554.7)
 def h21(f): f.bg('nin_wd', (-41, 4), 15, (-42, 4), 14); walk(f, 'garyz', [(-39.5, 5.3), (-60, 5.3)], 0, 1.35); snow(f, 170); f.vig()
 @at(555.8)
-def h22(f): f.bg('bkc_wk', (-21, 5), 15, (-20.6, 5.6), 10.5); walk(f, 'ninaz', [(-27, 5.0), (-20.8, 5.0), (-20.6, 6.2)], 0, 2.1, rest=('glass', 'N')); snow(f, 200); hud(f, 43, '6:32'); f.vig(.55)
+def h22(f): f.bg('bkc_wk', (-18.6, 5), 14, (-20.0, 5.6), 9.6); walk(f, 'ninaz', [(-14.6, 5.0), (-20.2, 5.0), (-20.4, 6.2)], 0, 2.1, rest=('st', "S'")); snow(f, 200); hud(f, 43, '6:32'); f.vig(.55)
 @at(559.0)
-def h23(f): room(f, 'bka', (-2.6, -.8, 1.0), 9.5, (-2.7, -.9, 1.0), 7.6); who(f, 'milo', 'sit', 'S', -3.0, -1.7, .28, talk=False); who(f, 'oscar', 'st', "S'", -.6+.0, -2.6); f.vig(.5)
+def h23(f): room(f, 'bka', (-2.6, -.8, 1.0), 9.5, (-2.7, -.9, 1.0), 7.6); who(f, 'milo', 'sit', 'S', -3.0, -1.7, .28, talk=False); who(f, 'oscar', 'st', 'S', -4.6, -2.6); f.vig(.5)
 @at(563.2)
 def h24(f): soft(f, 'bka', (-3, 1, 1.2), 9, 14, .7); a = f.g < 564.5; bust(f, 'milo_sad', .5, 1.); note(f, 1480, 380, "can't fight" if a else "can't run", 90, '#ff9a8a', .15 if a else 1.35); f.vig(.55)
 PLC = [((-31, 46, 7), '8:00 school'), ((-21, 8, 8), '6:32 Nina'), ((60, 10, 9), '7:00 nurses'), ((14, 47, 8), '7:40 mayor'), ((13, -28, 6), '9:00 market'), ((-74, -51, 8), '5:30 farmer'), ((68, -51, 6), '6:05 sawmill'), ((48, -25, 6), '8:30 Pete')]
@@ -405,7 +405,7 @@ def h25(f):
 @at(571.5)
 def h26(f):
     f.F = room_bg().copy(); f.pl = None; f.s = 1; R = random.Random(9); T_ = [f'{R.randint(5, 9)}:{R.randint(0, 59):02d}' for _ in range(40)]; f.late.append(lambda: None); n = int(5+35*seg(f.t, .1, 4.5, lin)); q = Frame(f.g, f.t, f.d); q.F = f.F; q.pl = None; q.s = 88.; q.cx = q.cy = 0.; q.m = np.zeros(4); q.night = False; q.sun = False; q.tint_ = (1, 1, 1)
-    for i in range(n): c, r = i % 10, i//10; w = ('c', 'z')[(i*7) % 3 == 0]+str((i*5) % NC); im, ax, ay = spr(w, 'st', 'S', 0, 88/meta(w)['ppu']); X, Y = 190+c*172, 300+r*205; u = back(seg(f.t, i*.11, i*.11+.25, lin)); u > 0 and (f.img(im, X, Y, 1, ax/im.shape[1], ay/im.shape[0], k=1), f.txt(X, Y+24, T_[i], 34, 'fred', '#ffd45e'))
+    for i in range(n): c, r = i % 10, i//10; w = ('c', 'z')[(i*7) % 3 == 0]+str((i*5) % NC); im, ax, ay = spr(w, 'st', 'S', 0, 88/meta(w)['ppu']); X, Y = 190+c*172, 262+r*190; u = back(seg(f.t, i*.11, i*.11+.25, lin)); u > 0 and (f.img(im, X, Y, 1, ax/im.shape[1], ay/im.shape[0], k=1), f.txt(X, Y+24, T_[i], 34, 'fred', '#ffd45e'))
 @at(579.1)
 def h27(f):
     n = seg(f.t, .3, 7.5, lin); room(f, 'bka', (2.4, .4, 1.4), 12, (3.0, 1.2, 1.7), 9.4); a = f.F; q = Frame(f.g, f.t, f.d); q.bg('bkt', (2.4, .4, 1.4), 12, (3.0, 1.2, 1.7), 9.4); x0 = f.pt(3.0, 4.4, 2)[0]; x1 = f.pt(6.9, 4.4, 2)[0]; m = np.clip((x0+(x1-x0)*n*1.05-np.arange(W))/14, 0, 1).astype(np.float32); m = np.repeat((m*255).astype(np.uint8)[None], H, 0); m3 = cv2.merge([m]*3); f.F = np.ascontiguousarray(cv2.add(cv2.multiply(q.F, m3, scale=1/255.), cv2.multiply(a, 255-m3, scale=1/255.)))
@@ -447,10 +447,13 @@ def h37(f): f.bg('town_wk', (12, 6), 108, (14, 7), 98); street(f, 'z', 200, 29, 
 def h38(f):
     f.F = room_bg().copy(); f.pl = None; x, y, w, h = 230, 190, 1460, 600; f.img(panel(w+140, h+130, 34, '#12172e', 225), x-70, y-60, 1, 0, 0); V = [1000]+[DAYS.get(d, DAYS[max(k for k in DAYS if k <= d)])[0] for d in range(1, 64)]; art.curve(f, x, y, w*.63, h, V, 1., (255, 208, 127)); X = x+w*.63; note(f, X+40, y+h-150, '8', 200, '#ff7a6a', .3); f.txt(x, y-26, 'people in Maplewick', 38, 'fred', '#ffffff', cx=0); f.txt(X, y+h+36, 'day 63', 36, 'fred', '#9fb0e6')
 # ================================================================ the cure
+def heart(f, x, y, r, col, t0=0.):
+    if f.t < t0: return
+    a = np.linspace(0, 2*np.pi, 40); p = np.stack([x+r*np.sin(a)**3, y-r/16*(13*np.cos(a)-5*np.cos(2*a)-2*np.cos(3*a)-np.cos(4*a))], -1).astype(np.int32); f.late.append(lambda: (cv2.fillPoly(f.F, [p], col, cv2.LINE_AA), cv2.polylines(f.F, [p], True, (255, 255, 255), 3, cv2.LINE_AA)))
 @at(640.0)
-def i1(f): room(f, 'lab', (-1.5, 0, 1.1), 13, (-1.8, 0, 1.1), 11.5); who(f, 'june', 'st', 'S', -2.2, -1.5); who(f, 'kevin', 'st', 'W', 1.35, 1.35); f.tint(.6, .55, .55); bubble(f, W*.40, H*.62, 'What about the cure?', .9, side=1, size=70); f.vig(.5)
+def i1(f): room(f, 'lab', (-1.5, 0, 1.1), 13, (-1.8, 0, 1.1), 11.5); who(f, 'june', 'st', 'S', -3.3, -1.7); who(f, 'kevin', 'st', 'W', 1.35, 1.35); f.tint(.6, .55, .55); bubble(f, W*.40, H*.62, 'What about the cure?', .9, side=1, size=70); f.vig(.5)
 @at(642.9)
-def i2(f): room(f, 'lab', (-1.6, .1, 1.1), 11.5, (-1.8, .1, 1.1), 9.6); walk(f, 'june', [(-4.4, -1.4), (-2.0, -1.4), (-2.0, -1.2)], .3, 1.3, rest=('flask', 'S')); who(f, 'kevin', 'st', 'W', 1.35, 1.35); hud(f, 63); f.vig()
+def i2(f): room(f, 'lab', (-1.6, .1, 1.1), 11.5, (-1.8, .1, 1.1), 9.6); walk(f, 'june', [(-5.4, -1.9), (-3.3, -1.7)], .3, 1.3, rest=('flask', 'S')); who(f, 'kevin', 'st', 'W', 1.35, 1.35); hud(f, 63); f.vig()
 @at(648.1)
 def i3(f): room(f, 'lab', (-.3, .5, 1.1), 8.8, (-.2, .6, 1.1), 7.6); who(f, 'june', 'st', "W'", -1.7, 1.7, talk=True); who(f, 'kevin', 'st', 'W', 1.35, 1.35); bubble(f, *f.pt(-1.6, 1.7, 2.2), 'So, how was your night?' if f.t < 1.8 else 'Mine was great.', .3 if f.t < 1.8 else 1.9, side=-1); f.vig()
 @at(651.4)
@@ -459,9 +462,9 @@ def i4(f): thing(f, 'chess', ('lab', (-1, 1, 1), 7, 14, .9), 1.02, 1.14); f.vig(
 def i5(f): soft(f, 'lab', (3, 1, 1.2), 8, 14, .9); bust(f, 'kevin', .5, 1., i=4 if f.t > .6 else 0); note(f, 1500, 270, 'KEVIN: 9\nJUNE: 1', 84, '#ffd45e', .4); f.vig(.5)
 @at(657.1)
 def i6(f):
-    room(f, 'lab', (-2.4, 0, 1.0), 9.6, (-2.6, 0, 1.0), 8.6); who(f, 'june', 'flask' if f.g < 659.9 else 'scare', 'S', -2.3, -1.3); x, y = f.pt(-3.6, -.2, 1.5); t = 659.95-657.1; [puff(f, x+dx, y+dy, t+.05*i, 210, (120, 190, 235), .9) for i, (dx, dy) in enumerate(((0, 0), (-90, -60), (90, -80), (0, -150)))]; note(f, x+20, y-90, 'BOOM!', 150, '#ff7a3a', t, .8); tag(f, -2.3, -1.3, 2.2, 'ATTEMPT 9', None, 659.4-657.1, 230, 0); k = pulse(f.g, 660.0, .15); f.vig(); f.fade(k*.7, (255, 255, 255))
+    room(f, 'lab', (-2.4, 0, 1.0), 9.6, (-2.6, 0, 1.0), 8.6); who(f, 'june', 'flask' if f.g < 659.9 else 'scare', 'S', -3.3, -1.6); x, y = f.pt(-3.6, -.2, 1.5); t = 659.95-657.1; [puff(f, x+dx, y+dy, t+.05*i, 210, (120, 190, 235), .9) for i, (dx, dy) in enumerate(((0, 0), (-90, -60), (90, -80), (0, -150)))]; note(f, x+20, y-90, 'BOOM!', 150, '#ff7a3a', t, .8); tag(f, -3.3, -1.6, 2.2, 'ATTEMPT 9', None, 659.4-657.1, 230, 0); k = pulse(f.g, 660.0, .15); f.vig(); f.fade(k*.7, (255, 255, 255))
 @at(660.9)
-def i7(f): room(f, 'lab', (-5.2, 1.4, .8), 5.6, (-5.4, 1.4, .8), 4.2); x, y = f.pt(-5.55, 1.35, .95); f.g > 663.7 and [note(f, x+dx, y-150-60*((f.t*.9+i*.3) % 1), '♥', 60, '#c58bff', 663.8-660.9+i*.15, f_='pop', st=5) for i, dx in enumerate((-70, 10, 80))]; note(f, 480, 210, 'ATTEMPT 20', 84, '#ffd45e', .1); f.vig()
+def i7(f): room(f, 'lab', (-5.2, 1.4, .8), 5.6, (-5.4, 1.4, .8), 4.2); x, y = f.pt(-5.55, 1.35, .95); f.g > 663.7 and [heart(f, x+dx, y-150-60*((f.t*.9+i*.3) % 1), 26, (255, 139, 197), 663.8-660.9+i*.15) for i, dx in enumerate((-70, 10, 80))]; note(f, 480, 210, 'ATTEMPT 20', 84, '#ffd45e', .1); f.vig()
 @at(665.7)
 def i8(f):
     room(f, 'lab', (.0, .5, 1.1), 9.6, (.2, .6, 1.1), 8.6); who(f, 'june', 'scare', 'S', -1.9, -.9); b = f.g > 668.0; q = seg(f.g, 668.0, 668.5); who(f, 'kevin', 'back' if b else 'st', 'S' if b else 'W', 1.35+1.0*q, 1.35-.2*q)
@@ -471,12 +474,12 @@ def i8(f):
         f.F = cv2.addWeighted(o, .34*min(1, f.t*2), f.F, 1-.34*min(1, f.t*2), 0)
     f.late.append(g); note(f, 480, 210, 'ATTEMPT 31', 84, '#ffd45e', .1); f.vig()
 @at(669.6)
-def i9(f): room(f, 'lab', (-2.6, 0, 1.0), 9.4); who(f, 'june', 'think', 'S', -2.2, -1.5); f.late.insert(0, lambda: f.tint(.36, .34, .34)); q = f.g-672.0; art.dots(f, q, int(h01(int(f.g*8), 5)*136) if q > -.9 else None, 1.2, .5, .43); [note(f, W/2+(i-1)*330, 850, 'NO', 130, '#ff7a6a', t-669.6) for i, t in enumerate((674.7, 675.8, 676.8))]; f.vig(.4)
+def i9(f): room(f, 'lab', (-2.6, 0, 1.0), 9.4); f.late.insert(0, lambda: f.tint(.36, .34, .34)); q = f.g-672.0; art.dots(f, q, int(h01(int(f.g*8), 5)*136) if q > -.9 else None, 1.2, .5, .43); [note(f, W/2+(i-1)*330, 850, 'NO', 130, '#ff7a6a', t-669.6) for i, t in enumerate((674.7, 675.8, 676.8))]; f.vig(.4)
 @at(677.8)
 def i10(f):
-    d = 70 if f.g < 679.7 else 75 if f.g < 682.0 else 77; t0 = {70: 677.8, 75: 679.7, 77: 682.0}[d]; room(f, 'lab', (-2.6, 0, 1.0), 9.4, (-2.6, 0, 1.0), 8.6); who(f, 'june', 'st' if d == 70 else 'think', 'S', -2.2, -1.5); f.tint(.75, .72, .72); note(f, W/2, 330, f'DAY {d}', 170, '#ffffff', t0-677.8+.02); f.g > t0+1.0 and note(f, W/2, 540, 'NO', 190, '#ff7a6a', t0+1.02-677.8); f.vig(.5)
+    d = 70 if f.g < 679.7 else 75 if f.g < 682.0 else 77; t0 = {70: 677.8, 75: 679.7, 77: 682.0}[d]; room(f, 'lab', (-2.6, 0, 1.0), 9.4, (-2.6, 0, 1.0), 8.6); who(f, 'june', 'st' if d == 70 else 'think', 'S', -3.3, -1.7); f.tint(.75, .72, .72); note(f, W/2, 330, f'DAY {d}', 170, '#ffffff', t0-677.8+.02); f.g > t0+1.0 and note(f, W/2, 540, 'NO', 190, '#ff7a6a', t0+1.02-677.8); f.vig(.5)
 @at(684.5)
-def i11(f): room(f, 'lab', (-2.8, -.2, 1.0), 9, (-3.0, -.2, 1.1), 7.4); who(f, 'june', 'flask', 'S', -2.2, -1.5); f.tint(.62, .56, .54); note(f, W/2, 340, 'DAY 78', 190, '#ffffff', .05); f.vig(.65)
+def i11(f): room(f, 'lab', (-2.8, -.2, 1.0), 9, (-3.0, -.2, 1.1), 7.4); who(f, 'june', 'flask', 'S', -3.3, -1.7); f.tint(.62, .56, .54); note(f, W/2, 340, 'DAY 78', 190, '#ffffff', .05); f.vig(.65)
 @at(686.3)
 def i12(f):
     p = seg(f.g, 689.3, 690.0); thing(f, 'fgreen', ('lab', (-2, 2, 1.2), 8, 14, .7), 1.02, 1.12)
@@ -756,7 +759,7 @@ def l15(f): f.bg('bak_sd', (-19, 3.4), 30, (-17, 4), 42); all_(f, 'happy', True,
 @at(1143.1)
 def m1(f): f.F = room_bg().copy(); f.pl = None; f.img(art.towns(200, f.g > 1146.2), W/2, H*.45, k=lerp(1.08, 1.14, f.u)); f.g > 1146.2 and note(f, W/2, 910, '35 towns made it', 80, '#ffd45e', 1146.4-1143.1) if 0 else None
 @at(1151.6)
-def m2(f): room(f, 'lab', (-2.6, 0, 1.0), 9.4, (-2.6, 0, 1.0), 8.8); who(f, 'june', 'flask', 'S', -2.2, -1.5); f.vig(.45)
+def m2(f): room(f, 'lab', (-2.6, 0, 1.0), 9.4, (-2.6, 0, 1.0), 8.8); who(f, 'june', 'flask', 'S', -3.3, -1.7); f.vig(.45)
 @at(1153.6)
 def m3(f): f.bg('bak_wk', (-20, 6), 30, (-20.4, 7.5), 18); snow(f, 160); f.vig(.55)
 @at(1156.0)
