@@ -296,7 +296,7 @@ def rope_(f, x, y, k=0.):
     def g(): a = f.pt(BELL[0]-.15, BELL[1], BELL[2]-.05); b = f.pt(x, y, 1.75-.45*k); cv2.line(f.F, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), (120, 170, 205), max(3, int(.045*f.s)), cv2.LINE_AA)
     f.late.append(g)
 @at(382.6)
-def g18(f): a = ring(f, 1.0); tower(f, 'twd', (0, .5, 1.9), 8.4, (0, .6, 2.0), 7.6, a=a, bgn='town_bd'); who(f, 'walter', 'rope', 'S', -.55, .25, i=int((f.t*4.2/(2*math.pi))*8) % 8 if f.t > 1.0 else 0); rope_(f, -.62, .1, abs(a)); f.t > 1.3 and [note(f, 960+q*420, 300+60*math.sin(f.t*5+q), 'DONG!', 110, '#ffd45e', 1.3+i*.7, .8) for i, q in enumerate((1, -1, 1))]; f.vig()
+def g18(f): a = ring(f, 1.0); tower(f, 'twd', (0, .6, 2.35), 9.8, (0, .6, 2.35), 9.2, a=a, bgn='town_bd'); who(f, 'walter', 'rope', 'S', -.55, .25, i=int((f.t*4.2/(2*math.pi))*8) % 8 if f.t > 1.0 else 0); rope_(f, -.62, .1, abs(a)); f.t > 1.3 and [note(f, 960+q*420, 300+60*math.sin(f.t*5+q), 'DONG!', 110, '#ffd45e', 1.3+i*.7, .8) for i, q in enumerate((1, -1, 1))]; f.vig()
 @at(386.1)
 def g19(f): f.bg('town_bd', (8, 6), 84, (12, 14), 58); street(f, 'z', 200, 24, .15 if f.g < 389.2 else .9, sc=1.25) if f.g < 389.2 else sim(f, 6, 541, .9, sc=1.25); f.g < 389.1 and [note(f, W*(.2+.2*i), 260+70*(i % 2), '!', 130, '#ff7a6a', .5+i*.1) for i in range(4)]; hud(f, 13, '9:00', 26, 974); f.vig()
 @at(391.9)
@@ -324,9 +324,9 @@ def g28(f): f.bg('mid_wk', (33, 1.5), 27, (38, 2), 23); walk(f, 'walter', [(26, 
 def g29(f): room(f, 'bka', (1.6, 0, 1.2), 13, (2.6, .2, 1.3), 10.5); folk(f, 11, yaws=('W',), clip='st') if 0 else [who(f, w, 'sad' if w in ('milo', 'oscar') else 'st', y, x, z) for w, y, x, z in (('milo', "W'", 2.2, -.9), ('oscar', "W'", 3.4, -1.4), ('c3', "W'", 1.0, -.2), ('c8', "W'", 3.0, .5), ('c5', "W'", 1.8, .9), ('c2', "W'", 4.1, .6), ('c7', "W'", .6, 1.6), ('c10', "W'", 4.6, -.6), ('c0', "W'", .2, -1.9))]; hud(f, 36, '8:55'); f.vig(.5)
 @at(440.8)
 def g30(f):
-    tower(f, 'tww', (0, .5, 1.9), 9.6, (0, .6, 2.2), 7.6, bgn='town_wd'); snow(f, 160, 40, .9, .9); s = '9:00' if f.g < 447.0 else '9:01' if f.g < 449.9 else '9:02'; t0 = 443.0 if s == '9:00' else 447.0 if s == '9:01' else 449.9; f.g > 443.0 and bigclock(f, W/2, 830, s, t0-440.8, 150, '#ffffff' if s != '9:02' else '#ffd45e'); hud(f, 36); f.vig(.5)
+    tower(f, 'tww', (0, .6, 2.4), 10.4, (0, .8, 2.9), 7.8, bgn='town_wd'); snow(f, 160, 40, .9, .9); s = '9:00' if f.g < 447.0 else '9:01' if f.g < 449.9 else '9:02'; t0 = 443.0 if s == '9:00' else 447.0 if s == '9:01' else 449.9; f.g > 443.0 and bigclock(f, W/2, 830, s, t0-440.8, 150, '#ffffff' if s != '9:02' else '#ffd45e'); hud(f, 36); f.vig(.5)
 @at(452.8)
-def g31(f): a = ring(f, 0); tower(f, 'tww', (0, .5, 1.9), 8.4, (0, .5, 1.8), 7.6, a=math.sin(f.t*4.2+1.2), bgn='town_wd'); who(f, 'walter', 'rope', 'S', -.55, .25, i=int((f.t*4.2/(2*math.pi))*8) % 8); rope_(f, -.62, .1, .5); who(f, 'dog', 'sit', 'S', 1.1, -.6, fps=9); [note(f, 960+q*440, 290, 'DONG!', 120, '#ffd45e', .05+i*.6, .7) for i, q in enumerate((1, -1, 1, -1))]; snow(f, 120, 40, .9, .9); f.vig()
+def g31(f): a = ring(f, 0); tower(f, 'tww', (0, .6, 2.3), 9.8, (0, .6, 2.2), 9.2, a=math.sin(f.t*4.2+1.2), bgn='town_wd'); who(f, 'walter', 'rope', 'S', -.55, .25, i=int((f.t*4.2/(2*math.pi))*8) % 8); rope_(f, -.62, .1, .5); who(f, 'dog', 'sit', 'S', 1.1, -.6, fps=9); [note(f, 960+q*440, 290, 'DONG!', 120, '#ffd45e', .05+i*.6, .7) for i, q in enumerate((1, -1, 1, -1))]; snow(f, 120, 40, .9, .9); f.vig()
 @at(455.1)
 def g32(f): soft(f, 'tww', (0, 1, 1.5), 7, 14, .95); bust(f, 'walter_can', .42, 1.); note(f, 1430, 300, 'PEACHES!', 110, '#ffb53a', .7); note(f, 1430, 460, '(and a dog)', 70, '#ffffff', 1.9, f_='fred'); snow(f, 60, 30, .8, 1.2); f.vig()
 @at(458.3)
@@ -350,8 +350,8 @@ def runs():
 @at(472.1)
 def h3(f):
     f.F = room_bg().copy(); f.pl = None; x, y, w, h = 230, 170, 1460, 640; f.img(panel(w+140, h+130, 34, '#12172e', 225), x-70, y-60, 1, 0, 0); cv2.line(f.F, (x, y+h), (x+w, y+h), (160, 150, 140), 4); L = [r for r in runs() if r[-1] < 60][:14]
-    for i, r in enumerate(L): u = seg(f.t, .2+i*.28, 1.9+i*.28); u > 0 and art.curve(f, x, y, w, h, np.sqrt(np.maximum(r, 0)/1000)*1000, u, (90+8*i, 200-6*i, 120+5*i), th=5, fill=False)
-    f.txt(x+w, y+h+38, 'day 90', 36, 'fred', '#9fb0e6', cx=1); f.txt(x, y+h+38, 'day 1', 36, 'fred', '#9fb0e6', cx=0); f.g > 478.2 and note(f, x+w-120, y+h-90, '0', 170, '#ff7a6a', 478.4-472.1); f.txt(x, y-30, 'people left in the other towns', 38, 'fred', '#ffffff', cx=0)
+    for i, r in enumerate(L): u = seg(f.t, .2+i*.28, 1.9+i*.28); u > 0 and art.curve(f, x, y, w, h, np.maximum(r, 0), u, (90+8*i, 200-6*i, 120+5*i), th=5, fill=False)
+    f.txt(x+w, y+h+38, 'day 90', 36, 'fred', '#9fb0e6', cx=1); f.txt(x, y+h+38, 'day 1', 36, 'fred', '#9fb0e6', cx=0); f.g > 478.2 and note(f, x+w-330, y+h-110, 'almost nobody', 90, '#ff7a6a', 478.4-472.1); f.txt(x, y-30, 'people left in the other towns', 38, 'fred', '#ffffff', cx=0)
 @at(480.3)
 def h4(f): soft(f, 'bka', (2, 0, 1.2), 8, 14, .7); bust(f, 'oscar_think', .5, 1., i=0 if f.t < 1.6 else 4); f.vig(.55)
 @at(483.3)
@@ -445,7 +445,7 @@ def h36(f): f.bg('nin_wd', (-40, 3.6), 18, (-41, 3.6), 16); walk(f, 'garyz', [(-
 def h37(f): f.bg('town_wk', (12, 6), 108, (14, 7), 98); street(f, 'z', 200, 29, .5, sc=1.25); snow(f, 200, 24, .8, .8); [tag(f, *p, s, n, t-626.5, dx, dy) for p, s, n, t, dx, dy in (((-21, 8, 6), 'BAKERY', '6 people', 628.9, -80, -90), ((24.6, 25, 13), 'TOWER', '1 person', 630.4, 40, -70), ((60, 10, 9), 'HOSPITAL', '1 person', 631.6, 60, -80))]; hud(f, 63, None, 8, 992); f.vig(.55)
 @at(636.8)
 def h38(f):
-    f.F = room_bg().copy(); f.pl = None; x, y, w, h = 230, 190, 1460, 600; f.img(panel(w+140, h+130, 34, '#12172e', 225), x-70, y-60, 1, 0, 0); V = [1000]+[DAYS.get(d, DAYS[max(k for k in DAYS if k <= d)])[0] for d in range(1, 64)]; art.curve(f, x, y, w*.63, h, np.sqrt(np.array(V)/1000.)*1000, 1., (255, 208, 127)); X = x+w*.63; note(f, X+60, y+h-140, '8', 200, '#ff7a6a', .3); f.txt(x, y-26, 'people in Maplewick', 38, 'fred', '#ffffff', cx=0); f.txt(X, y+h+36, 'day 63', 36, 'fred', '#9fb0e6')
+    f.F = room_bg().copy(); f.pl = None; x, y, w, h = 230, 190, 1460, 600; f.img(panel(w+140, h+130, 34, '#12172e', 225), x-70, y-60, 1, 0, 0); V = [1000]+[DAYS.get(d, DAYS[max(k for k in DAYS if k <= d)])[0] for d in range(1, 64)]; art.curve(f, x, y, w*.63, h, V, 1., (255, 208, 127)); X = x+w*.63; note(f, X+40, y+h-150, '8', 200, '#ff7a6a', .3); f.txt(x, y-26, 'people in Maplewick', 38, 'fred', '#ffffff', cx=0); f.txt(X, y+h+36, 'day 63', 36, 'fred', '#9fb0e6')
 # ================================================================ the cure
 @at(640.0)
 def i1(f): room(f, 'lab', (-1.5, 0, 1.1), 13, (-1.8, 0, 1.1), 11.5); who(f, 'june', 'st', 'S', -2.2, -1.5); who(f, 'kevin', 'st', 'W', 1.35, 1.35); f.tint(.6, .55, .55); bubble(f, W*.40, H*.62, 'What about the cure?', .9, side=1, size=70); f.vig(.5)
