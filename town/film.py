@@ -45,8 +45,8 @@ def o6(f):
     d = 1+99*ease(f.t/2.4); c = (d*1.0) % 6/6; f.bg('town_ad' if d < 34 else 'town_wd' if d < 86 else 'town_sd', (4, 6), 112, (4, 6), 106); street(f, 'c' if d < 4 else .97 if d < 80 else .2, 120, 5, 7.); k = .55+.45*(.5+.5*math.cos(d*.9)); f.tint(min(1.1, k+.2), k+.05, k); hud(f, int(d)); f.vig()
 @at(20.0)
 def o7(f):
-    f.F = room_bg().copy(); f.pl = None; n = 1 if f.g < 21.9 else 2 if f.g < 22.3 else int(2+198*ease((f.g-22.3)/1.5)); im = art.towns(n); k = 1.12 if n > 2 else lerp(3.2, 2.6, f.u*3) if n == 1 else 2.6; k = 1.12 if n > 2 else k
-    if n <= 2: f.img(im, W/2+ (im.shape[1]*k/2-(41 if n == 1 else 77)*k), H*.5+(im.shape[0]*k/2-41*k), k=k)
+    f.F = room_bg().copy(); f.pl = None; n = 1 if f.g < 21.9 else 2 if f.g < 22.3 else int(2+198*ease((f.g-22.3)/1.5)); im = art.towns(n)
+    if n <= 2: q = np.ascontiguousarray(im[10:72, 10:10+62+72*(n-1)]); f.img(q, W/2, H*.45, k=4.6*back(seg(f.t, 0, .25, lin)) if n == 1 else 4.6)
     else: f.img(im, W/2, H*.47, k=1.12)
     note(f, W/2, 935, '200 towns' if f.g < 24.2 else 'zombies won: 165 of 200', 74, '#ffffff' if f.g < 24.2 else '#b8f07a', 22.4-20 if f.g < 24.2 else 24.3-20); f.nocap = f.g > 22.3
 @at(26.6)

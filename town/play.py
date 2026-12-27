@@ -141,6 +141,7 @@ def soft(f, n, c, w, k=16, dim=.78, room=None):
 _bm = {}
 def bust(f, n, x=.5, h=1., talk=False, i=None, fps=9., slide=0, dy=0., op=1., fl=False, tint=None, grow=.04, t0=0.):
     """one person very close. x = place across the picture 0..1, h = size"""
+    if os.environ.get('FALL') and not os.path.exists(f'{SP}/b.{n}.json'): return note(f, W*x, H*.5, 'BUST '+n, 80)
     if n not in _bm: _bm[n] = json.load(open(f'{SP}/b.{n}.json'))
     k, fw, fh, ax, HH = _bm[n]; st = _strip.get_(('b', n), lambda: [np.ascontiguousarray(a) for a in np.split(premul(cv2.imread(f'{SP}/b.{n}.webp', -1)), k, 1)])
     if i is None: i = face(f, n, talk) if k == 5 else int((f.t)*fps) % k

@@ -48,14 +48,17 @@ class LRU(dict):
         return v
 _pl = LRU(int(os.environ.get('NPL', 4))); plate = lambda n: _pl.get_(n, lambda: Plate(n))
 # ------------------------------------------------ people
-_meta = {}; _strip = LRU(500); _sc = LRU(6000)
+_meta = {}; _alias = {}; _strip = LRU(500); _sc = LRU(6000)
 def meta(w):
-    if w not in _meta: _meta[w] = json.load(open(f'{SP}/{w}.json'))
+    if w not in _meta:
+        q = w
+        if os.environ.get('FALL') and not os.path.exists(f'{SP}/{w}.json'): q = {'c': 'gary', 'z': 'z0', 'p': 'gary', 'b': 'ninaz', 't': 'garyz', 'f': 'garyz', 'm': 'gary', 'k': 'nina'}.get(w[0], 'gary')
+        _meta[w] = json.load(open(f'{SP}/{q}.json')); _alias[w] = q
     return _meta[w]
 def premul(im): a = im[..., 3].astype(np.uint16); [im.__setitem__((..., c), ((im[..., c]*a+127)//255).astype(np.uint8)) for c in range(3)]; return im
 def strip(w, key):
     def f():
-        n, fw, fh, ax, ay = meta(w)['clips'][key]; im = premul(cv2.imread(f'{SP}/{w}.{key}.webp', -1)); return [np.ascontiguousarray(im[:, i*fw:(i+1)*fw]) for i in range(n)], ax, ay
+        n, fw, fh, ax, ay = meta(w)['clips'][key]; im = premul(cv2.imread(f'{SP}/{_alias[w]}.{key}.webp', -1)); return [np.ascontiguousarray(im[:, i*fw:(i+1)*fw]) for i in range(n)], ax, ay
     return _strip.get_((w, key), f)
 MIR = {"S'": 'S', "W'": 'W', "E'": 'E', "N'": 'N'}
 def has(w, clip, yaw): return f'{clip}.{MIR.get(yaw, yaw)}' in meta(w)['clips']
