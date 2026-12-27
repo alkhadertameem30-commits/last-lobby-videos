@@ -132,7 +132,10 @@ class Frame:
     def bg(s, n, c0, w0, c1=None, w1=None, e=ease, u=None, auto=None, sun=None, tint=None, keep=False):
         """background picture; c = world point in the middle, w = units across"""
         if s.q: s.flush()
-        p = plate(n); u = e(s.u if u is None else u); a = LY.scr(*(tuple(c0)+(0.,))[:3]); b = LY.scr(*(tuple(c1 or c0)+(0.,))[:3]); wd = math.exp(lerp(math.log(w0), math.log(w1 or w0), u)); s.cx, s.cy = lerp(a, b, u); s.s = W/wd; s.wd = wd; s.pl = p; ax, bx, ay, by = p.mat(s.cx, s.cy, s.s); s.m = np.array([ax+.5*bx, bx, ay+.5*by, by], np.float64)
+        p = plate(n); u = e(s.u if u is None else u); a = LY.scr(*(tuple(c0)+(0.,))[:3]); b = LY.scr(*(tuple(c1 or c0)+(0.,))[:3]); wd = math.exp(lerp(math.log(w0), math.log(w1 or w0), u)); s.cx, s.cy = lerp(a, b, u); s.s = W/wd
+        if p.al is None:          # stay inside the picture
+            s.s = max(s.s, W*p.ppu/(p.PW-2), H*p.ppu/(p.PH-2)); wd = W/s.s; qx, qy = (p.PW-2)/2/p.ppu-W/2/s.s, (p.PH-2)/2/p.ppu-H/2/s.s; s.cx = clamp(s.cx, p.sx-qx, p.sx+qx); s.cy = clamp(s.cy, p.sy-qy, p.sy+qy)
+        s.wd = wd; s.pl = p; ax, bx, ay, by = p.mat(s.cx, s.cy, s.s); s.m = np.array([ax+.5*bx, bx, ay+.5*by, by], np.float64)
         if not keep: s.F = np.ascontiguousarray(p.view(s.cx, s.cy, s.s))
         dark = n.split('_')[-1] in ('ak', 'an', 'bk', 'wk', 'xk', 'so', 'won', 'ss', 'as', 'fs'); room = p.al is not None; s.night = dark if auto is None else auto; s.sun = (not dark and not room) if sun is None else sun; s.room = room
         s.tint_ = tint or ((1., 1., 1.) if not room else (.86, .95, 1.06)); return s
@@ -147,7 +150,7 @@ class Frame:
         t = s.tint_
         if s.night: l = s.lightat(x, y); t = tuple(clamp(.10+l[c]/ref[c]*1.0, .16, 1.25)*t[c] for c in range(3)); m = max(t); t = tuple(.75*v+.25*m*(1.08, .98, .92)[c] for c, v in enumerate(t))
         if tint: t = tuple(a*b for a, b in zip(t, tint))
-        d0 = LY.dep(x, y, z)-.22+dz; s.q.append((d0, im, int(round(X-ax)), int(round(Y-ay)), Y, t, add, op))
+        d0 = LY.dep(x, y, z)-(.22 if s.pl is None or s.pl.al is not None else .31)+dz; s.q.append((d0, im, int(round(X-ax)), int(round(Y-ay)), Y, t, add, op))
         if sh > 0:
             if s.sun: m, mx, my = sun_shadow(w, clip, yaw, i, k); s.shq.append((m, int(round(X-mx)), int(round(Y+bob*s.s-my)), z, sh*.42))
             r = .36*sc*s.s*(meta(w).get('sz', 1)); b = blob(max(2, int(r*1.05)), max(1, int(r*.66))); s.shq.append((b, int(X-b.shape[1]/2), int(Y+bob*s.s-b.shape[0]/2), z, sh*(.40 if not s.sun else .22)))

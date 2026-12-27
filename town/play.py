@@ -87,7 +87,7 @@ def tag(f, x, y, z, s, sub=None, t0=0., dx=0, dy=-120, col='#ffd45e', hold=99.):
     if t < 0 or t > hold: return
     X, Y = f.pt(x, y, z); k = back(seg(t, 0, .25, lin)); X2, Y2 = X+dx, Y+dy
     def d():
-        a = label(s, 'fred', 44, '#ffffff'); b = label(sub, 'fred', 30, col) if sub else None; w = max(a.shape[1], b.shape[1] if b is not None else 0)+34; h = 66+(38 if sub else 0); cv2.line(f.F, (int(X), int(Y)), (int(X2), int(Y2)), (255, 255, 255), 3, cv2.LINE_AA); f.img(panel(w, h, 18, '#12172e', 225, col, 3), X2, Y2, k=max(.05, k), cy=1); k > .8 and (f.img(a, X2, Y2-h+(32 if sub else h/2)), b is not None and f.img(b, X2, Y2-26))
+        a = label(s, 'fred', 44, '#ffffff'); b = label(sub, 'fred', 30, col) if sub else None; w = max(a.shape[1], b.shape[1] if b is not None else 0)+34; h = 66+(38 if sub else 0); x2, y2 = min(max(X2, w/2+18), W-w/2-18), min(max(Y2, h+18), H-30); cv2.line(f.F, (int(X), int(Y)), (int(x2), int(y2)), (255, 255, 255), 3, cv2.LINE_AA); f.img(panel(w, h, 18, '#12172e', 225, col, 3), x2, y2, k=max(.05, k), cy=1); k > .8 and (f.img(a, x2, y2-h+(32 if sub else h/2)), b is not None and f.img(b, x2, y2-26))
     f.late.append(d)
 def bubble(f, X, Y, s, t0=0., hold=99., size=44, f_='fred', col='#1b1f3a', bg='#ffffff', side=-1, w=None):
     """speech bubble, tail goes down to X, Y (screen)"""
@@ -96,13 +96,15 @@ def bubble(f, X, Y, s, t0=0., hold=99., size=44, f_='fred', col='#1b1f3a', bg='#
     if t < 0 or t > hold: return
     k = back(seg(t, 0, .22, lin))
     def d():
-        a = label(s, f_, size, col); bw, bh = a.shape[1]+44, a.shape[0]+26; x, y = X+side*bw*.28, Y-46-bh/2; p = np.array([[X, Y], [X+side*10-16, Y-50], [X+side*10+22, Y-50]], np.int32); k > .7 and cv2.fillPoly(f.F, [p], tuple(int(v) for v in hexb(bg)[::-1]), cv2.LINE_AA); f.img(panel(bw, bh, 24, bg, 255), x, y, k=max(.05, k)); k > .7 and f.img(a, x, y)
+        a = label(s, f_, size, col); bw, bh = a.shape[1]+44, a.shape[0]+26; x, y = min(max(X+side*bw*.28, bw/2+18), W-bw/2-18), max(Y-46-bh/2, bh/2+18); yb = int(y+bh/2-4); p = np.array([[X, max(Y, yb+14)], [X+side*10-16, yb], [X+side*10+22, yb]], np.int32); k > .7 and cv2.fillPoly(f.F, [p], tuple(int(v) for v in hexb(bg)[::-1]), cv2.LINE_AA); f.img(panel(bw, bh, 24, bg, 255), x, y, k=max(.05, k)); k > .7 and f.img(a, x, y)
     f.late.append(d)
 def note(f, x, y, s, size=70, col='#ffffff', t0=0., hold=99., f_='lucky', st=9, stc='#141a33', rise=False, op=1.):
     log(f, 'note', t0, s)
     t = f.t-t0
     if t < 0 or t > hold+.2: return
-    k = back(seg(t, 0, .22, lin)); f.late.append(lambda: f.txt(x, y-(seg(t, 0, hold)*40 if rise else 0), s, size, f_, col, st, stc, op*(1-seg(t, hold, hold+.2)), k=max(.05, k), shadow=5))
+    k = back(seg(t, 0, .22, lin))
+    if s.strip().lower() not in ('z', 'zz', ''): a = label(s, f_, size, col, st, stc, 5, 8, 'center'); w, h = a.shape[1]/2-6, a.shape[0]/2-6; x, y = (min(max(x, w), W-w) if w*2 < W else x), min(max(y, h), H-h)
+    f.late.append(lambda: f.txt(x, y-(seg(t, 0, hold)*40 if rise else 0), s, size, f_, col, st, stc, op*(1-seg(t, hold, hold+.2)), k=max(.05, k), shadow=5))
 def bigclock(f, x, y, s, t0=0., size=120, col='#ffd45e', hold=99., flash=None, k0=1.):
     log(f, 'clock', t0, s)
     t = f.t-t0

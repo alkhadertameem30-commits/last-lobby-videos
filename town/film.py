@@ -286,7 +286,7 @@ def g15(f):
         for (a, b), l in zip(zip(PT, PT[1:]), L):
             if d <= l: q = d/l; X, Y = f.pt(a[0]+(b[0]-a[0])*q, a[1]+(b[1]-a[1])*q, .2); cv2.circle(f.F, (int(X), int(Y)), 7, (94, 212, 255), -1, cv2.LINE_AA); break
             d -= l
-    tag(f, -21, 8, 8, 'BAKERY', None, .3, -60, -40); tag(f, 13, -28, 5, 'MARKET', None, .8, 60, -50); f.t > 1.2 and note(f, W/2, 930, f'{n} steps', 80, '#ffd45e', 1.2); f.nocap = False; hud(f, 12, None, 27, 973); f.vig()
+    tag(f, -21, 8, 8, 'BAKERY', None, .3, -60, -40); tag(f, 13, -28, 5, 'MARKET', None, .8, 60, -50); f.t > 1.2 and note(f, W/2, 880, f'{n} steps', 80, '#ffd45e', 1.2); f.nocap = False; hud(f, 12, None, 27, 973); f.vig()
 @at(373.3)
 def g16(f): f.bg('mar_bd', (12, -33), 22, (12, -33.5), 17); mob(f, 'z', 10, (3, -37, 25, -32), 8, 'walk', ('E', 'W', 'S')); f.tint(.92, .88, .86); daycard(f, 'DAY 12', None, .1, 2.6); hud(f, 12, None, lerp(27, 26, float(f.g > 375.4)), 973+(f.g > 375.4)); f.vig(.55)
 @at(376.5)
@@ -442,7 +442,7 @@ def h35(f):
 @at(623.3)
 def h36(f): f.bg('nin_wd', (-40, 3.6), 18, (-41, 3.6), 16); walk(f, 'garyz', [(-34, 5.3), (-60, 5.3)], 0, 1.35) if f.g < 625.1 else None; f.g > 625.1 and who(f, 'c6', 'st', 'S', -41, 2.0, i=4); snow(f, 520, 190, 1.5, 1.3); f.g < 625.1 and bigclock(f, W/2, 210, '10:20', .1, 110); hud(f, 58); f.vig(.5)
 @at(626.5)
-def h37(f): f.bg('town_wk', (12, 6), 108, (14, 7), 98); street(f, 'z', 200, 29, .5, sc=1.25); snow(f, 200, 24, .8, .8); [tag(f, *p, s, n, t-626.5, dx, dy) for p, s, n, t, dx, dy in (((-21, 8, 6), 'BAKERY', '6 people', 628.9, -80, -90), ((24.6, 25, 13), 'TOWER', '1 person', 630.4, 40, -70), ((60, 10, 9), 'HOSPITAL', '1 person', 631.6, 60, -80))]; hud(f, 63, None, 8, 992); f.vig(.55)
+def h37(f): f.bg('town_wk', (12, 6), 108, (14, 7), 98); street(f, 'z', 200, 29, .5, sc=1.25); snow(f, 200, 24, .8, .8); [tag(f, *p, s, n, t-626.5, dx, dy) for p, s, n, t, dx, dy in (((-21, 8, 6), 'BAKERY', '6 people', 628.9, -80, -90), ((24.6, 25, 8), 'TOWER', '1 person', 630.4, -230, 10), ((60, 10, 4), 'HOSPITAL', '1 person', 631.6, -70, 210))]; hud(f, 63, None, 8, 992); f.vig(.55)
 @at(636.8)
 def h38(f):
     f.F = room_bg().copy(); f.pl = None; x, y, w, h = 230, 190, 1460, 600; f.img(panel(w+140, h+130, 34, '#12172e', 225), x-70, y-60, 1, 0, 0); V = [1000]+[DAYS.get(d, DAYS[max(k for k in DAYS if k <= d)])[0] for d in range(1, 64)]; art.curve(f, x, y, w*.63, h, V, 1., (255, 208, 127)); X = x+w*.63; note(f, X+40, y+h-150, '8', 200, '#ff7a6a', .3); f.txt(x, y-26, 'people in Maplewick', 38, 'fred', '#ffffff', cx=0); f.txt(X, y+h+36, 'day 63', 36, 'fred', '#9fb0e6')
@@ -488,7 +488,7 @@ def i12(f):
 @at(690.9)
 def i13(f): soft(f, 'lab', (-2, 2, 1.2), 8, 14, .95); bust(f, 'june_pink', .5, .98, talk=False, i=(0, 3)[int(f.t*5) % 2]); confetti(f, 0, 120); note(f, 1500, 260, 'THE CURE!', 110, '#ff9dd0', .2); f.vig()
 @at(693.4)
-def i14(f): f.bg('town_wk', (20, 6), 104, (20, 6), 98); street(f, 'z', 200, 29, .5, sc=1.25); snow(f, 160, 24, .8, .8); tag(f, 60, 10, 9, 'JUNE + CURE', None, .2, 40, -80, '#ff9dd0'); tag(f, -21, 8, 6, 'EVERYBODY ELSE', None, .9, -60, -90); hud(f, 78, None, 8, 992); f.vig(.55)
+def i14(f): f.bg('town_wk', (20, 6), 104, (20, 6), 98); street(f, 'z', 200, 29, .5, sc=1.25); snow(f, 160, 24, .8, .8); tag(f, 60, 10, 4, 'JUNE + CURE', None, .2, -80, 190, '#ff9dd0'); tag(f, -21, 8, 6, 'EVERYBODY ELSE', None, .9, 30, -90); hud(f, 78, None, 8, 992); f.vig(.55)
 SGX = {}
 def sign_(f, on):
     """the hospital sign with some letters lit; on = brightness 0..1 of the eight letters"""
@@ -549,7 +549,7 @@ def i36(f):
     if t > 0: u = clamp(t/1.6); z = lerp(1.7, 0, ein(u)); y = lerp(9.7, 7.2, u); f.put('june', 'lunch', 'S', lerp(53.6, 52.3, u), y, z, face(f, 'june'), bob=.5*math.sin(u*math.pi)); tag(f, 52.3, 7.2, 2.2, 'THE CURE', '(in a lunchbox)', 782.1-777.8, 120, -50, '#ff9dd0')
     snow(f, 140); hud(f, 78, '5:02'); f.vig(.55)
 @at(783.4)
-def i37(f): room(f, 'lab', (.8, .6, 1.1), 9.6, (1.0, .8, 1.1), 7.6); who(f, 'kevin', 'st', 'W', 1.35, 1.35); f.g > 785.9 and note(f, *f.pt(1.35, 1.35, 3.4), '(still guarding)', 56, '#ffffff', 786-783.4, f_='fred', st=7); f.vig(.5)
+def i37(f): room(f, 'lab', (.8, .6, 1.1), 9.6, (1.0, .8, 1.1), 7.6); who(f, 'kevin', 'st', 'W', 1.35, 1.35); f.g > 785.9 and note(f, *f.pt(1.35, 1.35, 2.85), '(still guarding)', 56, '#ffffff', 786-783.4, f_='fred', st=7); f.vig(.5)
 # ================================================================ day 79
 @at(787.4)
 def j0(f): f.bg('town_wk', (-10, 7), 80, (-14, 8), 66); snow(f, 160, 24, .8, .8); daycard(f, 'DAY 79', None, .05); f.vig(.5)

@@ -11,7 +11,7 @@ class P_:
     def __init__(s, n):
         q = PJ.get(n) or PJ.get({'bak': 'bak_ad', 'tow': 'town_ad'}.get(n[:3], ''));
         if q is None: raise KeyError('no plate '+n)
-        s.ppu, s.sx, s.sy, s.PW, s.PH = q['ppu'], q['sx'], q['sy'], q['W'], q['H']; s.al = 1 if q.get('alpha') else None; s.name = n; s.lo = np.full((s.PH//24+1, s.PW//24+1, 3), 100, np.float32)
+        s.ppu, s.sx, s.sy, s.PW, s.PH = q['ppu'], q['sx'], q['sy'], q['W'], q['H']; s.al = [np.zeros((s.PH, s.PW), np.uint8)] if q.get('alpha') else None; s.name = n; s.lo = np.full((s.PH//24+1, s.PW//24+1, 3), 100, np.float32)
     mat = eng.Plate.mat
 _p = {}
 def plate(n):
@@ -23,7 +23,9 @@ def label(s, *a, **k):
     r = lab0(s, *a, **k); NAME[id(r)] = s; KEEP.append(r) if id(r) not in SEEN else None; SEEN.add(id(r)); return r
 KEEP = []; SEEN = set()
 def bg(s, n, c0, w0, c1=None, w1=None, e=eng.ease, u=None, auto=None, sun=None, tint=None, keep=False):
-    p = plate(n); u = e(s.u if u is None else u); a = LY.scr(*(tuple(c0)+(0.,))[:3]); b = LY.scr(*(tuple(c1 or c0)+(0.,))[:3]); wd = math.exp(lerp(math.log(w0), math.log(w1 or w0), u)); s.cx, s.cy = lerp(a, b, u); s.s = W/wd; s.wd = wd; s.pl = p; ax, bx, ay, by = p.mat(s.cx, s.cy, s.s); s.m = np.array([ax, bx, ay, by]); s.F = Z
+    p = plate(n); u = e(s.u if u is None else u); a = LY.scr(*(tuple(c0)+(0.,))[:3]); b = LY.scr(*(tuple(c1 or c0)+(0.,))[:3]); wd = math.exp(lerp(math.log(w0), math.log(w1 or w0), u)); s.cx, s.cy = lerp(a, b, u); s.s = W/wd
+    if p.al is None: s.s = max(s.s, W*p.ppu/(p.PW-2), H*p.ppu/(p.PH-2)); wd = W/s.s; qx, qy = (p.PW-2)/2/p.ppu-W/2/s.s, (p.PH-2)/2/p.ppu-H/2/s.s; s.cx = clamp(s.cx, p.sx-qx, p.sx+qx); s.cy = clamp(s.cy, p.sy-qy, p.sy+qy)
+    s.wd = wd; s.pl = p; ax, bx, ay, by = p.mat(s.cx, s.cy, s.s); s.m = np.array([ax, bx, ay, by]); s.F = Z
     # is the picture big enough for this view?
     if p.al is None and (ax < -3 or ay < -3 or ax+bx*W > p.PW+3 or ay+by*H > p.PH+3): OUT.setdefault(('EDGE', n), []).append((round(s.g, 1), int(min(ax, ay, p.PW-ax-bx*W, p.PH-ay-by*H))))
     if p.al is None and bx < .52: OUT.setdefault(('BLURRY', n, round(1/bx, 1)), []).append(round(s.g, 1))
