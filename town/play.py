@@ -87,7 +87,7 @@ def tag(f, x, y, z, s, sub=None, t0=0., dx=0, dy=-120, col='#ffd45e', hold=99.):
     if t < 0 or t > hold: return
     X, Y = f.pt(x, y, z); k = back(seg(t, 0, .25, lin)); X2, Y2 = X+dx, Y+dy
     def d():
-        a = label(s, 'fred', 44, '#ffffff'); b = label(sub, 'fred', 30, col) if sub else None; w = max(a.shape[1], b.shape[1] if b is not None else 0)+34; h = 66+(38 if sub else 0); x2, y2 = min(max(X2, w/2+18), W-w/2-18), min(max(Y2, h+18), H-30); cv2.line(f.F, (int(X), int(Y)), (int(x2), int(y2)), (255, 255, 255), 3, cv2.LINE_AA); f.img(panel(w, h, 18, '#12172e', 225, col, 3), x2, y2, k=max(.05, k), cy=1); k > .8 and (f.img(a, x2, y2-h+(32 if sub else h/2)), b is not None and f.img(b, x2, y2-26))
+        a = label(s, 'fred', 44, '#ffffff'); b = label(sub, 'fred', 30, col) if sub else None; w = max(a.shape[1], b.shape[1] if b is not None else 0)+34; h = 66+(38 if sub else 0); x2, y2 = min(max(X2, w/2+18), W-w/2-18), min(max(Y2, h+18), H-30 if f.nocap else H-132); cv2.line(f.F, (int(X), int(Y)), (int(x2), int(y2)), (255, 255, 255), 3, cv2.LINE_AA); f.img(panel(w, h, 18, '#12172e', 225, col, 3), x2, y2, k=max(.05, k), cy=1); k > .8 and (f.img(a, x2, y2-h+(32 if sub else h/2)), b is not None and f.img(b, x2, y2-26))
     f.late.append(d)
 def bubble(f, X, Y, s, t0=0., hold=99., size=44, f_='fred', col='#1b1f3a', bg='#ffffff', side=-1, w=None):
     """speech bubble, tail goes down to X, Y (screen)"""

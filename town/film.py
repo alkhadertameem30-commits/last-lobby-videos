@@ -431,7 +431,7 @@ def h33(f): f.bg('bak_wd', (-8, 1.5), 28, (-14, 2), 26); x = 6-2.9*f.t; [walk(f,
 @at(609.7)
 def h34(f):
     f.bg('town_wd', (-4, 2), 128, (-4, 2), 122); f.tint(.82, .78, .76)
-    for i, (p, s, n) in enumerate((((-31, 46, 6), 'school', 64), ((60, 10, 8), 'hospital', 71), ((14, 47, 7), 'town hall', 18), ((13, -28, 5), 'market', 93), ((-74, -51, 6), 'farm', 22), ((68, -51, 5), 'sawmill', 58), ((48, -25, 5), 'police', 9))): t = f.t-.3-i*.22; t > 0 and f.late.append(lambda p=p, t=t, s=s: (f.img(icn('zom', 92, '#93d95a'), *f.pt(*p), k=back(min(1, t/.25))), f.txt(f.pt(*p)[0], f.pt(*p)[1]+66, s, 34, 'fred', st=5)))
+    for i, (p, s, n) in enumerate((((-31, 46, 6), 'school', 64), ((60, 10, 8), 'hospital', 71), ((14, 47, 7), 'town hall', 18), ((13, -28, 5), 'market', 93), ((-74, -51, 6), 'farm', 22), ((68, -51, 5), 'sawmill', 58), ((48, -25, 5), 'police', 9))): t = f.t-.3-i*.22; t > 0 and f.late.append(lambda p=p, t=t, s=s: (f.img(icn('zom', 92, '#93d95a'), *f.pt(*p), k=back(min(1, t/.25))), f.txt(min(f.pt(*p)[0], W-76), f.pt(*p)[1]+66, s, 34, 'fred', st=5)))
     f.g > 612.4 and note(f, W/2, 190, 'EVERYBODY IS AT WORK!', 100, '#ffd45e', 612.5-609.7); f.vig()
 @at(613.9)
 def h35(f):
@@ -522,7 +522,7 @@ def i23(f): f.bg('bak_wk', (-22, 1), 34, (-23.5, 1.2), 28); walk(f, 'milo', [(-2
 @at(738.6)
 def i24(f): f.bg('bak_wk', (-27.8, 3.0, .4), 14, (-28.4, 3.2, .4), 12.5); who(f, 'milo', 'crouch', 'S', -29.6, 3.1); snow(f, 130); bigclock(f, W/2, 190, '4:57', .1, 110); f.g > 741.4 and note(f, *f.pt(-29.6, 3.1, 2.2), f'{min(20, int((f.g-741.2)*9)+1)}', 70, '#ffffff', 741.45-738.6, f_='fred', st=7); f.vig(.65)
 @at(743.2)
-def i25(f): f.bg('bak_wk', (-28.4, 3.2, .4), 13, (-28.8, 3.2, .4), 12); who(f, 'milo', 'crouch', 'S', -29.6, 3.0); walk(f, 'bellz', [(-22.6, 5.3), (-60, 5.3)], 0, 2.0); snow(f, 130); f.g > 745.4 and tag(f, -22.6-2*f.t-.8, 5.3, .35, 'no dog', None, 745.5-743.2, -90, 90); f.vig(.65)
+def i25(f): f.bg('bkc_wk', (-28.2, 3.8, .4), 13, (-28.6, 3.8, .4), 12); who(f, 'milo', 'crouch', 'S', -29.6, 3.0); walk(f, 'bellz', [(-22.6, 5.3), (-60, 5.3)], 0, 2.0); snow(f, 130); f.g > 745.4 and tag(f, -22.6-2*f.t-.8, 5.3, .35, 'no dog', None, 745.5-743.2, -90, 90); f.vig(.65)
 @at(747.8)
 def i26(f): tower(f, 'twnx', (.2, .2, 1.2), 7.4, (.2, .2, 1.1), 6.8, bgn='town_wk'); who(f, 'walter', 'st', 'S', -.5, .1); who(f, 'dog', 'sit', "S'", .8, -.4, fps=9); f.vig(.5)
 @at(750.0)
