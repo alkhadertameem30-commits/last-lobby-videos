@@ -492,9 +492,9 @@ def i14(f): f.bg('town_wk', (20, 6), 104, (20, 6), 98); street(f, 'z', 200, 29, 
 SGX = {}
 def sign_(f, on):
     """the hospital sign with some letters lit; on = brightness 0..1 of the eight letters"""
-    a = f.F.copy(); q = Frame(f.g, f.t, f.d); q.bg('sgn_won', *f._v); b = q.F; m = np.zeros(W, np.float32); X = [f.pt(60+x, 10.1, 7.35)[0] for x in np.linspace(-2.62, 2.62, 9)]
+    a = f.F.copy(); q = Frame(f.g, f.t, f.d); q.bg('sgn_won', *f._v); b = q.F; m = np.zeros(W, np.float32); X = [f.pt(60+x, 10.1, 7.35)[0] for x in [-1.4, -0.952, -0.534, -0.207, 0.124, 0.281, 0.595, 0.987, 1.3]]
     for i, k in enumerate(on):
-        if k > 0: l, r = X[i], X[i+1]; s = .10*(r-l); m = np.maximum(m, k*np.clip(np.minimum((np.arange(W)-l)/s+.5, (r-np.arange(W))/s+.5), 0, 1))
+        if k > 0: l, r = X[i], X[i+1]; s = 3.; m = np.maximum(m, k*np.clip(np.minimum((np.arange(W)-l)/s+.5, (r-np.arange(W))/s+.5), 0, 1))
     g = float(np.mean(on)); m8 = np.repeat((np.maximum(m, 0)*255).astype(np.uint8)[None], H, 0); y0, y1 = f.pt(60, 10.1, 8.1)[1], f.pt(60, 10.1, 6.6)[1]; yy = np.arange(H); band = ((yy > y0-30) & (yy < y1+30)).astype(np.float32); M = m8.astype(np.float32)/255*band[:, None]+(1-band[:, None])*g; M = cv2.merge([np.ascontiguousarray(M.astype(np.float32))]*3); f.F = np.ascontiguousarray((a*(1-M)+b*M).clip(0, 255).astype(np.uint8))
 def sgn(f, on, c=(60, 10.2, 6.2), w=15., c1=None, w1=None): f._v = (c, w, c1, w1); f.bg('sgn_wk', *f._v); sign_(f, on)
 @at(699.1)
@@ -545,8 +545,8 @@ def i34(f): paper(f, art.bill(), .5, .50, -5, .98, 1.04, 0, ('gry_wk', (56, 6), 
 def i35(f): f.bg('gry_wk', (55.6, 5.2), 12, (55.0, 5.2), 12.5); who(f, 'milo', 'read', 'S', 54.2, 5.2, i=0); (who(f, 'garyz', 'bill', 'W', 57.2, 5.0, i=0) if f.t < .9 else walk(f, 'garyz', [(57.2, 5.0), (57.2, 2.6), (30, 2.6)], .9, 1.7)); snow(f, 120); f.g > 775 and note(f, *f.pt(54.2, 5.2, 2.9), '...thank you?', 56, '#ffffff', 775.2-773, f_='fred', st=7); f.vig(.55)
 @at(777.8)
 def i36(f):
-    f.bg('hos_wk', (59, 7), 27, (57, 8), 20); w0 = (53.7, 10.1); walk(f, 'milo', [(54.2, 5.2), (52.6, 7.2)], 0, 1.6, rest=('st', "W'")); t = f.g-780.4
-    if t > 0: u = clamp(t/1.6); z = lerp(1.7, 0, ein(u)); y = lerp(9.7, 7.6, u); f.put('june', 'lunch', 'S', 54.4, y, z, face(f, 'june'), bob=.5*math.sin(u*math.pi)); tag(f, 54.4, 7.6, 2.2, 'THE CURE', '(in a lunchbox)', 782.1-777.8, 120, -50, '#ff9dd0')
+    f.bg('hos_wk', (57, 7), 24, (53.6, 8, .6), 13); walk(f, 'milo', [(52.8, 4.6), (50.4, 6.8)], 0, 1.6, rest=('st', "W'")); t = f.g-780.4
+    if t > 0: u = clamp(t/1.6); z = lerp(1.7, 0, ein(u)); y = lerp(9.7, 7.2, u); f.put('june', 'lunch', 'S', lerp(53.6, 52.3, u), y, z, face(f, 'june'), bob=.5*math.sin(u*math.pi)); tag(f, 52.3, 7.2, 2.2, 'THE CURE', '(in a lunchbox)', 782.1-777.8, 120, -50, '#ff9dd0')
     snow(f, 140); hud(f, 78, '5:02'); f.vig(.55)
 @at(783.4)
 def i37(f): room(f, 'lab', (.8, .6, 1.1), 9.6, (1.0, .8, 1.1), 7.6); who(f, 'kevin', 'st', 'W', 1.35, 1.35); f.g > 785.9 and note(f, *f.pt(1.35, 1.35, 3.4), '(still guarding)', 56, '#ffffff', 786-783.4, f_='fred', st=7); f.vig(.5)
@@ -604,7 +604,7 @@ def j19(f):
     for i, v in enumerate(V): u = eout(seg(f.t, .3+i*.26, .8+i*.26, lin)); h = int(8.2*v*u); h > 4 and f.img(panel(86, h, 12, '#e9a94a', 255), x+i*118, y-40, 1, .5, 1); u > .8 and f.txt(x+i*118, y-40-h-28, str(v), 40, 'fred', '#ffffff'); f.txt(x+i*118, y-8, f'{79+i}', 30, 'fred', '#9fb0e6')
     f.txt(W/2, 150, 'loaves of cure bread every day', 46, 'fred', '#ffd45e')
 @at(875.6)
-def j20(f): soft(f, 'bkn', (4, 2, 1.2), 7, 14, .85); n = f.t; bust(f, 'nina', .36, .62, i=0, tint=(.75, 1.0, .72) if 0 else None); f.late.append(lambda: sackpic(f, 1290, 1090)); f.vig(.45)
+def j20(f): soft(f, 'bkn', (4, 2, 1.2), 7, 14, .85); n = f.t; bust(f, 'nina', .36, .62, i=0, tint=(.75, 1.0, .72) if 0 else None); f.late.append(lambda: sackpic(f, 1290, 960)); f.vig(.45)
 def sackpic(f, x, y): f.img(panel(560, 640, 90, '#eadfc6', 255), x, y, 1, .5, 1); f.img(panel(400, 200, 18, '#c9473e', 255), x, y-250, 1); f.txt(x, y-248, 'FLOUR', 110, 'lucky', '#fff6e0'); f.txt(x, y-105, '25 kg', 64, 'fred', '#8a7a5a')
 ROWS = [(79, 349, '5:49'), (80, 350, '5:50'), (81, 351, '5:51'), (82, 353, '5:53'), (84, 358, '5:58'), (86, 365, '6:05'), (87, 370, '6:10'), (88, 376, '6:16'), (89, 385, '6:25')]; RT = (878.4, 880.6, 884.2, 887.0, 902.0, 904.9, 907.2, 909.4, 911.4)
 @at(877.9)
