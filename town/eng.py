@@ -5,7 +5,9 @@ from PIL import Image, ImageDraw, ImageFont
 import layout as LY
 HERE = os.path.dirname(os.path.abspath(__file__)); PL = os.environ.get('PL', HERE+'/pl'); SP = os.environ.get('SP', HERE+'/sp'); W, H, FPS = 1920, 1080, 30
 so = os.environ.get('COMP', '/tmp/comp_%d.so' % os.getuid())
-if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(HERE+'/comp.c'): subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', HERE+'/comp.c', '-o', so+f'.{os.getpid()}'], check=True); os.replace(so+f'.{os.getpid()}', so)
+import shutil
+if not shutil.which('gcc'): so = HERE+'/comp.so'
+elif not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(HERE+'/comp.c'): subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', HERE+'/comp.c', '-o', so+f'.{os.getpid()}'], check=True); os.replace(so+f'.{os.getpid()}', so)
 C = ctypes.CDLL(so); P = lambda a: a.ctypes.data_as(ctypes.c_void_p); D_ = ctypes.c_double
 TE, CT, CE = math.tan(LY.EL), 1/math.tan(LY.EL), math.cos(LY.EL)
 def clamp(x, a=0., b=1.): return max(a, min(b, x))
