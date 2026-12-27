@@ -784,7 +784,7 @@ def long_(f, t=0.):
 @at(1172.6)
 def m7(f): f.bg('bak_sd', (-19, 4.6), 26, (-6, 4.4), 22); long_(f); f.vig()
 @at(1177.2)
-def m8(f): f.bg('bak_sd', (-3.0, 4.2, .5), 15, (-1.4, 4.8, .8), 9.5); long_(f); tag(f, *f._m, 2.6, 'THE MAYOR', '(at the very back)', .5, 0, -50); f.vig()
+def m8(f): f.bg('bak_sd', (-3.0, 4.6, .5), 15, (1.2, 7.7, 0), 9.8); long_(f); tag(f, *f._m, 2.4, 'THE MAYOR', '(at the very back)', .5, 0, -34); f.vig()
 @at(1180.0)
 def m9(f): f.bg('town_sd', (0, 5), 84, (0, 5), 112); street(f, 'c', 220, 71, 1.4, sc=1.2); note(f, W/2, 330, 'WHAT HAPPENS NEXT?', 130, '#ffffff', .4, st=13); note(f, W/2, 490, 'tell me in the comments', 70, '#ffd45e', 2.6, f_='fred', st=9); f.vig()
 @at(1184.2)
