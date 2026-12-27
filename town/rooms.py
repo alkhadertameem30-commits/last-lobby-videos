@@ -150,7 +150,7 @@ def cans(n, e=0):
     for i in range(e): a = R.uniform(0, 6.28); x, y = R.uniform(.3, 2.8), R.uniform(.9, 2.9); B.cyl(m, (x, y, .18), .135, .32, (pi/2, 0, a), n=18, bevel=.01); B.cyl(r, (x, y, .18), .138, .24, (pi/2, 0, a), n=18)
     return B.done()
 def towr(S, v):
-    s, c = v[0], v[1:]; tower_(S, s); cans({'': 34, 'x': 1}[c], {'': 0, 'x': 22}[c])
+    s, c = v[0], v[1:]; tower_(S, s); cans({'': 34, 'x': 0 if s == 'w' else 1}[c], {'': 0, 'x': 22}[c])
     if s == 'n': nice(S, -3.5, 3.5, -3.5, 3.5, 3.5, key=140, warm='#8fb0ff', amb=.16, fill=.35); S.light('POINT', (-.75, 2.35, 1.2), 95, hexc('#ffb866')[:3], .2); S.light('POINT', (-.2, .4, 2.4), 45, hexc('#ffc98a')[:3], .4)
     else: S.world('day2', '#9fc4ea', '#f3efe6', .85); S.sc.world = S.worlds['day2']; S.sun.data.energy = 3.6; S.sun.data.color = (1, .92, .8); S.sun.rotation_euler = (.86, 0, -1.02); S.fill.data.energy = .5
 def klass(S, v):
@@ -182,7 +182,7 @@ def hroom(S, v):
     R = random.Random(6); B = Batch('pies'); cs = ('#c9324a', '#7a3fa0', '#ffb52e', '#e8604f', '#8a5a2a')
     def pi_(x, y, z): B.cyl(plain('#d99a4a', .75, grain=.2), (x, y, z+.07), .28, .14, r2=.33, n=22); B.cyl(plain(R.choice(cs), .4), (x, y, z+.145), .26, .03, n=22); [B.box(plain('#e9b868', .75), (x, y, z+.165), (.5, .05, .02), (0, 0, a), bevel=0) for a in (0, pi/2)]
     [pi_(x, y, z+.17*k) for x, y, z, n in ((-.9, 1.2, .91, 3), (-.2, 1.25, .91, 5), (.9, 1.2, .91, 4), (-3.6, .9, 0, 7), (-3.0, 1.6, 0, 9), (-3.7, 1.9, 0, 11), (3.3, 1.9, 0, 8), (2.6, 2.4, 0, 6), (-2.6, -1.9, 0, 4), (3.0, -2.4, 0, 3)) for k in range(n)]; B.done(); nice(S, -X, X, -Y, Y, H, key=330, amb=.26, warm='#ffd9a0', fill=.25); S.light('POINT', (0, -.6, 3.0), 80, hexc('#ffc98a')[:3], .4)
-RM = {**{f'bk{v}': (bakery, v, 17.8, 12.9, 0, 0, 1.78, 150) for v in 'ndeat'}, 'lab': (lab, '', 15.9, 11.3, 0, 0, 1.6, 150), **{f'tw{v}': (towr, v, 10.6, 9.6, 0, 0, 1.6, 170) for v in ('n', 'd', 'w', 'nx')}, 'klas': (klass, '', 14.4, 11.2, 0, 0, 1.65, 130), 'nrd': (nroom, 'd', 9.6, 8.4, 0, 0, 1.45, 190), 'nrn': (nroom, 'n', 9.6, 8.4, 0, 0, 1.45, 190), 'grn': (groom, '', 11.8, 9.2, 0, 0, 1.45, 170), 'hrn': (hroom, '', 12.6, 10.0, 0, 0, 1.7, 160)}
+RM = {**{f'bk{v}': (bakery, v, 17.8, 12.9, 0, 0, 1.78, 150) for v in 'ndeat'}, 'lab': (lab, '', 15.9, 11.3, 0, 0, 1.6, 150), **{f'tw{v}': (towr, v, 10.6, 9.6, 0, 0, 1.6, 170) for v in ('n', 'd', 'w', 'nx', 'wx')}, 'klas': (klass, '', 14.4, 11.2, 0, 0, 1.65, 130), 'nrd': (nroom, 'd', 9.6, 8.4, 0, 0, 1.45, 190), 'nrn': (nroom, 'n', 9.6, 8.4, 0, 0, 1.45, 190), 'grn': (groom, '', 11.8, 9.2, 0, 0, 1.45, 170), 'hrn': (hroom, '', 12.6, 10.0, 0, 0, 1.7, 160)}
 if __name__ == '__main__':
     lim = float(sys.argv[1]); t0 = time.time(); q = float(os.environ.get('Q', 1)); smp = int(os.environ.get('SMP', 16))
     for n in sys.argv[2:]:

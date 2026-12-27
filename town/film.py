@@ -252,7 +252,7 @@ def g4(f): room(f, 'lab', (.6, .6, 1.3), 9, (1.0, .8, 1.5), 7.2); who(f, 'june',
 @at(318.6)
 def g5(f): soft(f, 'lab', (3, 1, 1.2), 8, 14, .85); bust(f, 'kevin', .5, 1.); note(f, 1500, 260, 'REMEMBER\nKEVIN', 88, '#ffd45e', .15); f.vig(.5)
 BELL = (0, 1.0, 4.25)
-def bell(f, a=0.): f.put('bell', 'swing', 'C', *BELL, i=int(round(4+4*a)), sh=0, tint=(1.05, 1.05, 1.05) if f.pl.name in ('twd', 'tww') else (.62, .52, .5), dz=0)
+def bell(f, a=0.): f.put('bell', 'swing', 'C', *BELL, i=int(round(4+4*a)), sh=0, tint=(1.05, 1.05, 1.05) if f.pl.name in ('twd', 'tww', 'twwx') else (.62, .52, .5), dz=0)
 def tower(f, n, c=(0, .4, 1.6), w=9.5, c1=None, w1=None, a=0., bgn='town_bk'):
     room(f, n, c, w, c1, w1)
     q = Frame(f.g, f.t, f.d); p = f.pl; ax, k, ay, _ = p.mat(f.cx, f.cy, f.s); l = 0; al = cv2.warpAffine(p.al[0], np.array([[k, 0, ax], [0, k, ay]]), (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP); b = _blur.get_(('tw', bgn), lambda: _twbg(bgn)); m = cv2.merge([al]*3); f.F = np.ascontiguousarray(cv2.add(cv2.multiply(f.F, m, scale=1/255.), cv2.multiply(b, 255-m, scale=1/255.))); bell(f, a)
@@ -324,13 +324,13 @@ def g28(f): f.bg('mid_wk', (33, 1.5), 27, (38, 2), 23); walk(f, 'walter', [(26, 
 def g29(f): room(f, 'bka', (1.6, 0, 1.2), 13, (2.6, .2, 1.3), 10.5); folk(f, 11, yaws=('W',), clip='st') if 0 else [who(f, w, 'sad' if w in ('milo', 'oscar') else 'st', y, x, z) for w, y, x, z in (('milo', "W'", 2.2, -.9), ('oscar', "W'", 3.4, -1.4), ('c3', "W'", 1.0, -.2), ('c8', "W'", 3.0, .5), ('c5', "W'", 1.8, .9), ('c2', "W'", 4.1, .6), ('c7', "W'", .6, 1.6), ('c10', "W'", 4.6, -.6), ('c0', "W'", .2, -1.9))]; hud(f, 36, '8:55'); f.vig(.5)
 @at(440.8)
 def g30(f):
-    tower(f, 'tww', (0, .6, 2.4), 10.4, (0, .8, 2.9), 7.8, bgn='town_wd'); snow(f, 160, 40, .9, .9); s = '9:00' if f.g < 447.0 else '9:01' if f.g < 449.9 else '9:02'; t0 = 443.0 if s == '9:00' else 447.0 if s == '9:01' else 449.9; f.g > 443.0 and bigclock(f, W/2, 830, s, t0-440.8, 150, '#ffffff' if s != '9:02' else '#ffd45e'); hud(f, 36); f.vig(.5)
+    tower(f, 'twwx', (0, .6, 2.4), 10.4, (0, .8, 2.9), 7.8, bgn='town_wd'); snow(f, 160, 40, .9, .9); s = '9:00' if f.g < 447.0 else '9:01' if f.g < 449.9 else '9:02'; t0 = 443.0 if s == '9:00' else 447.0 if s == '9:01' else 449.9; f.g > 443.0 and bigclock(f, W/2, 830, s, t0-440.8, 150, '#ffffff' if s != '9:02' else '#ffd45e'); hud(f, 36); f.vig(.5)
 @at(452.8)
-def g31(f): a = ring(f, 0); tower(f, 'tww', (0, .6, 2.3), 9.8, (0, .6, 2.2), 9.2, a=math.sin(f.t*4.2+1.2), bgn='town_wd'); who(f, 'walter', 'rope', 'S', -.55, .25, i=int((f.t*4.2/(2*math.pi))*8) % 8); rope_(f, -.62, .1, .5); who(f, 'dog', 'sit', 'S', 1.1, -.6, fps=9); [note(f, 960+q*440, 290, 'DONG!', 120, '#ffd45e', .05+i*.6, .7) for i, q in enumerate((1, -1, 1, -1))]; snow(f, 120, 40, .9, .9); f.vig()
+def g31(f): a = ring(f, 0); tower(f, 'twwx', (0, .6, 2.3), 9.8, (0, .6, 2.2), 9.2, a=math.sin(f.t*4.2+1.2), bgn='town_wd'); who(f, 'walter', 'rope', 'S', -.55, .25, i=int((f.t*4.2/(2*math.pi))*8) % 8); rope_(f, -.62, .1, .5); who(f, 'dog', 'sit', 'S', 1.1, -.6, fps=9); [note(f, 960+q*440, 290, 'DONG!', 120, '#ffd45e', .05+i*.6, .7) for i, q in enumerate((1, -1, 1, -1))]; snow(f, 120, 40, .9, .9); f.vig()
 @at(455.1)
-def g32(f): soft(f, 'tww', (0, 1, 1.5), 7, 14, .95); bust(f, 'walter_can', .42, 1.); note(f, 1430, 300, 'PEACHES!', 110, '#ffb53a', .7); note(f, 1430, 460, '(and a dog)', 70, '#ffffff', 1.9, f_='fred'); snow(f, 60, 30, .8, 1.2); f.vig()
+def g32(f): soft(f, 'twwx', (0, 1, 1.5), 7, 14, .95); bust(f, 'walter_can', .42, 1.); note(f, 1430, 300, 'PEACHES!', 110, '#ffb53a', .7); note(f, 1430, 460, '(and a dog)', 70, '#ffffff', 1.9, f_='fred'); snow(f, 60, 30, .8, 1.2); f.vig()
 @at(458.3)
-def g33(f): tower(f, 'tww', (0, .3, 1.4), 7.4, (0, .2, 1.3), 6.6, bgn='town_wd'); who(f, 'walter', 'st', 'S', -.5, .1, talk=True); who(f, 'dog', 'st', "S'", .9, -.5, fps=9); bubble(f, *f.pt(-.4, .1, 2.15), 'Sorry. There was ice.', .8, side=1); snow(f, 100, 30, .8, .9); f.vig()
+def g33(f): tower(f, 'twwx', (0, .3, 1.4), 7.4, (0, .2, 1.3), 6.6, bgn='town_wd'); who(f, 'walter', 'st', 'S', -.5, .1, talk=True); who(f, 'dog', 'st', "S'", .9, -.5, fps=9); bubble(f, *f.pt(-.4, .1, 2.15), 'Sorry. There was ice.', .8, side=1); snow(f, 100, 30, .8, .9); f.vig()
 # ================================================================ day 43
 E8 = [('milo', 'sad', 'S', -2.6, -.6), ('oscar', 'sad', 'C', .4, -1.6), ('c3', 'st', 'S', 1.6, -.6), ('c8', 'st', "S'", 3.2, -.9), ('c5', 'st', 'S', 2.5, 1.0), ('c1', 'st', 'C', 4.2, .5), ('c10', 'st', "S'", 1.0, 1.4), ('c7', 'st', 'S', 3.7, -2.4)]
 def eight(f, skip=()): [who(f, w, c, y, x, z) for w, c, y, x, z in E8 if w not in skip]
@@ -391,7 +391,7 @@ def h20(f): f.bg('hal_wd', (13, 43), 21, (13.5, 44), 15); who(f, 'mayorz', 'wave
 @at(554.7)
 def h21(f): f.bg('nin_wd', (-41, 4), 15, (-42, 4), 14); walk(f, 'garyz', [(-39.5, 5.3), (-60, 5.3)], 0, 1.35); snow(f, 170); f.vig()
 @at(555.8)
-def h22(f): f.bg('bkc_wk', (-18.6, 5), 14, (-20.0, 5.6), 9.6); walk(f, 'ninaz', [(-14.6, 5.0), (-20.2, 5.0), (-20.4, 6.2)], 0, 2.1, rest=('st', "S'")); snow(f, 200); hud(f, 43, '6:32'); f.vig(.55)
+def h22(f): f.bg('bkc_wk', (-18.6, 5), 14, (-20.0, 5.6), 9.6); walk(f, 'ninaz', [(-14.2, 3.4), (-20.6, 3.4)], 0, 2.5, rest=('st', 'N')); snow(f, 200); hud(f, 43, '6:32'); f.vig(.55)
 @at(559.0)
 def h23(f): room(f, 'bka', (-2.6, -.8, 1.0), 9.5, (-2.7, -.9, 1.0), 7.6); who(f, 'milo', 'sit', 'S', -3.0, -1.7, .28, talk=False); who(f, 'oscar', 'st', 'S', -4.6, -2.6); f.vig(.5)
 @at(563.2)
@@ -431,8 +431,8 @@ def h33(f): f.bg('bak_wd', (-8, 1.5), 28, (-14, 2), 26); x = 6-2.9*f.t; [walk(f,
 @at(609.7)
 def h34(f):
     f.bg('town_wd', (-4, 2), 128, (-4, 2), 122); f.tint(.82, .78, .76)
-    for i, (p, s, n) in enumerate((((-31, 46, 6), 'school', 64), ((60, 10, 8), 'hospital', 71), ((14, 47, 7), 'town hall', 18), ((13, -28, 5), 'market', 93), ((-74, -51, 6), 'farm', 22), ((68, -51, 5), 'sawmill', 58), ((48, -25, 5), 'police', 9))): t = f.t-.3-i*.22; t > 0 and f.late.append(lambda p=p, t=t, s=s: (f.img(icn('zom', 92, '#93d95a'), *f.pt(*p), k=back(min(1, t/.25))), f.txt(min(f.pt(*p)[0], W-76), f.pt(*p)[1]+66, s, 34, 'fred', st=5)))
-    f.g > 612.4 and note(f, W/2, 190, 'EVERYBODY IS AT WORK!', 100, '#ffd45e', 612.5-609.7); f.vig()
+    for i, (p, s, n) in enumerate((((-31, 46, 6), 'school', 64), ((60, 10, 8), 'hospital', 71), ((14, 47, 7), 'town hall', 18), ((13, -28, 5), 'market', 93), ((-74, -51, 6), 'farm', 22), ((68, -51, 5), 'sawmill', 58), ((48, -25, 5), 'police', 9))): t = f.t-.3-i*.22; t > 0 and f.late.append(lambda p=p, t=t, s=s, x=min(max(f.pt(*p)[0], 90), W-90), y=min(max(f.pt(*p)[1], 60), H-230): (f.img(icn('zom', 92, '#93d95a'), x, y, k=back(min(1, t/.25))), f.txt(x, y+66, s, 34, 'fred', st=5)))
+    f.g > 612.4 and note(f, W/2, 330, 'EVERYBODY IS AT WORK!', 110, '#ffd45e', 612.5-609.7); f.vig()
 @at(613.9)
 def h35(f):
     f.F = room_bg().copy(); f.pl = None; f.img(panel(1180, 660, 34, '#12172e', 225), W/2, 470)
