@@ -2,6 +2,8 @@
 import sys, os, json, subprocess, math, numpy as np
 from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
+from scipy.ndimage import uniform_filter1d
+def ma(x, w): return uniform_filter1d(np.asarray(x, np.float64), max(1, int(w)), mode='constant')
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; END = 1189.4; A = os.environ.get('AUD', os.path.expanduser('~/long/a')); FX = os.environ.get('SFX', os.path.expanduser('~/film3')); R = np.random.RandomState(5)
 def load(p, ch=1): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, ch).copy()
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], 'bandpass', fs=SR, output='sos'), x)
@@ -82,10 +84,10 @@ bell(968.4, 1760, .08); chomp(973.6, .30); spark(975.1, .11); rec('laugh', 987.2
 [add(1077.0+i*.33, bp(R.randn(int(.2*SR)), 2200, 7200)*np.sin(np.linspace(0, np.pi, int(.2*SR))), .07) for i in range(4)]; thud(1078.95, .32, 220); rec('creak', 1080.4, .10, 0, .7); thud(1081.0, .3, 260); rec('birds', 1082.3, .07, 45, 28, 2.); [tick(1090.4+i, .10, 1000+(i % 2)*250) for i in range(8)]; bell(1098.5, 1568, .09); [add(1100.2+i*.62, bp(R.randn(int(.12*SR)), 500, 2600)*np.exp(-T_(.12)*22), .10) for i in range(18)]; paper(1114.6, .24); paper(1118.1, .34); paper(1121.9, .30); paper(1124.4, .26); chomp(1131.3, .28); spark(1138.75, .13); rec('cheer', 1139.6, .34, 0, 7.5, 2.5); rec('clap', 1139.9, .2); boom(1139.8, .4); [tick(1146.3, .3, 900)]
 wind(1156, 1166.6, .02); tick(1160.0, .32, 500); [add(1162.4+i*1.5, bp(R.randn(int(1.1*SR)), 120, 700)*np.sin(np.linspace(0, np.pi, int(1.1*SR)))**2, .16) for i in range(3)]; rec('birds', 1166.6, .08, 70, 14, 2.); rec('birds', 1180, .08, 95, 9, 2.); bell(1186.8, 2093, .08)
 # ---- the voice, the same loudness all the time
-v = load(f'{A}/liam.mp3')[:, 0]; v = np.pad(v, (0, max(0, N-len(v))))[:N]; v = sosfilt(butter(2, 75, 'highpass', fs=SR, output='sos'), v).astype(np.float32); w = int(.4*SR); e = np.sqrt(np.convolve(v**2, np.ones(w)/w, 'same')+1e-9); act = e > .012; ref = np.median(e[act]); k = np.clip((ref/np.maximum(e, .02))**.45, .6, 1.9); k = np.convolve(k, np.ones(w)/w, 'same'); v = v*k; v = v/np.percentile(np.abs(v[act]), 99.5)*.62; v = np.tanh(v*1.15)/1.05
+v = load(f'{A}/liam.mp3')[:, 0]; v = np.pad(v, (0, max(0, N-len(v))))[:N]; v = sosfilt(butter(2, 75, 'highpass', fs=SR, output='sos'), v).astype(np.float32); w = int(.4*SR); e = np.sqrt(np.maximum(ma(v**2, w), 0)+1e-9); act = e > .012; ref = np.median(e[act]); k = np.clip((ref/np.maximum(e, .02))**.45, .6, 1.9); k = ma(k, w).astype(np.float32); v = v*k; v = v/np.percentile(np.abs(v[act]), 99.5)*.62; v = np.tanh(v*1.15)/1.05
 # ---- music: even it out, and lower it under the voice
 m = np.zeros((N, 2), np.float32); PT = dict(p1=0, p2=191.3, p3=293.5, p4=499., p5=787.2, p6=955.)
 for p, o in PT.items(): x = load(f'{HERE}/mu/{p}.mp3', 2); i = int(o*SR); x = x[:N-i]; m[i:i+len(x)] += x
-w = int(3*SR); L = np.sqrt(np.convolve((m**2).mean(1)[::100], np.ones(w//100)/(w//100), 'same')+1e-9); L = np.interp(np.arange(N), np.arange(len(L))*100, L); tgt = .075; m *= np.clip((tgt/np.maximum(L, .008))**.62, .35, 3.2)[:, None].astype(np.float32)
-s = np.convolve((np.abs(v[::100]) > .02).astype(np.float32), np.ones(int(.35*SR/100))/int(.35*SR/100), 'same'); s = np.interp(np.arange(N), np.arange(len(s))*100, np.clip(s*2.2, 0, 1)); w = int(.18*SR); s = np.convolve(s, np.ones(w)/w, 'same'); m *= (1.55-.90*s)[:, None].astype(np.float32)
+w = int(3*SR); L = np.sqrt(np.maximum(ma((m**2).mean(1)[::100], w//100), 0)+1e-9); L = np.interp(np.arange(N), np.arange(len(L))*100, L); tgt = .075; m *= np.clip((tgt/np.maximum(L, .008))**.62, .35, 3.2)[:, None].astype(np.float32)
+s = ma(np.abs(v[::100]) > .02, .35*SR/100); s = np.interp(np.arange(N), np.arange(len(s))*100, np.clip(s*2.2, 0, 1)); w = int(.18*SR); s = ma(s, w); m *= (1.55-.90*s)[:, None].astype(np.float32)
 fd = int(1.6*SR); m[-fd:] *= np.linspace(1, 0, fd)[:, None]; x = v[:, None]+m*.95+np.tanh(fx*.9)*.80*(1-.18*s[:, None]); x = x/max(1., np.percentile(np.abs(x), 99.98)/.93); x = np.tanh(x*1.05)/np.tanh(1.05)*.95; wavfile.write(sys.argv[1], SR, (np.clip(x, -1, 1)*32767).astype(np.int16)); r = lambda a: 20*np.log10(np.sqrt((a**2).mean())+1e-9); print('voice', round(r(v[act]), 1), 'music', round(r(m*.95), 1), 'fx', round(r(np.tanh(fx*.9)*.8), 1), 'peak', round(float(np.abs(x).max()), 3))
