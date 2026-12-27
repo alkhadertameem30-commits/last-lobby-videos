@@ -1,5 +1,6 @@
 """All the pictures of the zombie town film, timed to the narration (seconds)."""
 from play import *
+from play import _blur
 import art
 SH = []
 def at(t):
@@ -209,7 +210,7 @@ def e11(f): soft(f, 'bkd', (3, 0, 1), 8, 16, .75); bust(f, 'nina_arm', .5, 1.); 
 @at(242.9)
 def e12(f): soft(f, 'bkd', (3, 0, 1), 8, 16, .70); bust(f, 'nina_sleeve', .5, 1.); f.vig(.5)
 @at(245.6)
-def e13(f): f.bg('nin_ad', (-38, 4), 17, (-39.5, 4.4), 14); walk(f, 'nina', [(-33.5, 5.4), (-41.9, 5.4), (-41.9, 6.9)], 0, 1.5, clip='sad' if 0 else 'walk', rest=None, cyc=1.0); f.tint(1.0, .92, .88); f.vig(.55)
+def e13(f): f.bg('nin_ad', (-37, 5.2, .5), 11, (-40.5, 5.6, .5), 9); walk(f, 'nina', [(-33.5, 5.4), (-41.9, 5.4), (-41.9, 6.9)], 0, 1.5, clip='sad' if 0 else 'walk', rest=None, cyc=1.0); f.tint(1.0, .92, .88); f.vig(.55)
 @at(250.7)
 def e14(f):
     f.bg('sq_fs', (14, 18), 40, (14, 17), 30); mob(f, .20, 230, (.6, 7.4, 28.2, 25.6), 9, 'run', ('S', 'N', 'E', 'W'), skip=[(13.5, 15.5, 4.4), (24.6, 25, 3.2)]) if f.t > 1.2 else fest(f, .12); a = .5+.5*math.sin(f.t*9); f.tint(.72, .72, 1.0+.45*a); bigclock(f, W/2, 190, '15:20', .1, 130, '#ffffff', flash='#ff4a3a'); hud(f, 3, None, 939, 61); f.vig(.5)
@@ -224,9 +225,9 @@ def e16(f): room(f, 'grn', (1.1, -.6, .9), 8, (1.1, -.6, .9), 7.4); [(who(f, w i
 def e17(f): room(f, 'klas', (-.2, 2.4, 1.3), 7.2, (-.2, 2.4, 1.3), 6.4); z = f.t > 1.35; who(f, 'teacherz' if z else 'teacher', 'st', 'S', -.2, 2.7, talk=not z); bubble(f, *f.pt(-.2, 2.7, 2.35), 'And two plus two is...' if f.t < 1.3 else 'braaains', .1, side=1); puff(f, *f.pt(-.2, 2.7, 1), 1.25, 120); f.vig()
 @at(260.2)
 def e18(f):
-    f.bg('bak_ad', (-22, -1), 27, (-22, -1), 25); t1 = 262.5-260.2; X = -6-8.6*min(f.t, 1.6); mob(f, 'z', 18, (-32, -3.4, -23, 3), 6, 'walk', ('E', 'E', 'S')); f.t < 1.6 and f.put('pete', 'ride', 'W', X, -.4, 0, int(f.t*14) % 6); f.tint(.85, .85, 1.12)
-    if f.t >= 1.5: x, y = f.pt(-20.5, -.4, 1); [puff(f, x+60*math.sin(i*2.4+f.t*3), y+30*math.cos(i*1.9), 1.5+i*.22, 150, (190, 205, 215), 1.0) for i in range(8)]; f.t < 3.1 and note(f, x, y-60, ('BONK!', 'OW!', 'POW!')[int(f.t*2.5) % 3], 100, '#ffd45e', 1.6)
-    if f.t > 3.0: f.put('petez', 'ride', 'E', -20.5+4.4*(f.t-3.0), -.4, 0, int(f.t*7) % 6)
+    f.bg('bak_ad', (-12, 3.6, .5), 19, (-13.5, 3.6, .5), 17); X = 1.5-8.6*min(f.t, 1.6); mob(f, 'z', 17, (-22, .8, -14.6, 6.0), 6, 'walk', ('E', 'E', 'S')); f.t < 1.6 and f.put('pete', 'ride', 'W', X, 3.4, 0, int(f.t*14) % 6); f.tint(.85, .85, 1.12)
+    if f.t >= 1.5: x, y = f.pt(-13.2, 3.4, 1); [puff(f, x+60*math.sin(i*2.4+f.t*3), y+30*math.cos(i*1.9), 1.5+i*.22, 150, (190, 205, 215), 1.0) for i in range(8)]; f.t < 3.1 and note(f, x, y-60, ('BONK!', 'OW!', 'POW!')[int(f.t*2.5) % 3], 100, '#ffd45e', 1.6)
+    if f.t > 3.0: f.put('petez', 'ride', 'E', -13.2+4.4*(f.t-3.0), 3.4, 0, int(f.t*7) % 6)
     f.vig(.5)
 @at(264.6)
 def e19(f): a = f.g < 267.8; f.bg('town_an' if a else 'town_bk', (6, 4), 124, (6, 4), 112); street(f, 'z', 170 if a else 460, 21, .9, sc=1.35); hud(f, 3 if a else 4, '23:59', lerp(900, 713, ease(f.t/1.6)) if a else lerp(713, 186, ease((f.g-268)/1.6)), lerp(100, 287, ease(f.t/1.6)) if a else lerp(287, 814, ease((f.g-268)/1.6))); f.vig(.5)
@@ -247,7 +248,7 @@ def g2(f):
 @at(303.8)
 def g3(f): room(f, 'lab', (-1.8, 0, 1.0), 12, (-2.6, .2, 1.0), 9.4); walk(f, 'june', [(-4.6, -1.5), (-2.3, -1.5)], .4, 1.1, rest=('st', 'S')); who(f, 'kevin', 'st', 'W', 1.35, 1.35); tag(f, -2.3, -1.5, 2.1, 'DOC JUNE', 'the night doctor', 1.6, 60, -60); hud(f, 10); f.vig()
 @at(311.6)
-def g4(f): room(f, 'lab', (.6, .6, 1.0), 9, (1.0, .8, 1.1), 7); who(f, 'june', 'think', "W'", -2.0, -.6); who(f, 'kevin', 'st', 'W' if f.g < 315 else 'S', 1.35, 1.35); tag(f, 1.35, 1.35, 2.5, 'KEVIN', 'night guard (still)', 314-311.6, 60, -40); f.vig()
+def g4(f): room(f, 'lab', (.6, .6, 1.3), 9, (1.0, .8, 1.5), 7.2); who(f, 'june', 'think', "W'", -2.0, -.6); who(f, 'kevin', 'st', 'W' if f.g < 315 else 'S', 1.35, 1.35); tag(f, 1.35, 1.35, 2.5, 'KEVIN', 'night guard (still)', 314-311.6, 60, -40); f.vig()
 @at(318.6)
 def g5(f): soft(f, 'lab', (3, 1, 1.2), 8, 14, .85); bust(f, 'kevin', .5, 1.); note(f, 1500, 260, 'REMEMBER\nKEVIN', 88, '#ffd45e', .15); f.vig(.5)
 BELL = (0, 1.0, 4.25)
