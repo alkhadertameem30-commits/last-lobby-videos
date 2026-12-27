@@ -10,7 +10,7 @@ def load(script, words):
     for par in t.split('\n\n'):
         par = re.sub(r'\[[^\]]*\]', ' ', par).strip()
         if not par: continue
-        for sen in re.split(r'(?<=[.!?])["”]?\s+(?=["“A-Z0-9])', par):
+        for sen in re.split(r'(?<!Mrs\.)(?<=[.!?])["”]?\s+(?=["“A-Z0-9])', par):
             for w in sen.split():
                 if norm(w): S.append([w, None, None, sid, pid])
             sid += 1
