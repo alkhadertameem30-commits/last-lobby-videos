@@ -59,3 +59,5 @@ Rule from Tameem: every Short that goes up on YouTube must also go up on Instagr
 - 2026-12-26 21:05: lost dog is on YouTube as X7TWJnFzq2I (uploaded by Tameem). Lunch story: tried to upload early, refused (0 left today). Tameem may upload it by hand tonight; the 11:01 run must check the channel first.
 
 - 2026-12-27 11:02: lunch story uploaded to YouTube as pZcVNO7Iapo, scheduled public 12:00 Amman. Lost dog (X7TWJnFzq2I) went public at 11:00. Both wait for the 12:10 Instagram run.
+
+- 2026-12-27 12:1x: Posted "This Dog Got Lost Every Day" to Instagram (media 18110524987994334).
