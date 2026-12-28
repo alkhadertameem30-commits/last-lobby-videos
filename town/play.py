@@ -4,7 +4,8 @@ from eng import _strip, _sc
 import re
 SZ = dict(milo=.70, nina=.47, ninap=.47, ninaz=.47, oscar=.53, gary=.68, garyz=.68, june=.65, kevin=.76, kevinh=.76, walter=.62, mayor=.72, mayorz=.72, pete=.68, petez=.68, olsen=.60, olsenz=.60, bellz=.62, teacher=.65, teacherz=.65, farmer=.70, farmerz=.70, mom=.65, mill1=.74, mill2=.72, mill3=.70, dog=.40, kid1=.50, kid2=.51, kid3=.49, kid4=.48, fam1=.62, fam2=.62, fam3=.55, fam4=.48, fam5=.68)
 CSZ = (.66, .62, .68, .63, .52, .61, .70, .50, .64, .64, .67, .60)
-for i in range(12): SZ[f'c{i}'] = SZ[f'z{i}'] = CSZ[i]
+for i in range(12): SZ[f'c{i}'] = SZ[f'z{i}'] = SZ[f'k{i}'] = CSZ[i]
+SZ.update(ninad=.47, ninaf=.47, ninaw=.47, ninas=.47, milow=.70, oscarw=.53, garyw=.68, garyi=.68, garyh=.68, mayor2=.72, mayors=.72, petew=.68, teacherw=.65, teacher2=.65, momw=.65, walterw=.62, wchair=.62, farmerh=.70, pen=.5, hen=.3)
 NC = int(os.environ.get('NC', 12)); LOG = set()
 def log(f, kind, t0, s=''): LOG.add((round(f.g-f.t+t0, 2), kind, str(s)[:40]))
 DAYS = {int(k): v for k, v in json.load(open(HERE+'/days.json')).items()}
@@ -40,14 +41,14 @@ def mob(f, kind, n, area, seed=1, clip='st', yaws=('S', 'C', "S'", 'W'), jump=Fa
             if j >= n: break
             x = x0+(x1-x0)*(b+.5+R.uniform(-.36, .36))/m; y = y0+(y1-y0)*(a+.5+R.uniform(-.36, .36))/r; c = R.randrange(NC); yw = R.choice(yaws); zz = R.random(); j += 1
             if any((x-p)**2+(y-q)**2 < d*d for p, q, d in skip): continue
-            g = kind if kind in ('c', 'z') else 'z' if zz < kind else 'c'; cl = clip if clip in ('st', 'walk') or g == 'c' else 'st'; w = f'{g}{c}'; nn = nfr(w, cl, yw) or 1
+            g = kind if kind in ('c', 'z', 'k') else 'z' if zz < kind else 'c'; cl = clip if clip in ('st', 'walk') or g in 'ck' else 'st'; w = f'{g}{c}'; nn = nfr(w, cl, yw) or 1
             ph = R.random()*9; i = 0 if nn == 1 else (1 if ((f.g+ph) % 3.3) < .13 else 0) if nn == 5 else int(f.g*(9 if cl != 'walk' else 7)+ph) % nn
             f.put(w, cl, yw, x, y, 0, i, sc=sc, bob=(abs(math.sin(f.g*8+ph))*.16 if jump else abs(.012*math.sin(f.g*2.1+ph))), **k)
 def street(f, kind, n, seed=3, v=.75, lanes=None, t=None, **k):
     """people walking up and down the streets"""
     R = random.Random(seed); T = f.g if t is None else t
     for j in range(n):
-        ax = R.random() < .6; ln = R.choice(lanes) if lanes else None; q = R.choice((-1, 1)); sp = v*R.uniform(.7, 1.25)*q; ph = R.random(); c = R.randrange(NC); off = R.uniform(-5.4, 5.4); zz = R.random(); g = kind if kind in ('c', 'z') else 'z' if zz < kind else 'c'; w = f'{g}{c}'
+        ax = R.random() < .6; ln = R.choice(lanes) if lanes else None; q = R.choice((-1, 1)); sp = v*R.uniform(.7, 1.25)*q; ph = R.random(); c = R.randrange(NC); off = R.uniform(-5.4, 5.4); zz = R.random(); g = kind if kind in ('c', 'z', 'k') else 'z' if zz < kind else 'c'; w = f'{g}{c}'
         if lanes: ax, line, lo, hi = ln
         else: line = R.choice(LY.H_ if ax else LY.V_); lo, hi = (-88, 78) if ax else (-62, 68)
         p = lo+((ph*(hi-lo)+sp*T) % (hi-lo)); x, y = (p, line+off) if ax else (line+off*.7, p); d = abs(sp*T)+ph*50; cy = CYC['zwalk' if g == 'z' else 'walk']*SZ[w]/.66; yw = ('E' if q > 0 else 'W') if ax else ('N' if q > 0 else 'S'); f.put(w, 'walk', yw, x, y, 0, int(d/cy*8) % 8, **k)

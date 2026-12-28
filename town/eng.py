@@ -137,7 +137,7 @@ class Frame:
             s.s = max(s.s, W*p.ppu/(p.PW-2), H*p.ppu/(p.PH-2)); wd = W/s.s; qx, qy = (p.PW-2)/2/p.ppu-W/2/s.s, (p.PH-2)/2/p.ppu-H/2/s.s; s.cx = clamp(s.cx, p.sx-qx, p.sx+qx); s.cy = clamp(s.cy, p.sy-qy, p.sy+qy)
         s.wd = wd; s.pl = p; ax, bx, ay, by = p.mat(s.cx, s.cy, s.s); s.m = np.array([ax+.5*bx, bx, ay+.5*by, by], np.float64)
         if not keep: s.F = np.ascontiguousarray(p.view(s.cx, s.cy, s.s))
-        dark = n.split('_')[-1] in ('ak', 'an', 'bk', 'wk', 'xk', 'so', 'won', 'ss', 'as', 'fs'); room = p.al is not None; s.night = dark if auto is None else auto; s.sun = (not dark and not room) if sun is None else sun; s.room = room
+        dark = n.split('_')[-1] in ('ak', 'an', 'bk', 'wk', 'xk', 'so', 'won', 'ss', 'as', 'fs', 'ax', 'cn', 'cw', 'cs', 'sn'); room = p.al is not None; s.night = dark if auto is None else auto; s.sun = (not dark and not room) if sun is None else sun; s.room = room
         s.tint_ = tint or ((1., 1., 1.) if not room else (.86, .95, 1.06)); return s
     def pt(s, x, y, z=0.): u, v = LY.scr(x, y, z); return W/2+(u-s.cx)*s.s, H/2-(v-s.cy)*s.s
     def lightat(s, x, y):
