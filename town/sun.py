@@ -332,7 +332,7 @@ def j21(f):
     if f.g > a+.4: f.late.append(lambda: (f.img(panel(820, 92, 30, '#12172e', 235), 520, 770), f.img(panel(max(60, int(780*max(.05, h_))), 56, 24, '#ff9a4a', 255), 520-390, 770, cx=0), f.txt(520, 770, "WALTER'S LAMP", 40, 'fred', '#ffffff', 5, '#12172e')))
     f.vig(.4)
 @at('Thank you I think')
-def j22(f): towerfar(f, 1., 14.5, 12.5, sn=120); X, Y = f.pt(24.6, 25, 9.9); glow(f, X, Y, 640, (255, 140, 60), .55); f.late.append(lambda: f.img(_heart(170), 620, 380, k=max(.05, back(seg(f.t, .9, 1.2, lin)))) if f.t > .9 else None); f.vig(.45)
+def j22(f): towerfar(f, 1., 14.5, 12.5, sn=120); X, Y = f.pt(24.6, 25, 9.9); glow(f, X, Y, 640, (255, 140, 60), .30); f.late.append(lambda: f.img(_heart(170), 620, 380, k=max(.05, back(seg(f.t, .9, 1.2, lin)))) if f.t > .9 else None); f.vig(.45)
 @functools.lru_cache(4)
 def _heart(s):
     q = 4; im = Image.new('RGBA', (s*q, s*q), (0, 0, 0, 0)); d = ImageDraw.Draw(im); u = s*q/100; F = (255, 84, 110, 255); [d.ellipse([v*u for v in (x, 14, x+46, 60)], fill=F) for x in (6, 48)]; d.polygon([v*u for v in (10.5, 50, 89.5, 50, 50, 92)], fill=F); d.rectangle([v*u for v in (28, 37, 72, 52)], fill=F); return np4(im.resize((s, s), Image.LANCZOS))
@@ -402,7 +402,7 @@ def l6(f): mins(f, 8, 3, cue('Nobody froze', 1))
 def l7(f): k = S(f, 'and he said'); soft(f, 'way_cs', (5, 37), 14, 12, .9); [bust(f, n, x, h, i=0 if (f.g+x*7) % 3 > .13 else 1) for n, x, h in (('olsen_z', .10, .62), ('petew', .90, .66))]; bust(f, 'milow', .5, 1., talk=(cue("I'm fine"), span("I'm fine")[1])); snow(f, 260, 60, 1.1, 1.4); f.t < 1.2 and bigclock(f, 330, 230, '10 min', .0, 110); f.vig(.55)
 @at('And three kids grabbed')
 def l8(f):
-    x = 11+.9*f.t; f.bg('way_cs', (12, 36.6, .6), 11, (13.6, 36.6, .6), 10); aura(f, x, 36.6, 5, .3); u = seg(S(f, 'and pulled him'), 0, 1.1); X = x+lerp(4.9, .4, u); huddle(f, x, 36.6, 84, 4.1, named=((11, 'petew'), (24, 'momw'), (46, 'teacherw'))); f.put('milow', 'walk', 'E', X, 33.4+u*2.4, 0, int(f.g*8) % 8); [f.put(w, 'walk', 'W', X-.95+dx, 33.4+u*2.4+dy, 0, int(f.g*9+i*3) % 8) for i, (w, dx, dy) in enumerate((('ninaw', 0, -.5), ('oscarw', -.2, .35), ('k3', .3, 1.0)))]; snow(f, 260, 55, 1.1, .9); f.vig(.5)
+    x = 11+.9*f.t; f.bg('way_cs', (11.6, 35.0, .6), 13, (13.2, 35.2, .6), 11.5); aura(f, x, 36.6, 5, .3); u = seg(S(f, 'and pulled him'), 0, 1.1); X = x+lerp(1.2, .3, u); YM = 36.6+lerp(-6.0, -1.8, u); huddle(f, x, 36.6, 84, 4.1, named=((11, 'petew'), (24, 'momw'), (46, 'teacherw'))); f.put('milow', 'walk' if 0 < u < 1 else 'st', 'N' if 0 < u < 1 else 'C', X, YM, 0, int(f.g*8) % 8 if 0 < u < 1 else 0); [f.put(w, 'walk', 'N', X+dx, YM+dy, 0, int(f.g*9+i*3) % 8) for i, (w, dx, dy) in enumerate((('ninaw', -.95, .5), ('oscarw', .1, .95), ('k3', 1.05, .5)))]; snow(f, 260, 55, 1.1, .9); f.vig(.5)
 @at('Twelve minutes The tower')
 def l9(f): f.bg('sq_cs', (22, 27, 2), 26, (23.4, 25, 8.5), 20); huddle(f, 18.5, 27.5, 90, 4.5, go=False, named=NM); aura(f, 18.5, 27.5, 5, .3); bigclock(f, 330, 230, '12 min', .05, 110); snow(f, 240, 50, 1., .9); f.vig(.55)
 @at('Gary went up first')
