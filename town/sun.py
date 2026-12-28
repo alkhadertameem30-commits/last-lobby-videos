@@ -465,7 +465,7 @@ def n4(f): f.bg('town_cs', (-10, 14), 96, (-10, 14), 88); snow(f, 190, 26, .8, .
 @at('Because light needs eight', 1)
 def n5(f): u = lerp(.0, .10, f.u); light_run(f, u, True); left(f, 500*(1-u), s='LIGHT ARRIVES IN'); f.vig(.3)
 @at("It's 8 51 in") if 0 else at('And Walter is climbing', 0, -2.0)
-def n6(f): f.bg('sq_cs', (15.5, 18.6, .5), 17, (21.2, 21.0, 1.), 13.5); walk(f, 'walterw', [(13, 19.5), (22.6, 22.4)], 0, 1.15, rest=('st', 'N')); x, y, _ = walk(f, 'garyw', [(11.4, 18.0), (21.4, 21.7)], 0, 1.15, 'lamp', rest=('hold', 'N')); X, Y = f.pt(x+.3, y, 1.); glow(f, X, Y, 3*f.s, (255, 180, 90), .5); bigclock(f, W/2, 220, '8:51 AM', .1, 120, hold=1.8); f.t > 2.0 and left(f, 420-f.t*8, s='LIGHT ARRIVES IN'); snow(f, 120, 20, .7, .85); f.vig(.55)
+def n6(f): f.bg('sq_cs', (20.4, 19.4, .6), 16, (21.8, 20.8, 1.), 12.5); walk(f, 'walterw', [(19.0, 18.0), (23.6, 21.9)], 0, .80, rest=('st', 'N')); x, y, _ = walk(f, 'garyw', [(17.7, 17.3), (22.3, 21.2)], 0, .80, 'lamp', rest=('hold', 'N')); X, Y = f.pt(x+.3, y, 1.); glow(f, X, Y, 3*f.s, (255, 180, 90), .5); bigclock(f, W/2, 220, '8:51 AM', .1, 120, hold=1.8); f.t > 2.0 and left(f, 420-f.t*8, s='LIGHT ARRIVES IN'); snow(f, 120, 20, .7, .85); f.vig(.55)
 @at('And Nina is at the window')
 def n7(f): room(f, 'gymn', (9.0, 2.6, 1.5), 10, (9.6, 2.6, 1.7), 7.4); f.tint(.72, .66, .64); who(f, 'ninaf', 'st', 'E', *NW2); left(f, 390-f.t*8, s='LIGHT ARRIVES IN'); f.vig(.5)
 @at("And she's wearing")
@@ -522,7 +522,7 @@ def p2(f): f.bg('sch_sd', (-31, 41, .5), 28, (-31, 40.5, .5), 33); [walk(f, f'c{
 @at('And that night Nina was lying')
 def p3(f): S(f, 'In her own room') < 0 and inbed(f); S(f, 'In her own room') >= 0 and room(f, 'nrn', (.6, .8, 1.2), 8.6, (.4, .8, 1.2), 9.6); f.vig(.5)
 def inbed(f):
-    f.F = np.ascontiguousarray(np.full((H, W, 3), (78, 52, 40), np.uint8)); f.pl = None; f.img(panel(1500, 980, 60, '#8a5a35', 255), W/2, 560); f.img(panel(1420, 1000, 60, '#e9e4f2', 255), W/2, 640); f.img(panel(1000, 600, 150, '#ffffff', 255), W/2, 330); bust(f, 'ninap_zz', .5, 1., i=0 if (f.t % 1.9) > .14 else 1); f.flush(); f.img(panel(1440, 560, 50, '#7a62c4', 255), W/2, 1010); f.img(panel(1450, 90, 40, '#ffffff', 255), W/2, 745); [f.img(label('★', 'pop' if 0 else 'fred', 90, '#ffd34d'), x, y) if 0 else f.img(panel(74, 74, 18, '#ffd34d', 255), x, y, k=.8) for x, y in ((480, 860), (760, 960), (1050, 850), (1330, 950), (1480, 840))]; f.tint(.80, .62, .55); glow(f, 200, 300, 900, (255, 180, 100), .18)
+    f.F = np.ascontiguousarray(np.full((H, W, 3), (78, 52, 40), np.uint8)); f.pl = None; f.img(panel(1500, 980, 60, '#8a5a35', 255), W/2, 560); f.img(panel(1420, 1000, 60, '#e9e4f2', 255), W/2, 640); f.img(panel(1000, 600, 150, '#ffffff', 255), W/2, 330); bust(f, 'ninap_zz', .5, 1., i=0 if (f.t % 1.9) > .14 else 1); f.flush(); f.img(panel(1440, 560, 50, '#7a62c4', 255), W/2, 1010); f.img(panel(1450, 90, 40, '#ffffff', 255), W/2, 745); [f.img(label('★', 'pop' if 0 else 'fred', 90, '#ffd34d'), x, y) if 0 else f.img(panel(74, 74, 18, '#ffd34d', 255), x, y, k=.8) for x, y in ((480, 860), (760, 960), (1050, 850), (1330, 950), (1480, 840))]; f.tint(.98, .84, .78); glow(f, 200, 300, 900, (255, 180, 100), .18)
 @at("And it was really really quiet")
 def p4(f): inbed(f); f.zoom(1.0+.05*f.u); f.vig(.5)
 @at('So she took her blanket and she walked')
