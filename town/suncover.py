@@ -1,6 +1,7 @@
 """Covers for the sun film. python suncover.py outdir"""
 from sun import *
 from cover import cut, big_, T as TX
+from sunlib import _ice
 def b1():
     """left half: day and sun. right half: ice"""
     f = Frame(3., 1., 3.); f.bg('sq_ad', (14, 14, 0), 34); aud(f, 'c', 40); f.flush(); A = cv2.convertScaleAbs(f.F, alpha=1.08); g = Frame(3., 1., 3.); g.bg('sq_cs', (14, 14, 0), 34); [popc(g, f'k{(i*5) % 12}', 'st', ('S', 'C', "S'")[i % 3], 4+i*2.4, 9.0+1.6*(i % 3)) for i in range(9)]; snow(g, 260, 30, .8, 1.4); g.flush(); B = cv2.convertScaleAbs(g.F, alpha=1.15); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.array([[W//2+70, 0], [W, 0], [W, H], [W//2-70, H]], np.int32)], 255, cv2.LINE_AA); m3 = cv2.merge([m]*3); f.F = np.ascontiguousarray(np.where(m3 > 127, B, A)); f.pl = None; cv2.line(f.F, (W//2+70, 0), (W//2-70, H), (255, 255, 255), 14, cv2.LINE_AA); return f
