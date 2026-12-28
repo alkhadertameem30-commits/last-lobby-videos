@@ -200,7 +200,7 @@ def g7(f): t0 = .9; hall(f, STP+(1.,), 8.6, None, 7.8); a = f.t > t0; popc(f, 'm
 @at('Day twenty Minus')
 def g8(f): k = S(f, 'Half of the wood'); yardm(f, lerp(.62, .5, seg(k, 0, .8)), 'mil_cw', w0=19); popc(f, 'k5', 'st', 'S', 53.6, -62.2); popc(f, 'k8', 'st', 'C', 70.2, -61.6); upday(f, 20, 0, 1.0); hud3(f, 20, T(20), int(lerp(12, 31, seg(S(f, '31 popsicles'), -.3, .4)))); snow(f, 170, 26, .8, .8); f.vig(.5)
 ICY = [(-24.6, 5.0), (-22.2, 5.6), (-18.8, 5.2), (-14.6, 5.4), (-27.0, 5.5), (-11.6, 5.0), (-20.5, -5.2), (-16.0, -5.0), (-25.5, -5.4)]
-@at('Day twentyfive 88') if 0 else at('88 popsicles', 0, -1.25)
+@at('Day twentyfive')
 def g9(f): f.bg('bak_cw', (-20, 4.4, .6), 25, (-19, 4.4, .6), 21); [popc(f, f'k{(i*5) % 12}', 'st', ('S', 'C', "S'", 'W')[i % 4], x, y) for i, (x, y) in enumerate(ICY[:6])]; walk(f, 'k3', [(-32, -4.8), (-4, -4.8)], 0, 1.2); upday(f, 25, 0, 1.0); hud3(f, 25, T(25), int(lerp(31, 88, seg(S(f, '88 popsicles'), -.3, .4)))); snow(f, 190, 28, .8, .8); f.vig(.5)
 @at('Day thirty 163')
 def g10(f): f.bg('sq_cw', (13.5, 11, 0), 30, (13.5, 12, 0), 40); R = random.Random(5); [popc(f, f'k{(i*5) % 12}', 'st', ('S', 'C', "S'", 'W')[i % 4], x, y) for i, (x, y) in enumerate([(1+i*3.0+R.uniform(-.8, .8), 7.5+R.uniform(0, 3.8)) for i in range(9)]+[(-12+i*4.4, -3.5+R.uniform(0, 5)) for i in range(8)]+[(2+i*2.4, 21+R.uniform(0, 6)) for i in range(4)])]; upday(f, 30, 0, 1.0); hud3(f, 30, T(30), int(lerp(88, 163, seg(S(f, '163'), -.35, .35)))); snow(f, 210, 30, .8, .8); f.vig(.5)
