@@ -97,7 +97,13 @@ def _hat(s, B, hat, w, d, h):
     m = plain(c, .7); B.box(m, (0, .05, h+.07), (w+.1, d+.02, .28), bevel=.12, seg=5); B.box(m, (0, -d/2-.03, h+.0), (w*.84, .24, .055), (-.12, 0, 0), bevel=.022, seg=3); B.box(plain('#ffd34d', .4), (0, -d/2+.03, h+.10), (.18, .05, .11), bevel=.02)
 Actor._hat = _hat
 AD, KD = .66, .50
-def C_(name, z=False, **k): d = dict(scale=AD); d.update(k); return (Z if z else Actor)(name, **d)
+def C_(name, z=False, **k):
+    d = dict(scale=AD); d.update(k); sh, hm = d.pop('shades', 0), d.pop('helmet', 0); a = (Z if z else Actor)(name, **d)
+    if sh:
+        B = Batch('shd'); g = plain('#15161c', .12, .2); f = plain('#ff5da2', .3); [B.box(f, (q*.205, -.425, .425), (.36, .05, .27), bevel=.09, seg=4) or B.box(g, (q*.205, -.447, .425), (.29, .03, .205), bevel=.075, seg=4) or B.box(f, (q*.42, -.20, .45), (.035, .46, .05), bevel=.01) or B.box(plain('#ffffff', .3), (q*.205-.07, -.466, .47), (.09, .006, .03), (0, .5, 0), bevel=0) for q in (-1, 1)]; B.box(f, (0, -.43, .45), (.10, .04, .05), bevel=.01); B.done(parent=a.head)
+    if hm:
+        B = Batch('hlm'); m = plain(hm, .25); B.ball(m, (0, .02, .60), .60, (1.0, 1.02, .78), sub=4); B.lathe(plain('#ffffff', .4), [(.60, .52), (.64, .55), (.60, .60)], n=40); B.box(plain('#e8455a', .3), (0, .02, 1.04), (.16, .95, .08), bevel=.03); [B.box(plain('#33363d', .6), (q*.47, -.02, .24), (.035, .12, .5), bevel=.01) for q in (-1, 1)]; B.box(plain('#33363d', .6), (0, -.05, .0), (.92, .12, .05), bevel=.01); B.done(parent=a.head)
+    return a
 LOOK = dict(
     milo=dict(hair='#7a4a2a', style='short', top='#ffffff', sleeve='#ffffff', legs='#4c5a78', apron='#f3dfb8', hat=('chef', 0), stache='#7a4a2a', scale=.70, shoes='#4a3226', bow='#e8455a'),
     nina=dict(skin='#f6d0ac', hair='#b5562c', style='pigtails', top='#ff8fb0', legs='#ffffff', skirt='#e8557f', scale=.47, shoes='#c9324a'),
@@ -118,6 +124,23 @@ LOOK = dict(
     mill2=dict(skin='#c98f62', hair='#1f1a1c', style='short', top='#3f8f5a', legs='#4a3a30', stripes='#1f4f30', hat=('cap', '#ffb52e'), scale=.72, stache='#1f1a1c'),
     mill3=dict(skin='#f2cfa6', hair='#e9c25a', style='side', top='#3f7fc4', legs='#3a4a6b', stripes='#1f3f6f', scale=.70, beard='#e9c25a'),
     kid1=dict(skin='#c98f62', hair='#1f1a1c', style='pony', top='#ef7a35', legs='#38445c', scale=.50), kid2=dict(skin='#f2cfa6', hair='#e9c25a', style='side', top='#59b36a', legs='#5a4632', scale=.51), kid3=dict(skin='#7c4a2e', hair='#171212', style='short', top='#8f6bd1', legs='#444a5a', scale=.49), kid4=dict(skin='#f2cfa6', hair='#8a3a1c', style='long', top='#3f9ac9', legs='#ffffff', skirt='#2f6f9f', scale=.48),
+    granny=dict(skin='#f3d2b4', hair='#e6e6ea', style='bun', top='#ffd9e6', legs='#ffd9e6', glasses=True, wrinkle=True, scale=.58, brow='#d9dadd'),
+    ninad=dict(skin='#f6d0ac', hair='#b5562c', style='pigtails', top='#ff8fb0', legs='#ffffff', skirt='#e8557f', scale=.47, shoes='#c9324a', shades=True),
+    ninaf=dict(skin='#f6d0ac', hair='#b5562c', style='pigtails', top='#a9d4f2', legs='#a9d4f2', stripes='#ffffff', scale=.47, shoes='#ff9dbb', shades=True),
+    ninaw=dict(skin='#f6d0ac', hair='#b5562c', style='pigtails', top='#e8557f', legs='#5a4470', scarf='#ffd45e', hat=('beanie', '#a9d4f2'), scale=.47, shoes='#c9324a'),
+    ninas=dict(skin='#f6d0ac', hair='#b5562c', style='pigtails', top='#e8557f', legs='#5a4470', scarf='#ffd45e', hat=('beanie', '#a9d4f2'), scale=.47, shoes='#c9324a', shades=True),
+    milow=dict(hair='#7a4a2a', style='short', top='#c9775a', legs='#4c5a78', apron='#f3dfb8', hat=('chef', 0), stache='#eef4fc', brow='#eef4fc', scarf='#3f7fb5', scale=.70, shoes='#4a3226'),
+    oscarw=dict(skin='#e8b98a', hair='#2c2320', style='spiky', top='#4f9a54', legs='#4a6fae', scale=.53, glasses=True, shoes='#e0483e', scarf='#ffc53a'),
+    garyw=dict(skin='#f0c8a0', hair='#8a5a2a', style='short', top='#2f5fa8', legs='#2f4570', hat=('cap', '#2f5fa8'), belt='#33261e', scale=.68, stache='#8a5a2a', shoes='#2a2320', scarf='#e8604f'),
+    garyi=dict(skin='#f0c8a0', hair='#8a5a2a', style='short', top='#5a94d6', legs='#2f4570', hat=('cap', '#2f5fa8'), belt='#33261e', scale=.68, stache='#8a5a2a', shoes='#2a2320'),
+    garyh=dict(skin='#f0c8a0', hair='#8a5a2a', style='short', top='#5a94d6', legs='#2f4570', helmet='#ffcf3d', belt='#33261e', scale=.68, stache='#8a5a2a', shoes='#2a2320'),
+    mayors=dict(skin='#f2c4a0', hair='#4a4a50', style='short', top='#ffffff', jacket='#5a2f6f', sleeve='#5a2f6f', scarf='#59b36a', legs='#3a2348', hat=('top', '#2f1c3c'), stache='#4a4a50', scale=.72, shoes='#15161a'),
+    petew=dict(skin='#a56b45', hair='#241b18', style='short', top='#1f3f7a', legs='#1f2f52', hat=('cap', '#1f3f7a'), belt='#e0b84c', scarf='#ffffff', scale=.68),
+    teacherw=dict(skin='#f0c8a0', hair='#a34a28', style='bun', top='#2f6f68', legs='#4b4f63', skirt='#2f6f68', scarf='#ffb52e', scale=.65, glasses=True),
+    momw=dict(skin='#f6d0ac', hair='#b5562c', style='long', top='#6a4a8a', legs='#4a5a7a', scarf='#f2e2c0', scale=.65),
+    wchair=dict(skin='#f1cba8', hair='#f1f1f1', style='old', top='#d9c49a', jacket='#4f8f6a', sleeve='#4f8f6a', legs='#6a5a4a', beard='#f4f4f4', brow='#f1f1f1', wrinkle=True, glasses=True, scale=.62, shoes='#8a5bb0', scarf='#d8434f'),
+    walterw=dict(skin='#f1cba8', hair='#f1f1f1', style='old', top='#d9c49a', jacket='#4f8f6a', sleeve='#4f8f6a', legs='#6a5a4a', beard='#f4f4f4', brow='#f1f1f1', wrinkle=True, glasses=True, scale=.62, shoes='#8a5bb0', scarf='#d8434f'),
+    farmerh=dict(skin='#e6b48c', hair='#c9803e', style='short', top='#d9553e', legs='#3f5f92', beard='#c9803e', stripes='#f3e2c8', scale=.70),
     fam1=dict(skin='#f0c8a0', hair='#8a5a2a', style='bun', top='#c9668a', legs='#4a4f63', scale=.62), fam2=dict(skin='#f0c8a0', hair='#c9ccd2', style='old', top='#6a8f5a', legs='#5a5348', scale=.62, wrinkle=True, stache='#d5d8dd'), fam3=dict(skin='#f0c8a0', hair='#8a5a2a', style='spiky', top='#e8a03a', legs='#3a4a6b', scale=.55), fam4=dict(skin='#f0c8a0', hair='#a3622a', style='pigtails', top='#5fa8d9', legs='#ffffff', skirt='#3f86b9', scale=.48), fam5=dict(skin='#f0c8a0', hair='#8a5a2a', style='side', top='#7a5bb0', legs='#3a3f52', scale=.68),
 )
 PJ = ('#a9d4f2',)
@@ -129,3 +152,28 @@ def crowd(i):
     if i % 5 == 2: k['stripes'] = '#ffffff'
     if i % 7 == 3: k['scarf'] = TP[(i+7) % 12]
     return k
+
+WC = ('#c9473e', '#3f6f9f', '#4f7f4a', '#7a5a8f', '#c97a35', '#2f7f7a', '#b58a2a', '#8f97a5', '#b5557f', '#4a5fb0', '#6f8f4a', '#a5603a'); SF = ('#ffffff', '#ffcf4a', '#e8604f', '#5fb8d9', '#59b36a', '#ff9dbb')
+def wcrowd(i):
+    """the same twelve people in winter coats"""
+    k = crowd(i); k.update(top=WC[i], scarf=SF[(i*5+1) % 6])
+    if i % 3 != 2: k['hat'] = ('beanie', SF[(i*2+3) % 6]); k['style'] = 'short' if k['style'] in ('spiky', 'side', 'bun', 'old') else k['style']
+    return k
+def chairp():
+    B = Batch('chr'); ch = plain('#b5532f', .9, grain=.4); B.box(ch, (0, .12, .55), (1.9, 1.7, .72), bevel=.18, seg=4); B.box(ch, (0, .84, 1.45), (1.9, .46, 1.7), bevel=.18, seg=4); [B.box(ch, (q*.94, .12, .92), (.38, 1.7, .92), bevel=.14, seg=4) for q in (-1, 1)]; B.box(plain('#4f8f6a', .95, grain=.5), (0, .0, .93), (1.5, 1.3, .16), bevel=.07, seg=3); [B.cyl(wood('#5c3a22'), (q*.8, r*.6+.1, .1), .09, .22, n=10) for q in (-1, 1) for r in (-1, 1)]; return B.done()
+def lantern(e=8.): B = Batch('ltn'); k = plain('#33363d', .5); B.cyl(k, (0, 0, -.30), .15, .10, n=16); B.cyl(glow('lantp', '#ffd98a', e), (0, 0, -.12), .115, .26, n=16); B.cyl(k, (0, 0, .05), .15, .10, r2=.05, n=16); [B.box(k, (q*.12, 0, .12), (.02, .02, .2), (0, q*-.5, 0), bevel=0) for q in (-1, 1)]; return B.done()
+def torchp(): B = Batch('tor'); B.cyl(plain('#e8455a', .4), (0, .02, 0), .065, .40, (pi/2, 0, 0), n=20); B.cyl(plain('#c9ccd2', .3, .8), (0, -.24, 0), .07, .14, (pi/2, 0, 0), r2=.125, n=24); B.cyl(glow('torp', '#fff6d8', 14), (0, -.318, 0), .108, .012, (pi/2, 0, 0), n=24); return B.done()
+def whistle(): B = Batch('whi'); m = plain('#ffcf3d', .3, .5); B.cyl(m, (0, 0, 0), .07, .09, (0, pi/2, 0), n=18); B.box(m, (0, -.0, .05), (.08, .22, .05), bevel=.01); return B.done()
+class Bird:
+    """penguin or hen, faces -Y"""
+    def __init__(s, kind):
+        s.scale = 1.; s.kind = kind; s.root = empty(kind); s.body = empty('bb', s.root, (0, 0, 0)); B = Batch('bird'); s.sk = False
+        if kind == 'pen':
+            k = plain('#22262f', .5); w = plain('#ffffff', .6); o = plain('#ffab2e', .5); B.box(k, (0, 0, .62), (.62, .54, .96), bevel=.17, seg=5); B.box(w, (0, -.10, .56), (.48, .42, .78), bevel=.14, seg=5); B.box(k, (0, -.01, 1.20), (.50, .46, .40), bevel=.13, seg=5); [B.box(w, (q*.13, -.20, 1.19), (.17, .10, .20), bevel=.045, seg=3) or B.ball(plain('#101014', .2), (q*.12, -.258, 1.20), .032, sub=2) for q in (-1, 1)]; B.box(o, (0, -.29, 1.11), (.15, .16, .07), bevel=.025, seg=3); B.box(plain('#ffd45e', .7), (0, -.225, .95), (.30, .06, .09), bevel=.03); s.w = []
+            for q in (-1, 1): e = empty('wg', s.body, (q*.33, 0, .96)); b = Batch('wg'); b.box(k, (q*.03, 0, -.27), (.09, .30, .60), bevel=.04, seg=3); b.done(parent=e); s.w.append(e)
+            [B.box(o, (q*.16, -.12, .06), (.21, .32, .10), bevel=.035, seg=3) for q in (-1, 1)]
+        else:
+            w = plain('#fffaf0', .8, grain=.2); r = plain('#e0342c', .5); y = plain('#ffb52e', .5); B.box(w, (0, .04, .42), (.44, .62, .42), bevel=.13, seg=4); B.box(w, (0, .38, .60), (.26, .18, .34), (-.5, 0, 0), bevel=.06, seg=3); B.box(w, (0, -.26, .74), (.26, .26, .40), bevel=.09, seg=4); [B.box(r, (0, -.36+i*.09, .97), (.06, .09, .11), bevel=.02) for i in range(3)]; B.box(y, (0, -.43, .76), (.10, .12, .07), bevel=.02); B.box(r, (0, -.40, .66), (.07, .05, .10), bevel=.02); [B.ball(plain('#151518', .2), (q*.135, -.31, .81), .026, sub=2) for q in (-1, 1)]; [B.cyl(y, (q*.10, .02, .12), .022, .24, n=6) or B.box(y, (q*.10, -.05, .015), (.14, .18, .03), bevel=.005) for q in (-1, 1)]; [B.box(plain('#efe4d0', .8, grain=.2), (q*.235, .08, .44), (.05, .40, .26), bevel=.03) for q in (-1, 1)]; s.w = []
+        B.done(parent=s.body)
+    def at(s, x, y, yaw=0, z=0): s.root.location = (x, y, z); s.root.rotation_euler = (0, 0, yaw)
+    def go(s, u, walk): p = u*2*pi; s.body.rotation_euler = ((.10*math.sin(p*2) if s.kind == 'hen' else 0)*walk, .16*math.sin(p)*walk, .10*math.cos(p)*walk); s.body.location.z = .05*abs(math.sin(p))*walk; [setattr(e, 'rotation_euler', (0, (-1 if i else 1)*(.10+.12*walk*(1+math.sin(p))), 0)) for i, e in enumerate(s.w)]

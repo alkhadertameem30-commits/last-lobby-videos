@@ -52,7 +52,7 @@ def hospital(sn):
     if sn: slab(B, 0, 0, 8.8, 16.4, 9.4, .3); slab(B, 0, -5.4, 3.33, 6.0, 2.6)
     B.cyl(plain('#7d8790', .8), (0, .4, 8.75 if not sn else 8.98), 3., .1, n=40); B.cyl(plain('#f4d23a', .7), (0, .4, 8.79 if not sn else 9.0), 2.6, .1, n=40); B.cyl(plain('#7d8790', .8), (0, .4, 8.83 if not sn else 9.02), 2.3, .1, n=40); zz = 8.92 if not sn else 9.08; [B.box(plain('#ffffff', .7), (x, .4, zz), (.4, 2.2, .06), bevel=0) for x in (-.8, .8)]; B.box(plain('#ffffff', .7), (0, .4, zz), (1.6, .4, .06), bevel=0); return fin(B, T)
 def school(sn):
-    B = Batch('sch'); br = brick('#b9583f', '#a24b35', '#d9c9b0', scale=.8); w = plain('#f4efe2', .7); g = glow('win', '#ffd58a', .2); B.box(br, (0, 0, 3.4), (19.5, 7.6, 6.8), bevel=0); B.box(w, (0, 0, 6.9), (20, 8.1, .3), bevel=.03); B.box(w, (0, 0, 3.45), (19.7, 7.8, .22), bevel=.02)
+    B = Batch('sch'); br = brick('#b9583f', '#a24b35', '#d9c9b0', scale=.8); w = plain('#f4efe2', .7); g = glow('swin', '#ffd58a', .2); B.box(br, (0, 0, 3.4), (19.5, 7.6, 6.8), bevel=0); B.box(w, (0, 0, 6.9), (20, 8.1, .3), bevel=.03); B.box(w, (0, 0, 3.45), (19.7, 7.8, .22), bevel=.02)
     for r in range(2):
         for i in range(7):
             if r == 0 and i == 3: continue
@@ -168,6 +168,7 @@ def cam(S, x, y, z, width, W, H):
     """orthographic camera, middle of the picture at world x,y,z; width = units across"""
     c = S.cam; c.data.type = 'ORTHO'; c.data.sensor_fit = 'HORIZONTAL'; c.data.ortho_scale = width; r = S.sc.render; r.resolution_x, r.resolution_y = W, H; D = 260; f = Vector((LY.FX, LY.FY, LY.FZ)); c.location = Vector((x, y, z))-f*D; c.rotation_euler = f.to_track_quat('-Z', 'Y').to_euler(); c.data.clip_end = 900; c.data.clip_start = 1.; c.data.dof.use_dof = False
 def light(S, m, season='autumn'):
+    set_glow('swin', {'day': .35, 'sunset': 2.6, 'night': 3.4}.get(m, 0.))
     """day, sunset, night (street lights and windows on), dark (only the bakery is lit)"""
     sn = season == 'winter'; W = lambda n, v, h=None: set_glow(n, v)
     if m == 'day': S.mood('day' if not sn else 'wday', 4.4 if not sn else 3.4, (1, .90, .74) if not sn else (1, .95, .88), (.86, 0, -1.02), .55, (.74, .83, 1), exp=.10 if not sn else -.18, win=.35, lamp=.2); lamps(S, 0); [set_glow(n, v) for n, v in (('hwin', .3), ('hdoor', .4), ('mwin', .4), ('mdoor', .4), ('bwin', .9), ('nwin', .3), ('plamp', 1.))]
@@ -176,4 +177,11 @@ def light(S, m, season='autumn'):
         k = m == 'night'; S.mood('night', .55 if not sn else .7, (.45, .58, 1), (.9, 0, .7), .30 if not sn else .36, (.35, .48, 1), exp=.55, win=3.4 if k else .0, lamp=9. if k else 0); lamps(S, 260 if k else 0); [set_glow(n, v) for n, v in (('hwin', 3.2 if k else .0), ('hdoor', 3.0 if k else .0), ('mwin', 1.4 if k else 0), ('mdoor', 1.4 if k else 0), ('bwin', 5.0), ('nwin', 3.4 if k else 0), ('plamp', 8 if k else 0))]
     if m != 'sign': set_glow('hsgn', .25 if m in ('day', 'sunset') else 2.2 if m == 'night' else .02)
     if m == 'off': light(S, 'dark', season); set_glow('bwin', 0.)
+    if m == 'fires': light(S, 'dark', season); [set_glow(n, v) for n, v in (('win', 2.6), ('nwin', 2.8), ('bwin', 3.4), ('swin', .0), ('hwin', .5))]
+    if m == 'gym':
+        light(S, 'dark', season); set_glow('bwin', 0.); set_glow('swin', 7.)
+        if not getattr(S, 'gymL', None): S.gymL = [S.light('AREA', (x, 43.6, 3.2), 0, hexc('#ffc27a')[:3], 3.) for x in (-37, -31, -25)]; [setattr(l, 'rotation_euler', (-.9, 0, 0)) for l in S.gymL]
+        [setattr(l.data, 'energy', 420) for l in S.gymL]
+    elif getattr(S, 'gymL', None): [setattr(l.data, 'energy', 0) for l in S.gymL]
+    if m == 'dawn': S.mood('wday', 5.2, (1, .62, .30), (1.26, 0, -1.02), .42, (.55, .62, 1), exp=.12, win=1.2, lamp=1.); lamps(S, 0); [set_glow(n, v) for n, v in (('hwin', .5), ('hdoor', .5), ('mwin', .4), ('mdoor', .4), ('bwin', 2.), ('nwin', 1.2), ('plamp', 1.), ('swin', 3.))]
     if m == 'sign': light(S, 'dark', season); set_glow('hsgn', 7.)

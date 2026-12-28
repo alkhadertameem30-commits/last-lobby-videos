@@ -6,13 +6,14 @@ OUT = os.environ.get('PL', '/home/claude/town/pl'); os.makedirs(OUT, exist_ok=Tr
 P = {}
 K = dict(ad=('autumn', 0, 'day'), ak=('autumn', 0, 'dark'), an=('autumn', 0, 'night'), as_=('autumn', 0, 'sunset'), bd=('autumn', 1, 'day'), bk=('autumn', 1, 'dark'), wd=('winter', 1, 'day'), wk=('winter', 1, 'dark'), won=('winter', 1, 'sign'),
          xd=('winter', 3, 'day'), xk=('winter', 3, 'dark'), sd=('spring', 0, 'day'), so=('spring', 0, 'off'), ss=('spring', 0, 'sunset'), fe=('autumn', 2, 'day'), fs=('autumn', 2, 'sunset'))
+K.update(ax=('autumn', 0, 'off'), cd=('winter', 0, 'day'), cn=('winter', 0, 'night'), cw=('winter', 0, 'fires'), cs=('winter', 0, 'gym'), cg=('winter', 0, 'dawn'), sn=('spring', 0, 'night'))
 def loc(l, x, y, z, w, h, ppu, smp, *v):
     for n in v: P[f'{l}_{n.strip("_")}'] = (*K[n], x, y, z, w, h, ppu, smp)
 loc('town', 8, 3, 0, 186, 108, 24, 7, 'ad', 'ak', 'an', 'as_', 'bd', 'bk', 'wd', 'wk', 'sd')
 A, C = (48, 28, 54, 8), (24, 13.5, 110, 9)
 loc('bak', -19.5, 9.5, 0, *A, 'ad', 'bk', 'wd', 'wk', 'xd', 'xk', 'sd', 'so'); loc('bkc', -20.5, 6.5, 0, *C, 'bk', 'wd', 'wk', 'xk', 'sd'); loc('sq', 14, 19, 0, *A, 'fe', 'fs', 'bd'); loc('hos', 59, 11, 0, *A, 'bk', 'wk'); loc('sgn', 60, 10.2, 5.6, *C, 'wk', 'won')
-loc('gry', 57, 6, 0, *C, 'wk'); loc('mid', 38, 3, 0, *A, 'wk'); loc('nin', -40.3, 5.6, 0, *C, 'ad', 'wd', 'sd'); loc('mar', 13, -27, 0, *A, 'bd', 'wd'); loc('bri', 89, 0, 0, 34, 19.2, 80, 8, 'as_'); loc('hal', 13, 46, 0, *A, 'wd', 'sd'); loc('sch', -30, 47, 0, *A, 'ad', 'sd')
-loc('gar', 48.4, -58, 0, 34, 19.2, 80, 8, 'an'); loc('dock', 83, -21, 0, 28, 15.8, 96, 8, 'an'); loc('far', -76, -68, 0, 34, 19.2, 80, 8, 'wd'); loc('mbx', -13.5, 5.5, .8, 14, 7.9, 160, 10, 'ss')
+loc('gry', 57, 6, 0, *C, 'wk'); loc('mid', 38, 3, 0, *A, 'wk'); loc('nin', -40.3, 5.6, 0, *C, 'ad', 'wd', 'sd'); loc('mar', 13, -27, 0, *A, 'bd', 'wd', 'cs'); loc('town', 8, 3, 0, 186, 108, 24, 7, 'cn', 'cw', 'cs', 'cg'); loc('bak', -19.5, 9.5, 0, *A, 'an', 'cn', 'cw'); loc('nin', -40.3, 5.6, 0, *C, 'an', 'cw', 'cs'); loc('sq', 14, 19, 0, *A, 'ad', 'ax', 'an', 'cw', 'cs', 'cg', 'sn'); loc('hal', 13, 46, 0, *A, 'cw', 'cs', 'cg'); loc('sch', -30, 47, 0, *A, 'cs', 'cg', 'sn'); loc('mil', 62, -50, 0, *A, 'cn', 'cw'); loc('way', -3, 37, 0, *A, 'cs'); loc('dock', 83, -21, 0, 28, 15.8, 96, 8, 'cw'); loc('bri', 89, 0, 0, 34, 19.2, 80, 8, 'as_'); loc('hal', 13, 46, 0, *A, 'wd', 'sd'); loc('sch', -30, 47, 0, *A, 'ad', 'sd')
+loc('gar', 48.4, -58, 0, 34, 19.2, 80, 8, 'an'); loc('dock', 83, -21, 0, 28, 15.8, 96, 8, 'an'); loc('far', -76, -68, 0, 34, 19.2, 80, 8, 'wd', 'ad', 'an'); loc('bri', 89, 0, 0, 34, 19.2, 80, 8, 'cg', 'sd'); loc('mbx', -13.5, 5.5, .8, 14, 7.9, 160, 10, 'ss')
 def depth(path, W, H, D0=200., D1=330.):
     import OpenEXR
     r = S.sc.render; r.image_settings.media_type = 'MULTI_LAYER_IMAGE'; r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '32'; bpy.data.images['Render Result'].save_render(path+'.exr', scene=S.sc); r.image_settings.media_type = 'IMAGE'; r.image_settings.file_format = 'JPEG'

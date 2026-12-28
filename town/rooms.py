@@ -129,14 +129,14 @@ def bellmesh(S):
     B = Batch('bell'); B.lathe(plain('#d9a02f', .28, .9), [(0, 0), (.12, -.01), (.22, -.10), (.34, -.42), (.42, -.80), (.60, -1.10), (.74, -1.20), (.70, -1.24), (.56, -1.14), (.34, -.80), (0, -.7)], n=44); B.lathe(plain('#a8741a', .35, .9), [(.445, -.80), (.475, -.84), (.455, -.88)], n=44); B.cyl(plain('#6b6f78', .4, .7), (0, 0, .06), .05, .16, n=12); B.ball(plain('#4a4d55', .4, .7), (0, 0, -1.18), .15, sub=3); return B.done()
 def tower_(S, v):
     """v: n night, d day, w day with snow"""
-    A = 3.5; sn = v == 'w'; st = brick('#bfb09a', '#9c8d78', scale=1.); B = Batch('top'); B.box(st, (0, 0, -.25), (2*A+.5, 2*A+.5, .5), bevel=.03); B.box(planks('#8f6a48', .4, 'x'), (0, 0, .02), (2*A-.3, 2*A-.3, .06), bevel=0); B.box(st, (0, 0, -2.3), (2*A, 2*A, 3.8), bevel=0)
+    A = 3.5; sn = v in 'wk'; st = brick('#bfb09a', '#9c8d78', scale=1.); B = Batch('top'); B.box(st, (0, 0, -.25), (2*A+.5, 2*A+.5, .5), bevel=.03); B.box(planks('#8f6a48', .4, 'x'), (0, 0, .02), (2*A-.3, 2*A-.3, .06), bevel=0); B.box(st, (0, 0, -2.3), (2*A, 2*A, 3.8), bevel=0)
     [B.box(st, (0, q*A, .45 if q > 0 else .22), (2*A+.4, .4, .9 if q > 0 else .44), bevel=.03) for q in (-1, 1)]; [B.box(st, (q*A, 0, .45 if q > 0 else .22), (.4, 2*A+.4, .9 if q > 0 else .44), bevel=.03) for q in (-1, 1)]; tr = brick('#8f887c', '#77705f'); [B.box(tr, (0, A, .95), (2*A+.5, .5, .12), bevel=.02), B.box(tr, (A, 0, .95), (.5, 2*A+.5, .12), bevel=.02)]
     [B.box(st, (x, y, h/2), (.75, .75, h), bevel=.03) for x, y, h in ((-A, A, 4.4), (A, A, 4.4), (A, -A, 4.4), (-A, -A, 1.0))]; w = wood('#6b4529'); B.box(w, (0, A, 4.45), (2*A+.9, .5, .4), bevel=.04); B.box(w, (A, 0, 4.45), (.5, 2*A+.9, .4), bevel=.04); B.box(w, (0, 1.0, 4.45), (2*A+.7, .4, .36), bevel=.04)
     B.cyl(plain('#c9a86a', .9), (.0, .35, 2.2), .035, 0.01, n=8)
     if sn: [B.box(snowmat(), p, s, bevel=.07, seg=3) for p, s in (((0, A, 1.06), (2*A+.5, .5, .16)), ((A, 0, 1.06), (.5, 2*A+.5, .16)), ((0, A, 4.72), (2*A+.9, .5, .18)), ((A, 0, 4.72), (.5, 2*A+.9, .18)), ((-A, -A, 1.06), (.75, .75, .16)), ((0, -A, .5), (2*A, .4, .13)), ((-A, 0, .5), (.4, 2*A, .13)))]; [B.ball(snowmat(), (x, y, .06), r, (1.4, 1, .28), sub=3) for x, y, r in ((2.6, 2.7, .7), (-2.7, 2.7, .6), (2.8, -2.4, .7), (-2.6, -2.7, .5))]
     # Walter's corner
     ch = plain('#b5532f', .9, grain=.4); B.box(ch, (-2.1, 2.2, .38), (1.25, 1.1, .5), bevel=.13, seg=4); B.box(ch, (-2.1, 2.66, .95), (1.25, .32, 1.1), bevel=.13, seg=4); [B.box(ch, (-2.1+q*.62, 2.2, .62), (.26, 1.1, .62), bevel=.1, seg=4) for q in (-1, 1)]; B.box(plain('#4f8f6a', .95, grain=.5), (-2.1, 2.05, .66), (1.0, .85, .12), bevel=.05, seg=3)
-    B.box(wood('#8a5a35'), (-.75, 2.75, .32), (.8, .6, .64), bevel=.03); B.cyl(plain('#33363d', .5), (-.75, 2.7, .70), .14, .12, n=16); B.cyl(glow('lant', '#ffd98a', 6. if v == 'n' else 1.5), (-.75, 2.7, .91), .11, .3, n=16); B.cyl(plain('#33363d', .5), (-.75, 2.7, 1.11), .15, .1, r2=.05, n=16)
+    B.box(wood('#8a5a35'), (-.75, 2.75, .32), (.8, .6, .64), bevel=.03); B.cyl(plain('#33363d', .5), (-.75, 2.7, .70), .14, .12, n=16); B.cyl(glow('lant', '#ffd98a', 6. if v == 'n' else S.lampk if v == 'k' else 1.5), (-.75, 2.7, .91), .11, .3, n=16); B.cyl(plain('#33363d', .5), (-.75, 2.7, 1.11), .15, .1, r2=.05, n=16)
     B.done(); return A
 def cans(n, e=0):
     """n full cans in a neat stack, e empty ones lying around"""
@@ -150,7 +150,12 @@ def cans(n, e=0):
     for i in range(e): a = R.uniform(0, 6.28); x, y = R.uniform(.3, 2.8), R.uniform(.9, 2.9); B.cyl(m, (x, y, .18), .135, .32, (pi/2, 0, a), n=18, bevel=.01); B.cyl(r, (x, y, .18), .138, .24, (pi/2, 0, a), n=18)
     return B.done()
 def towr(S, v):
-    s, c = v[0], v[1:]; tower_(S, s); cans({'': 34, 'x': 0 if s == 'w' else 1}[c], {'': 0, 'x': 22}[c])
+    s, c = v[0], v[1:]
+    if s == 'k':
+        S.lampk = .0 if c == 'o' else 6.; tower_(S, 'k'); cans(20 if c != 'o' else 5, 7 if c != 'o' else 16); nice(S, -3.5, 3.5, -3.5, 3.5, 3.5, key=170, warm='#8fb0ff', amb=.20, fill=.40)
+        if c != 'o': S.light('POINT', (-.75, 2.35, 1.2), 110, hexc('#ffb866')[:3], .2); S.light('POINT', (-.2, .4, 2.4), 45, hexc('#ffc98a')[:3], .4)
+        return
+    tower_(S, s); cans({'': 34, 'x': 0 if s == 'w' else 1}[c], {'': 0, 'x': 22}[c])
     if s == 'n': nice(S, -3.5, 3.5, -3.5, 3.5, 3.5, key=140, warm='#8fb0ff', amb=.16, fill=.35); S.light('POINT', (-.75, 2.35, 1.2), 95, hexc('#ffb866')[:3], .2); S.light('POINT', (-.2, .4, 2.4), 45, hexc('#ffc98a')[:3], .4)
     else: S.world('day2', '#9fc4ea', '#f3efe6', .85); S.sc.world = S.worlds['day2']; S.sun.data.energy = 3.6; S.sun.data.color = (1, .92, .8); S.sun.rotation_euler = (.86, 0, -1.02); S.fill.data.energy = .5
 def klass(S, v):
@@ -182,7 +187,56 @@ def hroom(S, v):
     R = random.Random(6); B = Batch('pies'); cs = ('#c9324a', '#7a3fa0', '#ffb52e', '#e8604f', '#8a5a2a')
     def pi_(x, y, z): B.cyl(plain('#d99a4a', .75, grain=.2), (x, y, z+.07), .28, .14, r2=.33, n=22); B.cyl(plain(R.choice(cs), .4), (x, y, z+.145), .26, .03, n=22); [B.box(plain('#e9b868', .75), (x, y, z+.165), (.5, .05, .02), (0, 0, a), bevel=0) for a in (0, pi/2)]
     [pi_(x, y, z+.17*k) for x, y, z, n in ((-.9, 1.2, .91, 3), (-.2, 1.25, .91, 5), (.9, 1.2, .91, 4), (-3.6, .9, 0, 7), (-3.0, 1.6, 0, 9), (-3.7, 1.9, 0, 11), (3.3, 1.9, 0, 8), (2.6, 2.4, 0, 6), (-2.6, -1.9, 0, 4), (3.0, -2.4, 0, 3)) for k in range(n)]; B.done(); nice(S, -X, X, -Y, Y, H, key=330, amb=.26, warm='#ffd9a0', fill=.25); S.light('POINT', (0, -.6, 3.0), 80, hexc('#ffc98a')[:3], .4)
-RM = {**{f'bk{v}': (bakery, v, 17.8, 12.9, 0, 0, 1.78, 150) for v in 'ndeat'}, 'lab': (lab, '', 15.9, 11.3, 0, 0, 1.6, 150), **{f'tw{v}': (towr, v, 10.6, 9.6, 0, 0, 1.6, 170) for v in ('n', 'd', 'w', 'nx', 'wx')}, 'klas': (klass, '', 14.4, 11.2, 0, 0, 1.65, 130), 'nrd': (nroom, 'd', 9.6, 8.4, 0, 0, 1.45, 190), 'nrn': (nroom, 'n', 9.6, 8.4, 0, 0, 1.45, 190), 'grn': (groom, '', 11.8, 9.2, 0, 0, 1.45, 170), 'hrn': (hroom, '', 12.6, 10.0, 0, 0, 1.7, 160)}
+SKN = ('#f2cfa6', '#c98f62', '#8a5636', '#e8b98a', '#f6d8bc', '#6b4028'); HAR = ('#6b3a1e', '#1f1a1c', '#e9c25a', '#a34a28', '#8a8d94', '#3a2a20', '#dcdde2'); BLK = ('#4f86c6', '#c9665a', '#6aa86a', '#e3b53a', '#8a6fc4', '#ef8a3c', '#3f9a94', '#d9668f', '#7a8fb5', '#b5532f')
+def sleeper(B, R, x, y, a=0., empty_=False):
+    """somebody under a blanket, head towards +y (turned by a)"""
+    c, s = math.cos(a), math.sin(a); p = lambda u, v, z: (x+u*c-v*s, y+u*s+v*c, z); k = R.choice(BLK); B.box(plain('#efe9dc', .95, grain=.3), p(0, .05, .07), (.98, 2.0, .14), (0, 0, a), bevel=.05, seg=3); B.box(plain('#ffffff', .95, grain=.3), p(0, .74, .20), (.72, .42, .13), (0, 0, a), bevel=.05, seg=3)
+    if empty_: B.box(plain(k, .95, grain=.5), p(0, -.55, .20), (.95, .7, .12), (0, 0, a), bevel=.05, seg=3); return
+    h = R.uniform(.36, .46); B.box(plain(k, .95, grain=.5), p(0, -.26, .28), (.98, 1.42, h*.82), (0, 0, a), bevel=.17, seg=4); B.box(plain('#ffffff', .95, grain=.3), p(0, .40, .40), (.96, .16, .18), (0, 0, a), bevel=.06, seg=3); t = R.uniform(-.35, .35); sk = plain(R.choice(SKN), .62); hr = plain(R.choice(HAR), .8, grain=.35); B.box(sk, p(0, .72, .43), (.46, .42, .40), (0, 0, a+t), bevel=.09, seg=4); B.box(hr, p(-.02*math.sin(t), .90, .46), (.52, .20, .46), (0, 0, a+t), bevel=.07, seg=3); B.box(hr, p(0, .80, .30), (.52, .36, .22), (0, 0, a+t), bevel=.07, seg=3)
+    q = lambda u, v, z: p(u*math.cos(t)-(v-.72)*math.sin(t), .72+u*math.sin(t)+(v-.72)*math.cos(t), z); dk = plain('#2b1a14', .6); [B.box(dk, q(e*.10, .70, .632), (.085, .02, .012), (0, 0, a+t), bevel=0) for e in (-1, 1)]; B.ball(dk, q(0, .58, .628), .03 if R.random() < .4 else .001, (1, 1, .3), sub=1)
+def gym(S, v):
+    """v: n people can stand, z everybody sleeps"""
+    X, Y, H = 11.5, 7.5, 5.0; day = v == 'd'; gl = glow('outg', '#1d2b55', .5); shell(-X, X, -Y, Y, H, planks('#cf9455', .42, 'x'), plaster('#f3e4c4'), plaster('#ead7b0'), holesE=((-5.6, -1.4, 1.7, 3.9), (.6, 4.8, 1.7, 3.9)), wains=planks('#3f78a8', .30, 'xy'), base='#2f5f86'); [pane('E', c, 4.2, 1.7, 3.9, X, gl, bars=4) for c in (-3.5, 2.7)]
+    B = Batch('court'); w = plain('#ffffff', .6); rd = plain('#d8553f', .6)
+    for q in (-1, 1): B.box(w, (0, q*6.9, .004), (22, .09, .012), bevel=0); B.box(w, (q*10.95, 0, .004), (.09, 13.8, .012), bevel=0)
+    B.box(w, (0, 0, .004), (.09, 13.8, .012), bevel=0); B.lathe(w, [(2.35, .0), (2.35, .012), (2.45, .012), (2.45, 0)], n=60)
+    # hoop, score board, flags
+    B.box(plain('#ffffff', .4), (4.6, Y-.35, 3.75), (2.1, .1, 1.35), bevel=.03); [B.box(rd, (4.6+x, Y-.41, 3.55+z), s, bevel=0) for x, z, s in ((0, .28, (.8, .02, .06)), (0, -.28, (.8, .02, .06)), (-.4, 0, (.06, .02, .6)), (.4, 0, (.06, .02, .6)))]; B.lathe(plain('#ff7a2b', .4, .3), [(.36, 0), (.40, .03), (.36, .06)], (4.6, Y-.85, 3.18), n=30); [B.cyl(plain('#ffffff', .8), (4.6+.33*math.cos(a), Y-.85+.33*math.sin(a), 2.92), .012, .52, n=5) for a in [i*pi/6 for i in range(12)]]
+    B.box(plain('#22304a', .6), (0, Y-.08, 4.0), (3.4, .12, 1.2), bevel=.04)
+    # the four toilets
+    for i in range(4): x = -9.9+i*1.45; B.box(plain('#4f9ac9', .5), (x, Y-.06, 1.25), (1.1, .12, 2.5), bevel=.02); B.box(plain('#ffffff', .6), (x, Y-.13, 1.75), (.5, .03, .4), bevel=.01); B.ball(plain('#e9b93c', .3, .8), (x+.4, Y-.16, 1.15), .06, sub=2)
+    B.box(plain('#2f5f86', .6), (-7.7, Y-.08, 3.05), (4.4, .1, .72), bevel=.03)
+    # stove
+    ir = plain('#3a3d45', .45, .5); B.cyl(ir, (0, .4, .95), .95, 1.7, n=30, bevel=.06); B.cyl(ir, (0, .4, 1.86), 1.08, .14, n=30, bevel=.03); B.cyl(ir, (0, .4, 3.6), .24, 3.4, n=18); B.cyl(ir, (0, .4, .06), 1.15, .1, n=30); B.box(plain('#17181c', .6), (0, -.52, .95), (.95, .12, .85), bevel=.05); fi = glow('fire', '#ff8a2b', 11.); B.box(fi, (0, -.57, .95), (.74, .06, .62), bevel=.04); [B.box(ir, (-.24+i*.24, -.62, .95), (.05, .04, .66), bevel=0) for i in range(3)]; B.cyl(plain('#c9ccd2', .3, .7), (0, .4, 2.2), .62, .55, n=30, bevel=.05); B.cyl(plain('#e59a3f', .4), (0, .4, 2.48), .56, .03, n=30)
+    wd = wood('#8a5a35'); [B.cyl(wd, (2.0+.32*(i % 4)+.16*(i//4 % 2), 1.6, .17+.29*(i//4)), .16, 1.2, (pi/2, 0, 0), n=12) for i in range(12)]
+    # soup table
+    if v != 'z': B.box(wood('#a5764a'), (8.3, -3.8, .95), (1.3, 4.6, .1), bevel=.03); [B.box(wd, (8.3+q*.5, -3.8+r*2, .45), (.12, .12, .9), bevel=.02) for q in (-1, 1) for r in (-1, 1)]; [B.lathe(plain(c, .4), [(0, 0), (.1, 0), (.19, .15), (.17, .15), (0, .06)], (8.1+.4*(i % 2), -5.7+i*.42, 1.0), n=18) for i, c in enumerate(('#e8604f', '#ffcf4a', '#59b36a', '#5fb8d9', '#ffffff', '#ef8a3c', '#8a6fc4', '#e8604f', '#ffcf4a'))]
+    o = B.done(); text('TOILETS', .46, '#ffffff', (-7.7, Y-.15, 3.05), parent=o, extrude=.006); text('MAPLEWICK', .42, '#ffcf4a', (0, Y-.16, 4.0), parent=o, extrude=.006); R = random.Random(12); B = Batch('sl')
+    if v == 'z':
+        for i in range(21):
+            for j in range(7):
+                x, y = -10.4+i*1.04, -6.0+j*2.02
+                if math.hypot(x, y-.4) < 2.25 or (1.4 < x < 4.2 and .6 < y < 2.6) or (y > 5.4): continue
+                sleeper(B, R, x+R.uniform(-.05, .05), y+R.uniform(-.1, .1), R.uniform(-.12, .12)+(pi if j % 2 else 0) if 0 else R.uniform(-.10, .10))
+    else: [sleeper(B, R, -3.4+i*1.05, 6.1, R.uniform(-.05, .05), True) for i in range(3)]; [sleeper(B, R, 7.0+i*1.05, 5.9, 0, True) for i in range(4)]; [sleeper(B, R, -10.6, 3.2-i*1.1, pi/2, True) for i in range(8)]
+    for x, y in ((-6, -3), (6, -1), (-6, 3.5), (6.5, 4.4), (0, -5)): B.cyl(plain('#33363d', .5), (x, y, .06), .16, .12, n=16); B.cyl(glow('lant', '#ffd98a', 5. if v != 'z' else 2.), (x, y, .27), .11, .3, n=16); B.cyl(plain('#33363d', .5), (x, y, .47), .15, .1, r2=.05, n=16)
+    B.done(); zz = v == 'z'; nice(S, -X, X, -Y, Y, H, key=1150 if not zz else 330, amb=.36 if not zz else .17, warm='#ffdcae' if not zz else '#9fb4ff', fill=.25); S.light('POINT', (0, -1.3, 1.1), 260 if not zz else 330, hexc('#ff9a3f')[:3], .3)
+    for x, y in ((-7, 2), (7, 2), (-7, -4), (7, -4)): S.light('POINT', (x, y, 3.4), 190 if not zz else 38, hexc('#ffc98a')[:3], .4)
+def momroom(S, v):
+    """a very big bed. v: 2 people, 7 people, 8 = the same but Nina sits up"""
+    from sprites import make
+    X, Y, H = 5.0, 3.6, 3.3; shell(-X, X, -Y, Y, H, planks('#8f6a48', .38, 'y'), plaster('#cfe0cf'), plaster('#bfd3bf'), holesN=((2.2, 3.9, 1.0, 2.6),), base='#5c4636'); pane('N', 3.05, 1.7, 1.0, 2.6, Y, glow('outg', '#2a3d70', .6), bars=2); b = bed(); lay(b, -.3, .9, 0, 0, 1.); b.scale = (2.15, 1.18, 1.05); [lay(pillow(('#ffffff', '#ffe9c0', '#d8ecff', '#ffd9e6')[i]), -1.75+i*.98, 2.35, .98, 0, .95) for i in range(4)]
+    P = [('ninap', -.62, 1.42, 0, 'open'), ('mom', -1.42, 1.62, 0, 'closed')]+([('fam5', .35, 1.66, .06, 'open'), ('fam1', 1.30, 1.62, -.05, 'closed'), ('fam3', -1.55, -.15, 0, 'closed'), ('fam4', .05, -.15, 0, 'closed'), ('granny', 1.15, -.05, .05, 'open')] if v in '78' else [])
+    for n, x, y, a, e in P:
+        A = make(n); A.pose(ls=(.1, .1), rs=(.1, .1)); z = 1.12
+        if v == '8' and n == 'ninap': A.sit(0); A.face('wide', 'o'); A.at(x, y-.5, 0, 1.06-.62*A.scale*.9); continue
+        A.root.location = (x, y-1.42*A.scale*.98, z); A.root.rotation_euler = (-pi/2, 0, a); A.face('happy' if n == 'ninap' and v == '7' else e, 'smile' if n != 'fam5' else 'flat')
+    q = blanket('#5a6fd0'); lay(q, -.3, .55, 1.32, 0, 1.); q.scale = (2.08, 1.02, 1.5)
+    if v in '78':
+        q = blanket('#c9665a'); lay(q, -.25, -1.25, 1.38, .03, 1.); q.scale = (2.0, .62, 1.5); B = Batch('elb'); [B.box(plain(c, .8), (x, y, 1.62), (.26, .30, .62), (r, a, 0), bevel=.06, seg=3) for x, y, r, a, c in ((-1.0, .75, .3, .5, '#f2e2c0'), (.85, .9, -.2, -.6, '#7a5bb0'), (.55, .15, .4, .3, '#c9668a'))]; B.done()
+    B = Batch('mr'); w = wood('#7a5535'); [B.box(w, (x, 3.0, .45), (.8, .7, .9), bevel=.03) for x in (-3.0, 2.45)]; B.cyl(plain('#33363d', .5), (-3.0, 2.9, .96), .14, .12, n=16); B.cyl(glow('lant', '#ffd98a', 5.), (-3.0, 2.9, 1.17), .11, .3, n=16); B.cyl(plain('#33363d', .5), (-3.0, 2.9, 1.37), .15, .1, r2=.05, n=16); B.cyl(plain('#e8a0b0', .95, grain=.5), (3.1, -1.6, .012), 1.5, .02, n=44); B.cyl(plain('#fff0e6', .95, grain=.5), (3.1, -1.6, .02), 1.15, .02, n=44); [B.box(plain(c, .9), (x, -2.4+.3*i, .1), (.24, .5, .18), (0, 0, .4*i), bevel=.05, seg=3) for i, (x, c) in enumerate(((2.6, '#c9324a'), (3.0, '#3f7fc4'), (3.5, '#59b36a'), (3.9, '#6b4529')))]; B.done()
+    nice(S, -X, X, -Y, Y, H, key=210, amb=.22, warm='#b8c4ff', fill=.3); S.light('POINT', (-2.9, 2.5, 1.6), 75, hexc('#ffb866')[:3], .25); S.light('POINT', (.5, -1.0, 2.8), 50, hexc('#ffc98a')[:3], .5)
+RM = {'gymn': (gym, 'n', 27.5, 20.0, 0, 0, 1.7, 100), 'gymz': (gym, 'z', 27.5, 20.0, 0, 0, 1.7, 100), **{f'mb{v}': (momroom, v, 13.4, 10.6, 0, 0, 1.45, 160) for v in '278'}, 'twk': (towr, 'k', 10.6, 9.6, 0, 0, 1.6, 170), 'twko': (towr, 'ko', 10.6, 9.6, 0, 0, 1.6, 170), **{f'bk{v}': (bakery, v, 17.8, 12.9, 0, 0, 1.78, 150) for v in 'ndeat'}, 'lab': (lab, '', 15.9, 11.3, 0, 0, 1.6, 150), **{f'tw{v}': (towr, v, 10.6, 9.6, 0, 0, 1.6, 170) for v in ('n', 'd', 'w', 'nx', 'wx')}, 'klas': (klass, '', 14.4, 11.2, 0, 0, 1.65, 130), 'nrd': (nroom, 'd', 9.6, 8.4, 0, 0, 1.45, 190), 'nrn': (nroom, 'n', 9.6, 8.4, 0, 0, 1.45, 190), 'grn': (groom, '', 11.8, 9.2, 0, 0, 1.45, 170), 'hrn': (hroom, '', 12.6, 10.0, 0, 0, 1.7, 160)}
 if __name__ == '__main__':
     lim = float(sys.argv[1]); t0 = time.time(); q = float(os.environ.get('Q', 1)); smp = int(os.environ.get('SMP', 16))
     for n in sys.argv[2:]:

@@ -57,7 +57,7 @@ def dog(k):
     return 8 if k == 'walk' else 6, f, None
 # prop: name -> (maker, where, offset, rotation, scale)
 PROP = dict(roll=(roll, 'hands', (0, -.02, .02), (0, 0, 0), 1.), loaf=(loaf, 'hands', (0, 0, 0), (0, 0, 0), 1.15), letter=(letter, 'r', (0, -.12, -.10), (-1.1, 0, 0), 1.25), bill=(lambda: letter('#fff3b0', False), 'r', (0, -.12, -.10), (-1.1, 0, 0), 1.25), paper=(lambda: letter('#fffdf4', False), 'hands', (0, -.05, .1), (.5, 0, 0), 2.0), button=(button, 'r', (0, -.06, -.12), (0, 0, 0), 1.1), flask=(flask, 'r', (0, -.12, .14), (0, 0, 0), 1.35), flaskp=(lambda: flask('#ff5fae'), 'r', (0, -.12, .14), (0, 0, 0), 1.35),
-    can=(lambda: can('#ffb03a'), 'r', (0, -.05, .0), (0, 0, 0), 1.5), sack=(sack, 'hands', (0, .12, -.25), (0, 0, 0), 1.25), phone=(phone, 'r', (0, 0, -.05), (0, .2, 0), 1.0), wcan=(wcan, 'r', (0, -.05, -.14), (0, 0, 0), 1.2), book=(book, 'r', (0, -.10, .05), (.3, 0, 0), 1.0), sandw=(sandw, 'hands', (0, 0, 0), (0, 0, 0), 1.0), lunch=(lunch, 'r', (0, 0, -.12), (0, 0, 0), 1.1), leash=(leash, 'r', (0, 0, -.05), (0, 0, 0), 1.), broom=(broom, 'r', (0, -.1, .0), (.1, 0, 0), 1.), pie=(pie, 'hands', (0, 0, 0), (0, 0, 0), 1.1), bike=(bike, 'root', (0, 0, 0), (0, 0, 0), 1.), glove=(None,)*5)
+    can=(lambda: can('#ffb03a'), 'r', (0, -.05, .0), (0, 0, 0), 1.5), sack=(sack, 'hands', (0, .12, -.25), (0, 0, 0), 1.25), phone=(phone, 'r', (0, 0, -.05), (0, .2, 0), 1.0), wcan=(wcan, 'r', (0, -.05, -.14), (0, 0, 0), 1.2), book=(book, 'r', (0, -.10, .05), (.3, 0, 0), 1.0), sandw=(sandw, 'hands', (0, 0, 0), (0, 0, 0), 1.0), lunch=(lunch, 'r', (0, 0, -.12), (0, 0, 0), 1.1), leash=(leash, 'r', (0, 0, -.05), (0, 0, 0), 1.), broom=(broom, 'r', (0, -.1, .0), (.1, 0, 0), 1.), pie=(pie, 'hands', (0, 0, 0), (0, 0, 0), 1.1), bike=(bike, 'root', (0, 0, 0), (0, 0, 0), 1.), glove=(None,)*5, chair=(chairp, 'root', (0, 0, 0), (0, 0, 0), 1.), lantern=(lantern, 'r', (0, -.05, -.05), (0, 0, 0), 1.2), torch=(torchp, 'r', (0, -.16, .0), (.12, 0, 0), 1.25), whistle=(whistle, 'r', (0, -.10, .08), (0, 0, 0), 1.1))
 def attach(a, pr, cache):
     """the prop for this clip"""
     for o in cache: show(o, False)
@@ -97,13 +97,30 @@ CL = dict(
     mill1=(0, [ST('CSWN'), ('walk', H4, walk())]), mill2=(0, [ST('CSWN'), ('walk', H4, walk())]), mill3=(0, [ST('CSWN'), ('walk', H4, walk())]), dog=(2, [('st', 'CS', dog('stand')), ('walk', H4, dog('walk')), ('sit', 'CS', dog('sit'))]),
     **{f'kid{i}': (0, [('laugh', 'CS', laugh()), ST('CSWN'), ('sad', 'CS', P_('sadp', 'sad')), ('happy', 'CS', jump())]) for i in range(1, 5)}, **{f'fam{i}': (0, [ST('CSW'), ('scare', 'CS', P_('sleeve', 'scare')), ('smile2', 'CS', P_('hips', 'happy'))]) for i in range(1, 6)})
 for i in range(12): CL[f'c{i}'] = (0, [('walk', H4, walk()), ('run', H4, runz()), ('st', 'SENWC', P_('st', 'smile')), ('happy', 'CS', jump())]); CL[f'z{i}'] = (1, [('walk', H4, zwalk()), ('st', 'SENWC', P_('zst', 'z'))])
+HUG = dict(ls=(.62, -.08), rs=(.62, -.08), le=1.7, re=1.7)
+SUNF = lambda a, i, n, pr: (a.pose(ls=(.10, .14), rs=(.10, .14), head=(-.26, 0, 0)), a.face('closed' if i != 1 else 'happy', 'smile', .1, .02))
+def speech(n=8):
+    def f(a, i, n_, pr): p = i/n_*2*pi; a.pose(ls=(1.0+.35*math.sin(p), .25), rs=(1.6+.5*math.cos(p), .30), le=.7, re=.6+.3*math.sin(p), head=(-.08, .12*math.sin(p), .05*math.cos(p))); a.face('open' if i % 4 else 'happy', ('talk', 'talk2', 'o', 'talk', 'grin', 'talk2', 'talk', 'o')[i % 8], -.05, .02)
+    return n, f, None
+STOP = (1, lambda a, i, n, pr: (a.pose(ls=(.35, .30), rs=(2.35, .28), le=.5, re=.25, head=(-.14, .05, 0)), a.face('open', 'o', .05, .04)), None)
+def sitp(eyes='down', mouth='smile', prop='chair', z=.52): return (5, lambda a, i, n, pr: (a.sit(0, ls=(.75, .02), rs=(.75, .02), le=.9, re=.9, head=(.10, 0, 0)), setattr(a.hip.location, 'z', a.HIP+z-.42), a.face(*{'down': HF['down'], 'closed': [('closed', 'flat')]*5, 'open': HF['smile'], 'sad': HF['sad']}[eyes][i])), prop)
+def birdc(walk): return (8 if walk else 1, lambda a, i, n, pr: a.go(i/8, walk), None)
+WK = lambda **k: ('walk', H4, walk(**k))
+CL.update(ninad=(0, [ST('CSWN'), WK(), ('hips', 'CS', P_('hips', 'stern')), ('up', 'CS', P_('st', 'smile', head=(-.36, 0, 0)))]), ninaf=(0, [ST('CSWEN'), ('happy', 'CS', P_('st', 'happy')), ('up', 'EN', P_('up', 'smile'))]), ninaw=(0, [ST('CSWN'), WK(), ('hug', 'CSW', P_('st', 'scare', **HUG)), ('hips', 'CSW', P_('hips', 'stern')), ('sun', 'CS', (3, SUNF, None)), ('happy', 'CS', jump())]), ninas=(0, [ST('CSW'), ('sun', 'CS', (3, SUNF, None)), ('happy', 'CS', jump())]),
+    milow=(0, [ST('CSWN'), WK(**HUG), ('hug', 'CSW', P_('st', 'scare', **HUG)), ('sun', 'CS', (3, SUNF, None))]), oscarw=(0, [ST('CSWN'), WK(**HUG), ('hug', 'CS', P_('st', 'scare', **HUG)), ('sun', 'CS', (3, SUNF, None)), ('happy', 'CS', jump())]), garyw=(0, [ST('CSWN'), WK(), ('lamp', H4, walk(prop='lantern', rs=(1.0, .1), re=.5)), ('sun', 'CS', (3, SUNF, None)), ('sad', 'CS', P_('sadp', 'sad')), ('hold', 'CSN', P_('hold1', 'sad', prop='lantern'))]), garyi=(0, [('walk', H4, walk(prop='letter', rs=(1.0, .0), re=.7)), ('let', 'CSW', P_('hold1', 'happy', prop='letter')), ('sad', 'CS', P_('sadp', 'sad')), ('happy', 'CS', jump())]),
+    mayor2=(0, [('speech', 'CSW', speech()), ('stop', 'CSW', STOP), ('worry', 'CS', P_('st', 'scare', head=(-.34, 0, 0)))]), mayors=(0, [('stop', 'CSW', STOP), ('bright', 'CS', (6, lambda a, i, n, pr: (a.pose(ls=(2.7, .35), rs=(2.7, .35), le=.1, re=.1, hip=.06*abs(math.sin(i/6*2*pi)), head=(-.15, 0, 0)), a.face('happy' if i % 3 else 'open', 'grin')), None)), ST('CS')]), petew=(0, [ST('CSWN'), WK(**HUG), ('whis', 'CS', P_('phone', 'stern', prop='whistle', rs=(1.35, -.30), re=1.75)), ('sun', 'CS', (3, SUNF, None))]), teacherw=(0, [ST('CSW'), ('hug', 'CS', P_('st', 'smile', **HUG)), ('sun', 'CS', (3, SUNF, None))]), momw=(0, [ST('CSW'), WK(**HUG), ('hug', 'CS', P_('st', 'smile', **HUG)), ('sun', 'CS', (3, SUNF, None))]),
+    walterw=(0, [ST('CSW'), ('walk', H4, walk(stride=.38)), ('rope', 'CS', rope()), ('think', 'CS', P_('think', 'smile')), ('sun', 'CS', (3, SUNF, None)), ('lamp', 'CSE', P_('hold1', 'smile', prop='lantern'))]), wchair=(0, [('cold', 'CSE', sitp('closed')), ('sit', 'CS', sitp('open'))]), farmerh=(0, [('sad', 'CS', P_('sadp', 'sad')), ST('CSW')]), pen=(3, [('st', 'SENWC', birdc(0)), ('walk', H4, birdc(1))]), hen=(3, [('st', 'SEWC', birdc(0)), ('walk', H4, birdc(1))]))
+CL['garyh'] = (0, [ST('CS')])
+CL['teacher2'] = (0, [('sit', 'CS', sitp('open', prop=None)), ('up', 'CS', P_('point', 'happy'))])
+for i in range(12): CL[f'k{i}'] = (0, [('walk', H4, walk(stride=.34, **HUG)), ('st', 'SENWC', P_('st', 'smile', **HUG)), ('sun', 'CS', (3, SUNF, None)), ('happy', 'CS', jump())])
 def make(who):
+    if who in ('pen', 'hen'): return Bird(who)
     z = CL[who][0]; nm = who
     if z == 2: d = actors.Dog(c='#f4f1ea', c2='#ffffff', ear='#8a5a35'); d.scale = .52; d.root.scale = (.52,)*3; return d
-    if who[0] in 'cz' and who[1:].isdigit(): k = crowd(int(who[1:]))
-    else: k = dict(LOOK[{'garyz': 'gary', 'kevinh': 'kevin', 'mayorz': 'mayor', 'petez': 'pete', 'olsenz': 'olsen', 'bellz': 'bell', 'teacherz': 'teacher', 'farmerz': 'farmer', 'ninaz': 'ninap'}.get(who, who)])
+    if who[0] in 'czk' and who[1:].isdigit(): k = (wcrowd if who[0] == 'k' else crowd)(int(who[1:]))
+    else: k = dict(LOOK[{'garyz': 'gary', 'kevinh': 'kevin', 'mayorz': 'mayor', 'petez': 'pete', 'olsenz': 'olsen', 'bellz': 'bell', 'teacherz': 'teacher', 'farmerz': 'farmer', 'ninaz': 'ninap', 'mayor2': 'mayor', 'teacher2': 'teacher'}.get(who, who)])
     a = C_(who, bool(z), **k); a.sk = bool(k.get('skirt'))
-    if who in ('gary', 'garyz'): b = bag(); b.parent = a.torso
+    if who in ('gary', 'garyz', 'garyw', 'garyi', 'garyh'): b = bag(); b.parent = a.torso
     if who == 'ninaz' or who[0] == 'z': pass
     return a
 def scene(ppu, W, H, smp=14, mid=1.05):
@@ -118,7 +135,7 @@ if __name__ == '__main__':
     for who in sys.argv[2:]:
         if os.path.exists(f'{OUT}/{who}.json') and not only: continue
         if time.time()-t0 > lim: print('time up at', who); break
-        cr = who[0] in 'cz' and who[1:].isdigit(); big = who in ('pete', 'petez', 'bellz'); sc_ = crowd(int(who[1:]))['scale'] if cr else LOOK.get(who, LOOK.get(who.rstrip('zhp'), {})).get('scale', .66) if who != 'dog' else .5; ppu = int(os.environ.get('PPU', 84 if cr else 225 if sc_ < .56 else 180 if who in ('milo', 'garyz') else 150)); W, H = (3.6, 3.4) if big else (max(1.9, 4.2*sc_), 4.5*sc_+.2+(.45 if who.startswith('mayor') else 0))
+        cr = who[0] in 'czk' and who[1:].isdigit(); big = who in ('pete', 'petez', 'bellz', 'wchair'); sc_ = crowd(int(who[1:]))['scale'] if cr else LOOK.get(who, LOOK.get(who.rstrip('zhp'), {})).get('scale', .66) if who not in ('dog', 'pen', 'hen') else .5; ppu = int(os.environ.get('PPU', 84 if cr else 225 if sc_ < .56 else 180 if who in ('milo', 'garyz') else 150)); W, H = (3.6, 3.4) if big else (max(1.9, 4.2*sc_), 4.5*sc_+.2+(.45 if who.startswith('mayor') else 0))
         S = scene(ppu, W, H, 4, 1.05 if sc_ > .56 or big else .78); NM = max(c[2][0] for c in CL[who][1]); AC = [make(who) for _ in range(NM)]; CA = [Cache() for _ in AC]; meta = {}; WP, HP = int(W*ppu), int(H*ppu); ax, ay = W*ppu/2, HP/2+S.mid*LY.UP[2]*ppu; t = time.time(); nf = 0; tmp = f'/tmp/sp_{os.getpid()}.png'; r = S.sc.render; cm = S.cam; c0 = cm.location.copy()
         for name, yaws, (n, fn, pr) in CL[who][1]:
             if only and name not in only: continue
