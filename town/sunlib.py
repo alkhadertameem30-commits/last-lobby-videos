@@ -34,7 +34,7 @@ def _stars(kind=0):
     for i in range(1500): x, yy = R.randint(0, w), R.randint(0, h); b = R.randint(90, 256); r = 1 if i > 170 else 2 if i > 25 else 3; cv2.circle(im, (x, yy), r, (b, int(b*.96), int(b*.9)), -1, cv2.LINE_AA)
     return im
 def sky(f, kind=0, dx=0., dy=0., z=1.):
-    im = _stars(kind); M = np.array([[1/z, 0, 240+dx-W/2/z+W/2], [0, 1/z, 135+dy-H/2/z+H/2]]); f.q = []; f.F = np.ascontiguousarray(cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)); f.pl = None; f.s = 1.; f.cx = f.cy = 0; f.m = np.zeros(4)
+    f.space = True; im = _stars(kind); M = np.array([[1/z, 0, 240+dx-W/2/z+W/2], [0, 1/z, 135+dy-H/2/z+H/2]]); f.q = []; f.F = np.ascontiguousarray(cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)); f.pl = None; f.s = 1.; f.cx = f.cy = 0; f.m = np.zeros(4)
     for i in range(14): x, y = h01(i, 41)*W, h01(i, 43)*H*.7; k = max(0, math.sin(f.g*2+i*2.1)); k > .3 and glow(f, x, y, 26, (200, 215, 255), .5*k, 3.)
 @functools.lru_cache(4)
 def _disc(on, n=520):
@@ -64,13 +64,13 @@ def cross(f, n0, n1, u, *a, **k):
 # ------------------------------------------------ ice
 @functools.lru_cache(60)
 def _ice(w, h):
-    s = 2; im = Image.new('RGBA', (w*s, h*s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); r = int(w*s*.42); d.rounded_rectangle((2, 2, w*s-3, h*s-3), r, fill=(170, 222, 255, 92), outline=(228, 246, 255, 235), width=max(2, int(w*s*.028))); d.rectangle((2+w*s*.014, h*s-r, w*s-3-w*s*.014, h*s-3), fill=(170, 222, 255, 92)); lw = max(2, int(w*s*.055))
-    d.line((w*s*.20, h*s*.24, w*s*.20, h*s*.62), fill=(255, 255, 255, 190), width=lw); d.line((w*s*.31, h*s*.18, w*s*.31, h*s*.36), fill=(255, 255, 255, 150), width=lw); d.line((w*s*.80, h*s*.60, w*s*.80, h*s*.80), fill=(255, 255, 255, 120), width=lw); [d.ellipse((w*s*x, h*s*y, w*s*(x+.05), h*s*y+w*s*.05), fill=(255, 255, 255, 170)) for x, y in ((.62, .16), (.70, .30), (.42, .84))]
-    a = np4(im.resize((w, h), Image.LANCZOS)); return a
+    q = 2; m = Image.new('L', (w*q, h*q), 0); d = ImageDraw.Draw(m); r = int(w*q*.42); d.rounded_rectangle((1, 1, w*q-2, h*q-2), r, fill=255); d.rectangle((1, h*q-r-2, w*q-2, h*q-2), fill=255); b = max(2, int(w*q*.024)); m = np.array(m); k = np.ones((3, 3), np.uint8); inn = cv2.erode(m, k, iterations=b) if b < 40 else cv2.erode(m, np.ones((2*b+1,)*2, np.uint8)); y = np.linspace(0, 1, h*q)[:, None]; al = (inn/255.)*(78+34*y)+((m.astype(np.int32)-inn)/255.)*225; im = np.zeros((h*q, w*q, 4), np.float32); edge = (m.astype(np.float32)-inn)/255.; im[..., 0] = 170+58*edge; im[..., 1] = 222+24*edge; im[..., 2] = 255; im[..., 3] = al; im = Image.fromarray(im.clip(0, 255).astype(np.uint8), 'RGBA'); L_ = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L_); lw = max(2, int(w*q*.045)); W2, H2 = w*q, h*q
+    d.line((W2*.15, H2*.26, W2*.15, H2*.56), fill=(255, 255, 255, 170), width=lw); d.line((W2*.24, H2*.17, W2*.24, H2*.30), fill=(255, 255, 255, 130), width=lw); d.line((W2*.86, H2*.62, W2*.86, H2*.80), fill=(255, 255, 255, 110), width=lw); [d.ellipse((W2*x, H2*y, W2*(x+.045), H2*y+W2*.045), fill=(255, 255, 255, 150)) for x, y in ((.70, .12), (.80, .24))]
+    return np4(Image.alpha_composite(im, L_).resize((w, h), Image.LANCZOS))
 def popc(f, w, clip, yaw, x, y, z=0., i=0, k=1., hgt=None, **kw):
     """a person inside a block of ice. k 1 = frozen, 0 = free"""
     if k <= 0: return who(f, w, clip, yaw, x, y, z, **kw)
-    t = tuple(lerp((1., 1., 1.), (1.30, 1.12, .86), k)); f.put(w, clip, yaw, x, y, z, i, tint=t, add=tuple(v*k for v in (.16, .10, .03)), **kw); hs = (hgt or 3.25*SZ.get(w, .66))*f.s*1.0*.80; ws = 1.86*SZ.get(w, .66)*f.s
+    t = tuple(lerp((1., 1., 1.), (1.30, 1.12, .86), k)); f.put(w, clip, yaw, x, y, z, i, tint=t, add=tuple(v*k for v in (.16, .10, .03)), **kw); hs = (hgt or 3.25*SZ.get(w, .66)*(1.27 if w[:5] == 'mayor' else 1.))*f.s*1.0*.80; ws = 1.86*SZ.get(w, .66)*f.s
     if hs < 6: return
     im = _ice(max(4, int(ws)), max(6, int(hs*1.10))); X, Y = f.pt(x, y, z); d0 = LY.dep(x, y, z)-(.22 if f.pl is None or f.pl.al is not None else .31)-.02; b = clamp(sum(f.lightat(x, y))/340., .42, 1.05) if f.night and f.pl is not None else 1.; f.q.append((d0, im, int(X-im.shape[1]/2), int(Y-im.shape[0]+.10*ws), Y, (b, b, b), None, k))
 def frost(f, k=1.):
@@ -89,8 +89,9 @@ def hud3(f, day=None, temp=None, pops=None, clock=None, op=1.):
     if clock: w = 60+len(clock)*26; f.img(panel(w, 84, 24, '#12172e', 215), x, 40, op, 0, 0); f.txt(x+w/2, 82, clock, 48, 'fred', '#ffd45e', op=op); x += w+16
     if temp is not None: s = (f'{temp}°F').replace('-', '−'); c = '#ffb35e' if temp > 40 else '#ffffff' if temp > 25 else '#8fd4ff'; w = 74+len(s)*31; f.img(panel(w, 84, 24, '#12172e', 215), W-44-w, 40, op, 0, 0); f.txt(W-44-w/2, 82, s, 56, 'fred', c, op=op)
     if pops is not None: w = 214; y = 40+(100 if temp is not None else 0); f.img(panel(w, 84, 24, '#12172e', 215), W-44-w, y, op, 0, 0); f.img(popi(62), W-44-w+48, y+42, op); f.txt(W-44-24, y+42, str(int(pops)), 56, 'fred', '#8fd4ff', cx=1, op=op)
-def left(f, sec, col='#ffd45e', s='SUNLIGHT LEFT', y=40):
-    sec = max(0, int(sec)); f.late.append(lambda: (f.img(panel(430, 128, 26, '#12172e', 225), W/2, y, 1, .5, 0), f.txt(W/2, y+32, s, 32, 'fred', '#9fb0e6'), f.txt(W/2, y+84, f'{sec//60}:{sec%60:02d}', 72, 'fred', col)))
+def left(f, sec, col='#ffd45e', s='SUNLIGHT LEFT', y=40, x=None):
+    x = x or (W/2 if f.pl is None and getattr(f, 'space', False) else 270)
+    sec = max(0, int(sec)); f.late.append(lambda: (f.img(panel(430, 128, 26, '#12172e', 225), x, y, 1, .5, 0), f.txt(x, y+32, s, 32, 'fred', '#9fb0e6'), f.txt(x, y+84, f'{sec//60}:{sec%60:02d}', 72, 'fred', col)))
 def rule(f, n): f.late.append(lambda: (f.img(panel(330, 96, 26, '#ffcf3d', 255), 60, 48, 1, 0, 0), f.txt(225, 98, f'RULE {n}', 64, 'lucky', '#1b1f3a')))
 def btn(f, X, Y, kind, t, k=1.):
     """the red and the blue button; t = seconds since it came"""
@@ -124,9 +125,9 @@ def huddle(f, cx, cy, n=90, R=4.3, yaw='E', named=(), go=True, swap=16., sc=1., 
         u = ((i+.5)/n+f.g/swap) % 1; q = abs(2*u-1); r = R*math.sqrt(q*.97+.03) if not mid else 1.25+(R-1.25)*math.sqrt(q); a = i*2.39996+.10*math.sin(f.g*.9+i); x, y = cx+r*math.cos(a), cy+r*math.sin(a)*.92; w = N.get(i, f'k{(i*7+seed) % 12}'); y_ = yaw if go else ('S', 'C', 'W', "S'")[i % 4]; f.put(w, 'walk' if go else 'st', y_, x, y, 0, int((f.g*v+h01(i, 3))*8) % 8 if go else (1 if (f.g+h01(i, 9)*3.3) % 3.3 < .13 else 0), sc=sc, bob=abs(.03*math.sin(f.g*5+i)), tint=tint)
 NM = ((3, 'milow'), (11, 'petew'), (24, 'ninaw'), (37, 'momw'), (46, 'oscarw'), (58, 'teacherw'), (71, 'garyw'))
 def aura(f, x, y, r, k=1., col=(255, 150, 60)): X, Y = f.pt(x, y, .7); glow(f, X, Y, r*f.s, col, k)
-def lamp_at(f, k=1., z=15.6):
+def lamp_at(f, k=1., z=9.9):
     """the little light at the top of the clock tower"""
-    X, Y = f.pt(24.6, 25., z); glow(f, X, Y, 9*f.s, (255, 176, 84), .85*k, 2.); glow(f, X, Y, 2.6*f.s, (255, 236, 190), 1.*k, 1.3)
+    X, Y = f.pt(24.6, 25., z); glow(f, X, Y, 7.5*f.s, (255, 170, 80), .80*k, 2.); glow(f, X, Y, 1.7*f.s, (255, 236, 190), 1.*k, 1.2)
 def blinks(t, t0, d=.42):
     """two flashes from t0: 1 = on"""
     q = t-t0; return 1. if 0 <= q < d or 2*d <= q < 3*d else 0.
