@@ -545,3 +545,15 @@ def frame(g):
     f.flush()
     if not f.nocap: CAPS.draw(f)
     f.flush(); return f.F
+if __name__ == '__main__':
+    if sys.argv[1] == 'times':
+        T_ = {f.__name__: round(t, 3) for t, f in SH}; T_['END'] = END; T_['BIG'] = cue('And it got bigger'); json.dump(T_, open(sys.argv[2], 'w'))
+    elif sys.argv[1] == 'still':
+        for t in sys.argv[3:]:
+            try: cv2.imwrite(f'{sys.argv[2]}/s{float(t):07.1f}.jpg', frame(float(t)), [1, 90])
+            except Exception as e: import traceback; print('FAIL', t, traceback.format_exc().strip().split('\n')[-1], [l.strip() for l in traceback.format_exc().split('\n') if 'sun.py' in l][-1:])
+    else:
+        a, b, out = float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; n0, n1 = round(a*FPS), round(b*FPS); crf = os.environ.get('CRF', '20')
+        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', os.environ.get('PRE', 'veryfast'), '-crf', crf, '-threads', os.environ.get('XT', '1'), '-g', '60', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out+'.part.mp4'], stdin=subprocess.PIPE)
+        for n in range(n0, n1): p.stdin.write(cv2.cvtColor(frame(n/FPS), cv2.COLOR_BGR2RGB).tobytes())
+        p.stdin.close(); p.wait(); p.returncode == 0 and os.replace(out+'.part.mp4', out); print('ok', out)
