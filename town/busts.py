@@ -111,7 +111,7 @@ def x_sw(L):
     def f(S):
         lit(S, 'cool'); S.sun.rotation_euler = (.75, 0, -.6); B = Batch('x'); T = []; n = len(L); B.box(plain('#3a4a7a', .7, grain=.15), (0, .25, 1.5), (16, .2, 9), bevel=0)
         for i, (lab, on, c) in enumerate(L): switchp(B, T, (i-(n-1)/2)*2.15, 0, 1.5, lab, on, c, 1.15 if n == 1 else .92)
-        o = B.done(); [text(t, z, c, p, parent=o, extrude=.004) for t, z, c, p in T]; return ((1.1, -5.6, 2.1), (0, 0, 1.5), 50) if n == 1 else ((.6, -8.4, 2.0), (0, 0, 1.5), 50)
+        o = B.done(); [text(t, z, c, p, parent=o, extrude=.004) for t, z, c, p in T]; return ((.9, -5.6, 1.9), (0, 0, 1.45), 60) if n == 1 else ((.5, -8.4, 1.8), (0, 0, 1.45), 68)
     return f
 def x_globe(k):
     def f(S):

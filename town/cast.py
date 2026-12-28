@@ -102,7 +102,7 @@ def C_(name, z=False, **k):
     if sh:
         B = Batch('shd'); g = plain('#15161c', .12, .2); f = plain('#ff5da2', .3); [B.box(f, (q*.205, -.425, .425), (.36, .05, .27), bevel=.09, seg=4) or B.box(g, (q*.205, -.447, .425), (.29, .03, .205), bevel=.075, seg=4) or B.box(f, (q*.42, -.20, .45), (.035, .46, .05), bevel=.01) or B.box(plain('#ffffff', .3), (q*.205-.07, -.466, .47), (.09, .006, .03), (0, .5, 0), bevel=0) for q in (-1, 1)]; B.box(f, (0, -.43, .45), (.10, .04, .05), bevel=.01); B.done(parent=a.head)
     if hm:
-        B = Batch('hlm'); m = plain(hm, .25); B.ball(m, (0, .02, .60), .60, (1.0, 1.02, .78), sub=4); B.lathe(plain('#ffffff', .4), [(.60, .52), (.64, .55), (.60, .60)], n=40); B.box(plain('#e8455a', .3), (0, .02, 1.04), (.16, .95, .08), bevel=.03); [B.box(plain('#33363d', .6), (q*.47, -.02, .24), (.035, .12, .5), bevel=.01) for q in (-1, 1)]; B.box(plain('#33363d', .6), (0, -.05, .0), (.92, .12, .05), bevel=.01); B.done(parent=a.head)
+        B = Batch('hlm'); m = plain(hm, .25); B.lathe(m, [(.66, .60), (.665, .70), (.62, .88), (.50, 1.05), (.30, 1.17), (0, 1.21)], (0, .03, 0), n=48); B.lathe(plain('#ffffff', .4), [(.655, .57), (.70, .60), (.655, .65)], (0, .03, 0), n=48); B.box(plain('#e8455a', .3), (0, .03, 1.19), (.16, .62, .08), bevel=.03); [B.box(plain('#33363d', .6), (q*.47, -.02, .24), (.035, .12, .5), bevel=.01) for q in (-1, 1)]; B.box(plain('#33363d', .6), (0, -.05, .0), (.92, .12, .05), bevel=.01); B.done(parent=a.head)
     return a
 LOOK = dict(
     milo=dict(hair='#7a4a2a', style='short', top='#ffffff', sleeve='#ffffff', legs='#4c5a78', apron='#f3dfb8', hat=('chef', 0), stache='#7a4a2a', scale=.70, shoes='#4a3226', bow='#e8455a'),
