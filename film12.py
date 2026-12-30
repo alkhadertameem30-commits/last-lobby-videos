@@ -276,6 +276,9 @@ SH = [(0, s_hook), ('just to sit', s_sitnext), ('And I took', s_took), ('And tha
 def make(w, h):
     global S; load(12); S = Stage(w, h); build(S); G.S = S; film10.S = S; r = finish(S, 12, SH, 1.35); w_ = S.shots
     def clean(fn):
-        def g(t, T): muddy(0); return fn(t, T)
+        def g(t, T):
+            muddy(0); fn(t, T); c = S.cam.data
+            if c.clip_start > 1:        # keep near raindrops out without cutting the ground
+                upd(); h = math.atan(18/c.lens); d = S.cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)); p = -math.asin(d.z); z = S.cam.location.z; c.clip_start = max(.3, min(1.45, .9*z*math.cos(h)/max(.05, math.sin(h+p))))
         return g
     S.shots = [(a, clean(f)) for a, f in S.shots]; return r
