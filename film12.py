@@ -206,7 +206,7 @@ def s_ran(t, T):
 def s_fell(t, T):
     hit = .62; x = -4.9+min(t, hit)*4.2+.5*eout((t-hit)/.5)*(t > hit); rainy(-1.4, 2.2); S.O('pd0', Z((-.9, 2.2, .012)), (0, 0, .1), 1.75); f = P('finn'); k = seg(t, .28, hit, ein)
     if t < .28: frun(t, x, 2.2, pi/2).face('wide', 'talk')
-    else: f.at(ZX+x, 2.2, pi/2, .34*math.sin(pi*clamp((t-.28)/(hit-.28)))*(t < hit)+.0-.0*k); f.root.rotation_euler = (1.42*k, 0, pi/2); f.root.location.z += .32*k; f.pose(ls=(2.7, .35), rs=(2.7, .35), le=.1, re=.1, ll=-.1+.15*math.sin(t*20)*(t > hit)*math.exp(-(t-hit)*3), rl=.1, head=(-.25*(t < hit), 0, 0)); f.face('wide' if t < hit else 'closed', 'o')
+    else: f.at(ZX+x, 2.2, pi/2, .34*math.sin(pi*clamp((t-.28)/(hit-.28)))*(t < hit)+.0-.0*k); f.root.rotation_euler = (1.42*k, 0, pi/2); f.root.location.z += .24*k; f.pose(ls=(2.7, .35), rs=(2.7, .35), le=.1, re=.1, ll=-.1+.15*math.sin(t*20)*(t > hit)*math.exp(-(t-hit)*3), rl=.1, head=(-.25*(t < hit), 0, 0)); f.face('wide' if t < hit else 'closed', 'o')
     if t > hit-.02:
         for i in range(22): u = clamp((t-hit)/(.55+.02*(i % 7))); a = i*2.399; p = Z((-.7+math.cos(a)*(.5+1.5*u), 2.2+math.sin(a)*(.4+1.2*u), .05+(2.4+.9*(i % 4)/3)*4*u*(1-u)*.8)); S.O(f'dp{i}', p, (0, 0, 0), 1.25*(1-.5*u) if u < 1 else .001)
     S.cam_(t/T, Z((-1.9, -2.6, 1.15)), Z((-2.6, 2.2, 1.35)), Z((-.8, -1.5, 1.15)), Z((-.75, 2.2, .75)), lens=26, e=lambda u: clamp(u*1.5), shake=.015+.09*math.exp(-abs(t-hit)*7)*(t > hit-.05))
@@ -279,6 +279,6 @@ def make(w, h):
         def g(t, T):
             muddy(0); fn(t, T); c = S.cam.data
             if c.clip_start > 1:        # keep near raindrops out without cutting the ground
-                upd(); h = math.atan(18/c.lens); d = S.cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)); p = -math.asin(d.z); z = S.cam.location.z; c.clip_start = max(.3, min(1.45, .9*z*math.cos(h)/max(.05, math.sin(h+p))))
+                upd(); h = math.atan(18/c.lens); d = S.cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)); p = -math.asin(d.z); z = S.cam.location.z-.2; c.clip_start = max(.3, min(1.45, .9*z*math.cos(h)/max(.05, math.sin(h+p))))
         return g
     S.shots = [(a, clean(f)) for a, f in S.shots]; return r
